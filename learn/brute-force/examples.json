@@ -43857,7 +43857,7 @@
     "id": "example-1",
     "animation": "example-1.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBQQCCAIHGAVACAN1CSAAAHAEBwIAAAAQBDAAUpcxRoNBYol1doAEIxCmHBqA",
-    "scenarioSHA256": "f30469d1948c0f4c6d1033547f114404b3bcf541d87ed1adab63b94a34ae640c"
+    "scenarioSHA256": "df9f4bea85facb7152668d164b586791b8f650bd005ca3334558b7720f1f28fd"
   },
   {
     "grid": "809530002000000090000906000024700905950000087080359240295673010648192753000845629",
@@ -59224,7 +59224,7 @@
     "id": "example-2",
     "animation": "example-2.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgJUwACAAAACQAAkGAAAkcAkFlQAACHCANZJAKVZzAQZIGSdTAAhFYpA2W0fY",
-    "scenarioSHA256": "e4528877b0efe36a6bdde3e0fd40b07e4ee3f472d051351f860b1d4bd7ec397e"
+    "scenarioSHA256": "47a8c3c3c1a6ce4c23eabad55e71bd86ed8f97bba7b9d6cfb9a2a530773462bb"
   },
   {
     "grid": "090700001210500000030080005004000027309000014050000960900004102000620000000005070",
@@ -75433,6 +75433,6 @@
     "id": "example-3",
     "animation": "example-3.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABCQcAABIQUAAAAwCAAFAEAAAnMJAAAUBQAAlgkAAEECAAYgAAAAAFBwCBdAZS",
-    "scenarioSHA256": "c14be395d834da83235cee0ccdd5c96304193dc51f0e6e7894a6c2aca8a047e2"
+    "scenarioSHA256": "469804834bfd033d392cb739c18b79ccda4672bb98f58373877338e8e1fe4c67"
   }
 ]

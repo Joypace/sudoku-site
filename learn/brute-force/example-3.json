@@ -5,21 +5,10 @@
   "style": "chill",
   "setup": [],
   "camera": {
-    "targets": [
-      {
-        "part": "tray"
-      },
-      {
-        "part": "board"
-      },
-      {
-        "part": "panel-row"
-      },
-      {
-        "part": "elements"
-      }
-    ],
-    "padding": 0.04
+    "productionViewport": [
+      390,
+      844
+    ]
   },
   "frames": [
     {
@@ -68,16 +57,16 @@
     },
     {
       "do": "up",
-      "time": 4900
+      "time": 5700
     },
     {
       "do": "depart",
-      "time": 5400,
+      "time": 6200,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 5600
+      "time": 6400
     },
     {
       "do": "hover",
@@ -85,7 +74,7 @@
         "part": "element",
         "index": 2
       },
-      "time": 9000,
+      "time": 9800,
       "ms": 350
     },
     {
@@ -95,16 +84,16 @@
         "index": 2
       },
       "count": 1,
-      "time": 9500
+      "time": 10300
     },
     {
       "do": "depart",
-      "time": 10000,
+      "time": 10800,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 10200
+      "time": 11000
     },
     {
       "do": "hover",
@@ -115,7 +104,7 @@
           8
         ]
       },
-      "time": 17750,
+      "time": 18550,
       "ms": 350
     },
     {
@@ -127,7 +116,7 @@
           8
         ]
       },
-      "time": 18250
+      "time": 19050
     },
     {
       "do": "move",
@@ -142,26 +131,26 @@
           1.2
         ]
       },
-      "time": 18330,
+      "time": 19130,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 8,
-      "time": 18850
+      "time": 19650
     },
     {
       "do": "up",
-      "time": 19550
+      "time": 21150
     },
     {
       "do": "depart",
-      "time": 20050,
+      "time": 21650,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 20250
+      "time": 21850
     },
     {
       "do": "hover",
@@ -169,7 +158,7 @@
         "part": "element",
         "index": 2
       },
-      "time": 23650,
+      "time": 25250,
       "ms": 350
     },
     {
@@ -179,16 +168,16 @@
         "index": 2
       },
       "count": 1,
-      "time": 24150
+      "time": 25750
     },
     {
       "do": "depart",
-      "time": 24650,
+      "time": 26250,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 24850
+      "time": 26450
     },
     {
       "do": "hover",
@@ -222,7 +211,7 @@
           }
         }
       ],
-      "time": 37200,
+      "time": 38800,
       "ms": 500
     },
     {
@@ -257,18 +246,18 @@
           }
         }
       ],
-      "time": 37900,
+      "time": 39500,
       "count": 2
     },
     {
       "do": "hide",
       "finger": 0,
-      "time": 38900
+      "time": 40500
     },
     {
       "do": "hide",
       "finger": 1,
-      "time": 38901
+      "time": 40501
     },
     {
       "do": "hover",
@@ -279,7 +268,7 @@
           8
         ]
       },
-      "time": 47300,
+      "time": 48900,
       "ms": 350
     },
     {
@@ -291,7 +280,7 @@
           8
         ]
       },
-      "time": 47800,
+      "time": 49400,
       "inputDelay": 440
     },
     {
@@ -307,21 +296,21 @@
           1.617
         ]
       },
-      "time": 47840,
+      "time": 49440,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 48490
+      "time": 50090
     },
     {
       "do": "depart",
-      "time": 49000,
+      "time": 50600,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 49200
+      "time": 50800
     },
     {
       "do": "hover",
@@ -329,7 +318,7 @@
         "part": "element",
         "index": 2
       },
-      "time": 52600,
+      "time": 54200,
       "ms": 350
     },
     {
@@ -339,16 +328,16 @@
         "index": 2
       },
       "count": 1,
-      "time": 53100
+      "time": 54700
     },
     {
       "do": "depart",
-      "time": 53600,
+      "time": 55200,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 53800
+      "time": 55400
     },
     {
       "do": "hover",
@@ -382,7 +371,7 @@
           }
         }
       ],
-      "time": 66150,
+      "time": 67750,
       "ms": 500
     },
     {
@@ -417,18 +406,18 @@
           }
         }
       ],
-      "time": 66850,
+      "time": 68450,
       "count": 2
     },
     {
       "do": "hide",
       "finger": 0,
-      "time": 67850
+      "time": 69450
     },
     {
       "do": "hide",
       "finger": 1,
-      "time": 67851
+      "time": 69451
     },
     {
       "do": "hover",
@@ -462,7 +451,7 @@
           }
         }
       ],
-      "time": 76250,
+      "time": 77850,
       "ms": 500
     },
     {
@@ -497,18 +486,18 @@
           }
         }
       ],
-      "time": 76950,
+      "time": 78550,
       "count": 2
     },
     {
       "do": "hide",
       "finger": 0,
-      "time": 77950
+      "time": 79550
     },
     {
       "do": "hide",
       "finger": 1,
-      "time": 77951
+      "time": 79551
     },
     {
       "do": "hover",
@@ -556,7 +545,7 @@
           }
         }
       ],
-      "time": 86350,
+      "time": 87950,
       "ms": 500
     },
     {
@@ -605,23 +594,23 @@
           }
         }
       ],
-      "time": 87050,
+      "time": 88650,
       "count": 2
     },
     {
       "do": "hide",
       "finger": 0,
-      "time": 88050
+      "time": 89650
     },
     {
       "do": "hide",
       "finger": 1,
-      "time": 88051
+      "time": 89651
     },
     {
       "do": "hide",
       "finger": 2,
-      "time": 88052
+      "time": 89652
     },
     {
       "do": "hover",
@@ -655,7 +644,7 @@
           }
         }
       ],
-      "time": 91650,
+      "time": 93250,
       "ms": 500
     },
     {
@@ -690,18 +679,18 @@
           }
         }
       ],
-      "time": 92350,
+      "time": 93950,
       "count": 2
     },
     {
       "do": "hide",
       "finger": 0,
-      "time": 93350
+      "time": 94950
     },
     {
       "do": "hide",
       "finger": 1,
-      "time": 93351
+      "time": 94951
     },
     {
       "do": "hover",
@@ -712,7 +701,7 @@
           2
         ]
       },
-      "time": 101750,
+      "time": 103350,
       "ms": 350
     },
     {
@@ -724,7 +713,7 @@
           2
         ]
       },
-      "time": 102250,
+      "time": 103850,
       "inputDelay": 440
     },
     {
@@ -740,25 +729,25 @@
           0.0
         ]
       },
-      "time": 102290,
+      "time": 103890,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 102940
+      "time": 104540
     },
     {
       "do": "depart",
-      "time": 103450,
+      "time": 105050,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 103650
+      "time": 105250
     }
   ],
   "presentation": {
-    "duration": 104950,
+    "duration": 106550,
     "captions": [
       {
         "text": "Try 6 at r2c3. This is a guess.",
@@ -774,8 +763,8 @@
       },
       {
         "text": "Lightning follows all forced moves. It does not guess.",
-        "start": 6400,
-        "end": 9000,
+        "start": 7200,
+        "end": 9800,
         "target": {
           "part": "element",
           "index": 2
@@ -783,8 +772,8 @@
       },
       {
         "text": "Try 8 at r2c9. This is a guess.",
-        "start": 15150,
-        "end": 17750,
+        "start": 15950,
+        "end": 18550,
         "target": {
           "part": "cell",
           "cell": [
@@ -795,8 +784,8 @@
       },
       {
         "text": "Lightning follows all forced moves. It does not guess.",
-        "start": 21050,
-        "end": 23650,
+        "start": 22650,
+        "end": 25250,
         "target": {
           "part": "element",
           "index": 2
@@ -804,24 +793,24 @@
       },
       {
         "text": "A real contradiction stops this branch.",
-        "start": 29800,
-        "end": 32400,
+        "start": 31400,
+        "end": 34000,
         "target": {
           "part": "board"
         }
       },
       {
         "text": "Two-finger double-tap: backtrack to a Dilemma.",
-        "start": 34600,
-        "end": 37200,
+        "start": 36200,
+        "end": 38800,
         "target": {
           "part": "board"
         }
       },
       {
         "text": "The dashed disc identifies the fill tried at this decision.",
-        "start": 39900,
-        "end": 42500,
+        "start": 41500,
+        "end": 44100,
         "target": {
           "part": "cell",
           "cell": [
@@ -833,8 +822,8 @@
       },
       {
         "text": "This branch is disproved. Remove 8 at r2c9.",
-        "start": 44700,
-        "end": 47300,
+        "start": 46300,
+        "end": 48900,
         "target": {
           "part": "cell",
           "cell": [
@@ -845,8 +834,8 @@
       },
       {
         "text": "Lightning follows all forced moves. It does not guess.",
-        "start": 50000,
-        "end": 52600,
+        "start": 51600,
+        "end": 54200,
         "target": {
           "part": "element",
           "index": 2
@@ -854,24 +843,24 @@
       },
       {
         "text": "A real contradiction stops this branch.",
-        "start": 58750,
-        "end": 61350,
+        "start": 60350,
+        "end": 62950,
         "target": {
           "part": "board"
         }
       },
       {
         "text": "Two-finger double-tap: backtrack to a Dilemma.",
-        "start": 63550,
-        "end": 66150,
+        "start": 65150,
+        "end": 67750,
         "target": {
           "part": "board"
         }
       },
       {
         "text": "The ring marks a note change. Continue backtracking to the earlier fill.",
-        "start": 68850,
-        "end": 71450,
+        "start": 70450,
+        "end": 73050,
         "target": {
           "part": "cell",
           "cell": [
@@ -883,16 +872,16 @@
       },
       {
         "text": "Two-finger double-tap: backtrack to a Dilemma.",
-        "start": 73650,
-        "end": 76250,
+        "start": 75250,
+        "end": 77850,
         "target": {
           "part": "board"
         }
       },
       {
         "text": "The dashed disc identifies the fill tried at this decision.",
-        "start": 78950,
-        "end": 81550,
+        "start": 80550,
+        "end": 83150,
         "target": {
           "part": "cell",
           "cell": [
@@ -904,24 +893,24 @@
       },
       {
         "text": "Three-finger double-tap: inspect the saved path again.",
-        "start": 83750,
-        "end": 86350,
+        "start": 85350,
+        "end": 87950,
         "target": {
           "part": "board"
         }
       },
       {
         "text": "Two-finger double-tap: backtrack to a Dilemma.",
-        "start": 89050,
-        "end": 91650,
+        "start": 90650,
+        "end": 93250,
         "target": {
           "part": "board"
         }
       },
       {
         "text": "The dashed disc identifies the fill tried at this decision.",
-        "start": 94350,
-        "end": 96950,
+        "start": 95950,
+        "end": 98550,
         "target": {
           "part": "cell",
           "cell": [
@@ -933,8 +922,8 @@
       },
       {
         "text": "This branch is disproved. Remove 6 at r2c3.",
-        "start": 99150,
-        "end": 101750,
+        "start": 100750,
+        "end": 103350,
         "target": {
           "part": "cell",
           "cell": [
@@ -944,7 +933,7 @@
         }
       }
     ],
-    "captureFrameMs": 80,
+    "captureFrameMs": 100,
     "focus": [
       {
         "start": 500,
@@ -961,7 +950,7 @@
         "to": 2
       },
       {
-        "start": 6400,
+        "start": 7200,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -972,7 +961,7 @@
         "to": 2
       },
       {
-        "start": 15150,
+        "start": 15950,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -986,7 +975,7 @@
         "to": 2
       },
       {
-        "start": 21050,
+        "start": 22650,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -997,7 +986,7 @@
         "to": 2
       },
       {
-        "start": 29800,
+        "start": 31400,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1007,7 +996,7 @@
         "to": 2
       },
       {
-        "start": 34600,
+        "start": 36200,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1017,7 +1006,7 @@
         "to": 2
       },
       {
-        "start": 39900,
+        "start": 41500,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1032,7 +1021,7 @@
         "to": 2
       },
       {
-        "start": 44700,
+        "start": 46300,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1046,7 +1035,7 @@
         "to": 2
       },
       {
-        "start": 50000,
+        "start": 51600,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1057,7 +1046,7 @@
         "to": 2
       },
       {
-        "start": 58750,
+        "start": 60350,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1067,7 +1056,7 @@
         "to": 2
       },
       {
-        "start": 63550,
+        "start": 65150,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1077,7 +1066,7 @@
         "to": 2
       },
       {
-        "start": 68850,
+        "start": 70450,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1092,7 +1081,7 @@
         "to": 2
       },
       {
-        "start": 73650,
+        "start": 75250,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1102,7 +1091,7 @@
         "to": 2
       },
       {
-        "start": 78950,
+        "start": 80550,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1117,7 +1106,7 @@
         "to": 2
       },
       {
-        "start": 83750,
+        "start": 85350,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1127,7 +1116,7 @@
         "to": 2
       },
       {
-        "start": 89050,
+        "start": 90650,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1137,7 +1126,7 @@
         "to": 2
       },
       {
-        "start": 94350,
+        "start": 95950,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1152,7 +1141,7 @@
         "to": 2
       },
       {
-        "start": 99150,
+        "start": 100750,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1168,7 +1157,7 @@
     ],
     "searchCheckpoints": [
       {
-        "time": 5800,
+        "time": 6600,
         "state": {
           "boards": [
             {
@@ -2013,7 +2002,7 @@
         }
       },
       {
-        "time": 14550,
+        "time": 15350,
         "state": {
           "boards": [
             {
@@ -2858,7 +2847,7 @@
         }
       },
       {
-        "time": 20450,
+        "time": 22050,
         "state": {
           "boards": [
             {
@@ -3703,7 +3692,7 @@
         }
       },
       {
-        "time": 29200,
+        "time": 30800,
         "state": {
           "boards": [
             {
@@ -4574,7 +4563,7 @@
         }
       },
       {
-        "time": 34000,
+        "time": 35600,
         "state": {
           "boards": [
             {
@@ -5445,7 +5434,7 @@
         }
       },
       {
-        "time": 39300,
+        "time": 40900,
         "state": {
           "boards": [
             {
@@ -6301,7 +6290,7 @@
         }
       },
       {
-        "time": 44100,
+        "time": 45700,
         "state": {
           "boards": [
             {
@@ -7157,7 +7146,7 @@
         }
       },
       {
-        "time": 49400,
+        "time": 51000,
         "state": {
           "boards": [
             {
@@ -8002,7 +7991,7 @@
         }
       },
       {
-        "time": 58150,
+        "time": 59750,
         "state": {
           "boards": [
             {
@@ -8858,7 +8847,7 @@
         }
       },
       {
-        "time": 62950,
+        "time": 64550,
         "state": {
           "boards": [
             {
@@ -9714,7 +9703,7 @@
         }
       },
       {
-        "time": 68250,
+        "time": 69850,
         "state": {
           "boards": [
             {
@@ -10570,7 +10559,7 @@
         }
       },
       {
-        "time": 73050,
+        "time": 74650,
         "state": {
           "boards": [
             {
@@ -11426,7 +11415,7 @@
         }
       },
       {
-        "time": 78350,
+        "time": 79950,
         "state": {
           "boards": [
             {
@@ -12282,7 +12271,7 @@
         }
       },
       {
-        "time": 83150,
+        "time": 84750,
         "state": {
           "boards": [
             {
@@ -13138,7 +13127,7 @@
         }
       },
       {
-        "time": 88450,
+        "time": 90050,
         "state": {
           "boards": [
             {
@@ -13994,7 +13983,7 @@
         }
       },
       {
-        "time": 93750,
+        "time": 95350,
         "state": {
           "boards": [
             {
@@ -14850,7 +14839,7 @@
         }
       },
       {
-        "time": 98550,
+        "time": 100150,
         "state": {
           "boards": [
             {
@@ -15706,7 +15695,7 @@
         }
       },
       {
-        "time": 103850,
+        "time": 105450,
         "state": {
           "boards": [
             {
@@ -16553,102 +16542,102 @@
     ],
     "searchViews": [
       {
-        "time": 33900,
+        "time": 35500,
         "kind": "warning"
       },
       {
-        "time": 44000,
+        "time": 45600,
         "kind": "disc"
       },
       {
-        "time": 62850,
+        "time": 64450,
         "kind": "warning"
       },
       {
-        "time": 72950,
+        "time": 74550,
         "kind": "ring"
       },
       {
-        "time": 83050,
+        "time": 84650,
         "kind": "disc"
       },
       {
-        "time": 98450,
+        "time": 100050,
         "kind": "disc"
       }
     ],
     "searchEventWindows": [
       {
         "start": 500,
-        "end": 5800
+        "end": 6600
       },
       {
-        "start": 6400,
-        "end": 14550
+        "start": 7200,
+        "end": 15350
       },
       {
-        "start": 15150,
-        "end": 20450
+        "start": 15950,
+        "end": 22050
       },
       {
-        "start": 21050,
-        "end": 29200
+        "start": 22650,
+        "end": 30800
       },
       {
-        "start": 29800,
-        "end": 34000
+        "start": 31400,
+        "end": 35600
       },
       {
-        "start": 34600,
-        "end": 39300
+        "start": 36200,
+        "end": 40900
       },
       {
-        "start": 39900,
-        "end": 44100
+        "start": 41500,
+        "end": 45700
       },
       {
-        "start": 44700,
-        "end": 49400
+        "start": 46300,
+        "end": 51000
       },
       {
-        "start": 50000,
-        "end": 58150
+        "start": 51600,
+        "end": 59750
       },
       {
-        "start": 58750,
-        "end": 62950
+        "start": 60350,
+        "end": 64550
       },
       {
-        "start": 63550,
-        "end": 68250
+        "start": 65150,
+        "end": 69850
       },
       {
-        "start": 68850,
-        "end": 73050
+        "start": 70450,
+        "end": 74650
       },
       {
-        "start": 73650,
-        "end": 78350
+        "start": 75250,
+        "end": 79950
       },
       {
-        "start": 78950,
-        "end": 83150
+        "start": 80550,
+        "end": 84750
       },
       {
-        "start": 83750,
-        "end": 88450
+        "start": 85350,
+        "end": 90050
       },
       {
-        "start": 89050,
-        "end": 93750
+        "start": 90650,
+        "end": 95350
       },
       {
-        "start": 94350,
-        "end": 98550
+        "start": 95950,
+        "end": 100150
       },
       {
-        "start": 99150,
-        "end": 103850
+        "start": 100750,
+        "end": 105450
       }
     ],
     "bubbleSize": {
