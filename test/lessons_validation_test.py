@@ -24,6 +24,18 @@ class Contract(unittest.TestCase):
  def test_valid_native_format_and_current_real_exports(self):
   self.assertEqual(len(module.validate(self.root)),13)
   lessons=json.loads((ROOT/'learn/manifest.json').read_text())['lessons'];self.assertEqual(len(module.validate(ROOT)),5+sum(2+2*len(x['examples']) for x in lessons))
+ def test_search_rejects_painter_only_capture_provenance(self):
+  example=json.loads((ROOT/'learn/brute-force/examples.json').read_text())[0]
+  scenario=ROOT/'learn/brute-force/example-1.json'
+  meta={'app':'1d3fa459e04d2ddbc5fcba8344fec78474af8c93','content':'b7794cfad7e427e85d4a302130dee5a98b9f4b90','productDirty':False,'story':{'sha256':hashlib.sha256(scenario.read_bytes()).hexdigest()}}
+  exported=self.root/'painter-only.svg'
+  exported.write_text('<svg xmlns="http://www.w3.org/2000/svg" data-duration="1"><metadata>'+json.dumps(meta)+'</metadata></svg>')
+  with self.assertRaisesRegex(ValueError,'production play screen'):
+   module.check_svg(exported,scenario,example)
+  meta.update(capture={'surface':'EnginePlayScreen','method':'RenderRepaintBoundary.toImage','viewport':[390,844],'harnessSHA256':'a'*64,'recordingSHA256':'b'*64},rasterLayers=['full production play screen'])
+  exported.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" data-duration="1"><metadata>'+json.dumps(meta)+'</metadata></svg>')
+  with self.assertRaisesRegex(ValueError,'complete embedded screen frame'):
+   module.check_svg(exported,scenario,example)
  def test_same_publication_date_is_valid_but_duplicate_slug_is_not(self):
   lessons=json.loads((ROOT/'learn/manifest.json').read_text())['lessons'];dates=[x['published'] for x in lessons];self.assertLess(len(set(dates)),len(dates));module.validate(ROOT)
   self.manifest['lessons'].append(dict(self.manifest['lessons'][0]));self.write();self.reject('duplicate')

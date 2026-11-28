@@ -180,6 +180,14 @@ def check_svg(file,scenario,example):
    css=e.text or '';require('\\' not in css and '/*' not in css,'Unsupported SVG CSS escaping');faces=re.findall(r'@font-face\{([^{}]+)\}',css);require(''.join('@font-face{'+f+'}' for f in faces)==css,'Only exporter font declarations are permitted')
    for face in faces:require(bool(re.fullmatch(r'font-family:"[^"\\<>]+";font-weight:[1-9]00;src:url\("data:font/ttf;base64,[A-Za-z0-9+/=]+"\) format\("(?:truetype|opentype)"\)',face)),'Unsupported font source')
  meta=root.find('{'+SVG+'}metadata');require(meta is not None and meta.text,'Missing App export provenance');source=json.JSONDecoder().raw_decode(meta.text)[0];require(source.get('productDirty') is False and bool(re.fullmatch('[a-f0-9]{40}',source.get('app',''))) and bool(re.fullmatch('[a-f0-9]{40}',source.get('content',''))),'Unqualified App source');sha=hashlib.sha256(scenario.read_bytes()).hexdigest();require(source.get('story',{}).get('sha256')==sha==example.get('scenarioSHA256'),'Scenario/SVG provenance mismatch')
+ if example.get('slug')=='brute-force':
+  capture=source.get('capture',{})
+  require(type(capture) is dict and capture.get('surface')=='EnginePlayScreen' and capture.get('method')=='RenderRepaintBoundary.toImage' and capture.get('viewport')==[390,844] and source.get('rasterLayers')==['full production play screen'],'Search animations must record the full production play screen')
+  require(all(type(capture.get(k)) is str and re.fullmatch('[a-f0-9]{64}',capture[k]) for k in ['harnessSHA256','recordingSHA256']),'Bind the production play screen capture and actual recording')
+  require(not any(e.tag.rsplit('}',1)[-1] in {'path','rect','circle','ellipse','text','tspan'} for e in root.iter()),'Do not redraw production play screen components')
+  images=list(root.iter('{'+SVG+'}image'))
+  require(root.get('viewBox')=='0 0 390 844' and any(float(e.get('x',0))==0 and float(e.get('y',0))==0 and float(e.get('width',0))==390 and float(e.get('height',0))==844 and e.get('href','').startswith(('data:image/png;base64,','data:image/webp;base64,')) for e in images),'Production play screen needs a complete embedded screen frame')
+
 def validate(root):
  directory=root/'learn'
  if not directory.exists() and not directory.is_symlink():return []
