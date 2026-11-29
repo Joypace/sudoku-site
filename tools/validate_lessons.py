@@ -165,6 +165,7 @@ PROOFS['multi-coloring']=lambda example:_multicoloring.validate(example,base=_in
 for _slug in ADVANCED:PROOFS[_slug]=lambda example,slug=_slug:_advanced.validate_pattern(slug,example)
 
 _production_vector=_load_sibling('production_vector_export')
+_forced_timeline=_load_sibling('forced_production_timeline')
 
 def check_svg(file,scenario,example):
  raw=file.read_text();without_declaration=re.sub(r'^\s*<\?xml\s[^?]*\?>','',raw,count=1);require('<?' not in without_declaration,'SVG processing instructions are forbidden');require('<!DOCTYPE' not in raw.upper() and '<!ENTITY' not in raw.upper(),'External XML declarations are forbidden');root=ET.fromstring(raw);require(root.tag=='{'+SVG+'}svg','Not a standalone SVG');require(float(root.attrib.get('data-duration',0))>0,'Not an animation');early=root.find('{'+SVG+'}metadata');source=json.JSONDecoder().raw_decode(early.text)[0] if early is not None and early.text else {};vector=source.get('kind')=='production-vector'
@@ -189,6 +190,7 @@ def check_svg(file,scenario,example):
  if example.get('slug')=='brute-force' or vector:
   require(vector,'Search animations require a production play screen vector export')
   _production_vector.validate(root,source,example,require)
+  if example.get('slug') in _forced_timeline.SLUGS:_forced_timeline.validate(json.loads(scenario.read_text()),example,source,require)
 
 def validate(root):
  directory=root/'learn'
@@ -242,7 +244,7 @@ def validate(root):
    if slug in ADVANCED:
     require(all(o.get('kind')=='valid' for o in example.get('branchOutcomes',[])),'Contradictory advanced trials need their separate checked native outcome contract')
     _stories.validate_story(data,example)
-   check_svg(folder/(stem+'.svg'),scenario,example);expected|={slug+'/'+stem+'.json',slug+'/'+stem+'.svg'}
+   check_svg(folder/(stem+'.svg'),scenario,{**example,'slug':slug});expected|={slug+'/'+stem+'.json',slug+'/'+stem+'.svg'}
  if 'curriculum' in manifest:_load_sibling('lesson_catalogue').validate_curriculum(json.loads((directory/'curriculum.json').read_text()),manifest)
  require(set(actual)==expected,'Unapproved or missing public lesson files: '+str(set(actual)^expected));return sorted('learn/'+p for p in actual)
 if __name__=='__main__':

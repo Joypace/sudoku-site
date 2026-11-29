@@ -11,6 +11,7 @@ import re
 
 SVG = 'http://www.w3.org/2000/svg'
 ARTWORK = {
+ 'assets/badges/surge.webp': ('73e24f8e995e6c23cd2943e25682c58ed9e731b323eff2120e102985650cf643',128,106),
  'assets/ui/surge-precious.webp': ('a9be3bc616a8f8741861d499f426124d7f0528b59be9721357147a053e375700',505,467),
  'assets/ui/membership/diamond.webp': ('31fcad2b38d803dfdc3dcdc3703eb5daf99f10d1d1f46b1fd79ed2e3cd2e33ff',256,192),
  'assets/content/journey/ui/scroll.webp': ('2296891ee8c7f8b82b1897f4e04c0de82c7aaea670cf5b000c92eb8912258d23',122,179),
