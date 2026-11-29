@@ -4,7 +4,7 @@
     {
       "slug": "full-house",
       "title": "Full House / Last Digit: finish a row, column or box",
-      "description": "Count eight digits, find the missing one, and finish the house. Three real App animations and exact playable puzzles show Full House in a row, column and box.",
+      "description": "Count eight digits, find the missing one, and finish the house. Three real App animations and exact starting puzzles show Full House in a row, column and box.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -21,7 +21,7 @@
     {
       "slug": "naked-single",
       "title": "Naked Single: one candidate remains",
-      "description": "Learn Naked Singles with three original puzzles, exact given-clue explanations, real App double-tap animations and playable starting-grid links.",
+      "description": "Learn Naked Singles with three original puzzles, exact given-clue explanations, real App double-tap animations and starting-grid links.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -38,7 +38,7 @@
     {
       "slug": "hidden-single",
       "title": "Hidden Single: one place for a digit",
-      "description": "Find a Hidden Single in a row, column or box with three original puzzles, real app animations and a play link for each starting grid.",
+      "description": "Find a Hidden Single in a row, column or box with three original puzzles, real app animations and a preview link for each starting grid.",
       "published": "2026-11-25",
       "examples": [
         {
