@@ -187,8 +187,8 @@ def check_svg(file,scenario,example):
    css=e.text or '';require('\\' not in css and '/*' not in css,'Unsupported SVG CSS escaping');faces=re.findall(r'@font-face\{([^{}]+)\}',css);require(''.join('@font-face{'+f+'}' for f in faces)==css,'Only exporter font declarations are permitted')
    for face in faces:require(bool(re.fullmatch(r'font-family:"[^"\\<>]+";font-weight:[1-9]00;src:url\("data:font/ttf;base64,[A-Za-z0-9+/=]+"\) format\("(?:truetype|opentype)"\)',face)),'Unsupported font source')
  meta=root.find('{'+SVG+'}metadata');require(meta is not None and meta.text,'Missing App export provenance');source=json.JSONDecoder().raw_decode(meta.text)[0];require(source.get('productDirty') is False and bool(re.fullmatch('[a-f0-9]{40}',source.get('app',''))) and bool(re.fullmatch('[a-f0-9]{40}',source.get('content',''))),'Unqualified App source');sha=hashlib.sha256(scenario.read_bytes()).hexdigest();require(source.get('story',{}).get('sha256')==sha==example.get('scenarioSHA256'),'Scenario/SVG provenance mismatch')
- if example.get('slug')=='brute-force' or vector:
-  require(vector,'Search animations require a production play screen vector export')
+ if example.get('slug') in ({'brute-force'}|_forced_timeline.SLUGS) or vector:
+  require(vector,'Migrated lessons require a production play screen vector export')
   _production_vector.validate(root,source,example,require)
   if example.get('slug') in _forced_timeline.SLUGS:_forced_timeline.validate(json.loads(scenario.read_text()),example,source,require)
 
