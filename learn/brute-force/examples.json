@@ -43857,7 +43857,18 @@
     "id": "example-1",
     "animation": "example-1.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBQQCCAIHGAVACAN1CSAAAHAEBwIAAAAQBDAAUpcxRoNBYol1doAEIxCmHBqA",
-    "scenarioSHA256": "df9f4bea85facb7152668d164b586791b8f650bd005ca3334558b7720f1f28fd"
+    "scenarioSHA256": "df9f4bea85facb7152668d164b586791b8f650bd005ca3334558b7720f1f28fd",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "6584f5821e98f82f8036d75ed75853498c110c49d35a9b2cc57319e8868ec210",
+      "recordingSHA256": "a0eb0b6e117d506e617faf166cf2b898573e6189b7e7a73e5d068ad14821c661",
+      "traceSHA256": "34eea6f08f82f7abb9149e6c92de7e84def1fae5dbccc00d3082df45904b66f9"
+    }
   },
   {
     "grid": "809530002000000090000906000024700905950000087080359240295673010648192753000845629",
@@ -59224,7 +59235,18 @@
     "id": "example-2",
     "animation": "example-2.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgJUwACAAAACQAAkGAAAkcAkFlQAACHCANZJAKVZzAQZIGSdTAAhFYpA2W0fY",
-    "scenarioSHA256": "47a8c3c3c1a6ce4c23eabad55e71bd86ed8f97bba7b9d6cfb9a2a530773462bb"
+    "scenarioSHA256": "47a8c3c3c1a6ce4c23eabad55e71bd86ed8f97bba7b9d6cfb9a2a530773462bb",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "6584f5821e98f82f8036d75ed75853498c110c49d35a9b2cc57319e8868ec210",
+      "recordingSHA256": "2eb2e8e7c86f441bc1771c2599d6c60941efab115c67c5887bfbf242fb0954b2",
+      "traceSHA256": "d73c0fd4f95221694a7488e4870f7f04e1899e6964c14882582add881b6c79dc"
+    }
   },
   {
     "grid": "090700001210500000030080005004000027309000014050000960900004102000620000000005070",
@@ -75433,6 +75455,17 @@
     "id": "example-3",
     "animation": "example-3.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABCQcAABIQUAAAAwCAAFAEAAAnMJAAAUBQAAlgkAAEECAAYgAAAAAFBwCBdAZS",
-    "scenarioSHA256": "469804834bfd033d392cb739c18b79ccda4672bb98f58373877338e8e1fe4c67"
+    "scenarioSHA256": "469804834bfd033d392cb739c18b79ccda4672bb98f58373877338e8e1fe4c67",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "6584f5821e98f82f8036d75ed75853498c110c49d35a9b2cc57319e8868ec210",
+      "recordingSHA256": "d2612301bfe0128a4d388358a88a8ff0aac33f45fadc43779644d781cc205071",
+      "traceSHA256": "5ddd76fad506b57413d8ea4b632d3f20fe91567f6a88f5ebda59c23ae5a3999b"
+    }
   }
 ]
