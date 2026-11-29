@@ -109,7 +109,10 @@ def validate(root, source, example, require):
  visit(root)
  def visible_vector(node, hidden=False):
   tag = node.tag.rsplit('}',1)[-1]
-  hidden = hidden or tag in {'defs','clipPath','mask','filter','metadata','style','title'} or node.get('display') == 'none' or node.get('opacity') == '0'
+  try:alpha=float(node.get('opacity','1'))
+  except (ValueError,TypeError):alpha=float('nan')
+  require(math.isfinite(alpha) and 0<=alpha<=1,'Invalid static production opacity')
+  hidden = hidden or tag in {'defs','clipPath','mask','filter','metadata','style','title'} or node.get('display') == 'none' or alpha==0
   if not hidden and tag == 'text' and ''.join(node.itertext()).strip():return True
   if not hidden and tag == 'path' and node.get('d','').strip():return True
   return any(visible_vector(child,hidden) for child in node)

@@ -40,6 +40,9 @@ class ProductionVectorContract(unittest.TestCase):
    for value in values:
     node=ET.SubElement(self.root,NS+'set',{'attributeName':name,'to':value,'begin':'0s','dur':'1s','fill':'remove'})
     self.check();self.root.remove(node)
+ def test_zero_opacity_ancestor_does_not_certify_blank_output(self):
+  self.root.set('opacity','0.000')
+  self.reject('meaningful production vectors')
  def test_forged_anchor_and_wrong_story(self):
   self.source['capture']['traceSHA256']='d'*64;self.reject('anchor')
   self.source['capture']=copy.deepcopy(self.example['productionCapture'])
