@@ -164,29 +164,31 @@ _multicoloring=_load_sibling('multicoloring')
 PROOFS['multi-coloring']=lambda example:_multicoloring.validate(example,base=_intermediate,advanced=_advanced)
 for _slug in ADVANCED:PROOFS[_slug]=lambda example,slug=_slug:_advanced.validate_pattern(slug,example)
 
+_production_vector=_load_sibling('production_vector_export')
+
 def check_svg(file,scenario,example):
- raw=file.read_text();without_declaration=re.sub(r'^\s*<\?xml\s[^?]*\?>','',raw,count=1);require('<?' not in without_declaration,'SVG processing instructions are forbidden');require('<!DOCTYPE' not in raw.upper() and '<!ENTITY' not in raw.upper(),'External XML declarations are forbidden');root=ET.fromstring(raw);require(root.tag=='{'+SVG+'}svg','Not a standalone SVG');require(float(root.attrib.get('data-duration',0))>0,'Not an animation')
+ raw=file.read_text();without_declaration=re.sub(r'^\s*<\?xml\s[^?]*\?>','',raw,count=1);require('<?' not in without_declaration,'SVG processing instructions are forbidden');require('<!DOCTYPE' not in raw.upper() and '<!ENTITY' not in raw.upper(),'External XML declarations are forbidden');root=ET.fromstring(raw);require(root.tag=='{'+SVG+'}svg','Not a standalone SVG');require(float(root.attrib.get('data-duration',0))>0,'Not an animation');early=root.find('{'+SVG+'}metadata');source=json.JSONDecoder().raw_decode(early.text)[0] if early is not None and early.text else {};vector=source.get('kind')=='production-vector'
  for e in root.iter():
-  require(e.tag.startswith('{'+SVG+'}') and e.tag.rsplit('}',1)[-1] in TAGS,'Unsupported SVG element');tag=e.tag.rsplit('}',1)[-1]
+  require(e.tag.startswith('{'+SVG+'}') and e.tag.rsplit('}',1)[-1] in (TAGS|{'mask','linearGradient','radialGradient','stop'} if vector else TAGS),'Unsupported SVG element');tag=e.tag.rsplit('}',1)[-1]
   for name,value in e.attrib.items():
    local=name.rsplit('}',1)[-1];require(local not in ['base','style'],'Inline SVG base/style attributes are forbidden');require('\\' not in value,'SVG attribute escaping is forbidden');require(not local.lower().startswith('on'),'SVG event handler forbidden');require('javascript:' not in value.lower(),'Executable SVG attribute')
    if local=='href':require(bool(re.fullmatch(r'#[A-Za-z_][A-Za-z0-9_.:-]*',value)) or bool(re.fullmatch(r'data:image/(?:png|webp);base64,[A-Za-z0-9+/=]+',value)),'External or executable SVG resource')
    for target in re.findall(r'url\(\s*["\']?([^\)"\']+)',value,flags=re.IGNORECASE):require(target.startswith('#'),'External SVG attribute resource')
   if tag=='set':
-   require(set(e.attrib)<={'attributeName','to','begin','dur','fill'} and e.attrib.get('attributeName')=='display' and e.attrib.get('to')=='inline' and e.attrib.get('fill') in ['freeze','remove'],'Unsupported SVG animation target')
+   permitted=e.attrib.get('attributeName')=='display' and e.attrib.get('to') in (['inline','none'] if vector else ['inline'])
+   if vector and e.attrib.get('attributeName')=='opacity':
+    try:permitted=bool(re.fullmatch(r'(?:0(?:\.\d+)?|1(?:\.0+)?)',e.attrib.get('to','')))
+    except (ValueError,TypeError):permitted=False
+   require(set(e.attrib)<={'attributeName','to','begin','dur','fill'} and permitted and e.attrib.get('fill') in ['freeze','remove'],'Unsupported SVG animation target')
    require(bool(re.fullmatch(r'\d+(?:\.\d+)?s',e.attrib.get('begin',''))),'Unsupported animation trigger')
    if 'dur' in e.attrib:require(bool(re.fullmatch(r'\d+(?:\.\d+)?s',e.attrib['dur'])),'Unsupported animation duration')
   if tag=='style':
    css=e.text or '';require('\\' not in css and '/*' not in css,'Unsupported SVG CSS escaping');faces=re.findall(r'@font-face\{([^{}]+)\}',css);require(''.join('@font-face{'+f+'}' for f in faces)==css,'Only exporter font declarations are permitted')
    for face in faces:require(bool(re.fullmatch(r'font-family:"[^"\\<>]+";font-weight:[1-9]00;src:url\("data:font/ttf;base64,[A-Za-z0-9+/=]+"\) format\("(?:truetype|opentype)"\)',face)),'Unsupported font source')
  meta=root.find('{'+SVG+'}metadata');require(meta is not None and meta.text,'Missing App export provenance');source=json.JSONDecoder().raw_decode(meta.text)[0];require(source.get('productDirty') is False and bool(re.fullmatch('[a-f0-9]{40}',source.get('app',''))) and bool(re.fullmatch('[a-f0-9]{40}',source.get('content',''))),'Unqualified App source');sha=hashlib.sha256(scenario.read_bytes()).hexdigest();require(source.get('story',{}).get('sha256')==sha==example.get('scenarioSHA256'),'Scenario/SVG provenance mismatch')
- if example.get('slug')=='brute-force':
-  capture=source.get('capture',{})
-  require(type(capture) is dict and capture.get('surface')=='EnginePlayScreen' and capture.get('method')=='RenderRepaintBoundary.toImage' and capture.get('viewport')==[390,844] and source.get('rasterLayers')==['full production play screen'],'Search animations must record the full production play screen')
-  require(all(type(capture.get(k)) is str and re.fullmatch('[a-f0-9]{64}',capture[k]) for k in ['harnessSHA256','recordingSHA256']),'Bind the production play screen capture and actual recording')
-  require(not any(e.tag.rsplit('}',1)[-1] in {'path','rect','circle','ellipse','text','tspan'} for e in root.iter()),'Do not redraw production play screen components')
-  images=list(root.iter('{'+SVG+'}image'))
-  require(root.get('viewBox')=='0 0 390 844' and any(float(e.get('x',0))==0 and float(e.get('y',0))==0 and float(e.get('width',0))==390 and float(e.get('height',0))==844 and e.get('href','').startswith(('data:image/png;base64,','data:image/webp;base64,')) for e in images),'Production play screen needs a complete embedded screen frame')
+ if example.get('slug')=='brute-force' or vector:
+  require(vector,'Search animations require a production play screen vector export')
+  _production_vector.validate(root,source,example,require)
 
 def validate(root):
  directory=root/'learn'

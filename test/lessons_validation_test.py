@@ -34,7 +34,7 @@ class Contract(unittest.TestCase):
    module.check_svg(exported,scenario,example)
   meta.update(capture={'surface':'EnginePlayScreen','method':'RenderRepaintBoundary.toImage','viewport':[390,844],'harnessSHA256':'a'*64,'recordingSHA256':'b'*64},rasterLayers=['full production play screen'])
   exported.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" data-duration="1"><metadata>'+json.dumps(meta)+'</metadata></svg>')
-  with self.assertRaisesRegex(ValueError,'complete embedded screen frame'):
+  with self.assertRaisesRegex(ValueError,'production play screen vector export'):
    module.check_svg(exported,scenario,example)
  def test_same_publication_date_is_valid_but_duplicate_slug_is_not(self):
   lessons=json.loads((ROOT/'learn/manifest.json').read_text())['lessons'];dates=[x['published'] for x in lessons];self.assertLess(len(set(dates)),len(dates));module.validate(ROOT)
