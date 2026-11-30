@@ -100,12 +100,25 @@
         ]
       ]
     },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "sourceFamily": "36ee5bb56bbbef80",
     "id": "example-1",
     "animation": "example-1.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABQFNoACAAAUUIEICVBglQgDAAhAZRAJABQJhQUUkHAAKHEGkFNpUCAACctLNH",
-    "scenarioSHA256": "3c3737f2e662d08078eb037f2efeec2ec8f5fb082dfeb3849f18f63537ab7c7d"
+    "scenarioSHA256": "3c3737f2e662d08078eb037f2efeec2ec8f5fb082dfeb3849f18f63537ab7c7d",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "e60ef3f6316cfe3519ae8b45047ff87d0bc3661f90e2074cca5c3810b4c3d7e0",
+      "recordingSHA256": "f4a9468d7c544768c714d51fdcf5d6a2f7e60f9edd3a9cf75327d356be72a44b",
+      "traceSHA256": "a9a8656adf38d797974d526b7ce05b590f8f6f2960828189ca19517d7ec918b5"
+    },
+    "productionTimelineSHA256": "d1dff3b1ed1c83a611dabd61a666cef43e0a2a2e156f2a4d7c4b4e3799204cf1",
+    "productionRecipeSHA256": "8c0be729cd6de5dbdeca89d3fc4ab8f6fbe9fce847f3893ae9a6e3a7bf31bf7e"
   },
   {
     "slug": "xy-wing",
@@ -208,12 +221,25 @@
         ]
       ]
     },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "sourceFamily": "b33e792530076be7",
     "id": "example-2",
     "animation": "example-2.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcEEFaSkGAgUUJRRpAwiXVCNhVAYBAJFgCYBFZ4lUEjQlAQkGMZIGRQDbLm1I",
-    "scenarioSHA256": "0ba673335e9b660a17c690eb856f14fc0bb4f721fcc385f906542ab7e6872389"
+    "scenarioSHA256": "0ba673335e9b660a17c690eb856f14fc0bb4f721fcc385f906542ab7e6872389",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "b61655887bf70962bdf1b92bca97afb6199799af138595c94c16e9bc35040dd1",
+      "recordingSHA256": "80214832466112c3f9c79329356864b85e895eb06c137dabf7d9c35b34244055",
+      "traceSHA256": "2bc946051b162087871bd0d33ae47f26a1b6cb31feee0219703bca9c7df351d2"
+    },
+    "productionTimelineSHA256": "cbf70b871c9605b593a1cdda5a8a18ff62d36f09216fab0676ea9b7735233ce8",
+    "productionRecipeSHA256": "846b888107f6caa8702ddbb0d183b1036192c1e011aad6e88e9c24e0ba94e89c"
   },
   {
     "slug": "xy-wing",
@@ -316,11 +342,24 @@
         ]
       ]
     },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "sourceFamily": "45bc8a460189ca11",
     "id": "example-3",
     "animation": "example-3.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBwQjYBAEeWAwJjgVdJgwJXAEAFkEBzAHMBAAMAACAAABAIMgcCE5AGDAmrLs",
-    "scenarioSHA256": "c6a75f150c5af7eb4729af6a1d2ed5e371ef6dcca2d5f184860d212b76d74d15"
+    "scenarioSHA256": "c6a75f150c5af7eb4729af6a1d2ed5e371ef6dcca2d5f184860d212b76d74d15",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "35c90e0d08ceb19c14e1a953926d393a1f6e2a3b3aa8462ecbcabb6025e1a9af",
+      "recordingSHA256": "2c5bff5aec922f0a6dd18778b79704292aea5038040fb192698078d1df7b712f",
+      "traceSHA256": "a2e9684a6fa9401d81f4da071c31202d51ea0616ef2a4939555b1d443c8d6895"
+    },
+    "productionTimelineSHA256": "f75f6e5f0c5d94c08d9e943f807f34781c00ce2ae4b2e31db59698e6daaec6d5",
+    "productionRecipeSHA256": "388327399856e89fe0c8bfa18d06a87b7f14a8b6c1ed4d8bc5d87feb75e19e98"
   }
 ]

@@ -1,0 +1,1748 @@
+[
+  {
+    "slug": "skyscraper",
+    "index": 1,
+    "example": {
+      "animation": "example-1.svg",
+      "branches": [
+        [
+          [
+            40,
+            4
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            27,
+            9
+          ]
+        ],
+        [
+          [
+            40,
+            9
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          9,
+          1
+        ],
+        [
+          0,
+          4,
+          9,
+          1
+        ]
+      ],
+      "grid": "004500710000000039100080054000267040800100060600050090008000900050030000090000400",
+      "id": "example-1",
+      "labels": [
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          4,
+          9
+        ],
+        [
+          3,
+          0,
+          9
+        ],
+        [
+          4,
+          4,
+          9
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 9,
+        "eliminations": [
+          [
+            38,
+            9
+          ]
+        ],
+        "links": [
+          [
+            0,
+            27
+          ],
+          [
+            4,
+            40
+          ]
+        ],
+        "orientation": "columns"
+      },
+      "scenarioSHA256": "dd0c3dcd865968bdbf0f392eea30e1cc56c533d0e4947a8bca0eedaba7776947",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAEUAcQAAAAA5EACABUAAJnBAgAEABgYABQCQAIAAkABQAwAACQAAQACHAo4k",
+      "slug": "skyscraper",
+      "sourceFamily": "cc6fd0a85fd0d53f",
+      "targets": [
+        [
+          38,
+          9
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 40,
+      "digits": [
+        4,
+        9
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            0,
+            0,
+            9,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            0,
+            0,
+            9
+          ],
+          [
+            3,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            0,
+            4,
+            9,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            0,
+            4,
+            9
+          ],
+          [
+            4,
+            4,
+            9
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          40,
+          4
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          27,
+          9
+        ]
+      ],
+      [
+        [
+          40,
+          9
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        38,
+        9
+      ]
+    ]
+  },
+  {
+    "slug": "skyscraper",
+    "index": 2,
+    "example": {
+      "animation": "example-2.svg",
+      "branches": [
+        [
+          [
+            34,
+            6
+          ]
+        ],
+        [
+          [
+            34,
+            9
+          ],
+          [
+            28,
+            6
+          ],
+          [
+            8,
+            6
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          1,
+          9
+        ],
+        [
+          3,
+          0,
+          1,
+          9
+        ]
+      ],
+      "grid": "502107030100032700000090210204713508000050102851926374705309621023061057610275003",
+      "id": "example-2",
+      "labels": [
+        [
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          8,
+          6
+        ],
+        [
+          3,
+          1,
+          6
+        ],
+        [
+          3,
+          7,
+          6
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 6,
+        "eliminations": [
+          [
+            16,
+            6
+          ]
+        ],
+        "links": [
+          [
+            1,
+            8
+          ],
+          [
+            28,
+            34
+          ]
+        ],
+        "orientation": "rows"
+      },
+      "scenarioSHA256": "e6194f8b0e553f25c1d4013e20d8288c04ad49c006b2a0ad23628d33375a2b4a",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUCEHAwEAAycAAACQIQIEcTUIAABQEChRkmN0cFMJYhAjBhBXYQJ1ADBGP1ZL",
+      "slug": "skyscraper",
+      "sourceFamily": "c70462e72e04671b",
+      "targets": [
+        [
+          16,
+          6
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 34,
+      "digits": [
+        6,
+        9
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            0,
+            0,
+            1,
+            9
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            8,
+            6
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            3,
+            0,
+            1,
+            9
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            3,
+            1,
+            6
+          ],
+          [
+            3,
+            7,
+            6
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          34,
+          6
+        ]
+      ],
+      [
+        [
+          34,
+          9
+        ],
+        [
+          28,
+          6
+        ],
+        [
+          8,
+          6
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        16,
+        6
+      ]
+    ]
+  },
+  {
+    "slug": "skyscraper",
+    "index": 3,
+    "example": {
+      "animation": "example-3.svg",
+      "branches": [
+        [
+          [
+            41,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            45,
+            8
+          ]
+        ],
+        [
+          [
+            41,
+            8
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          9,
+          1
+        ],
+        [
+          0,
+          5,
+          9,
+          1
+        ]
+      ],
+      "grid": "014000275000070318730002004401356700370000040000247100100029407940000020260080000",
+      "id": "example-3",
+      "labels": [
+        [
+          0,
+          0,
+          8
+        ],
+        [
+          0,
+          5,
+          8
+        ],
+        [
+          4,
+          5,
+          8
+        ],
+        [
+          5,
+          0,
+          8
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 8,
+        "eliminations": [
+          [
+            38,
+            8
+          ]
+        ],
+        "links": [
+          [
+            0,
+            45
+          ],
+          [
+            5,
+            41
+          ]
+        ],
+        "orientation": "columns"
+      },
+      "scenarioSHA256": "5f73c15d3ae6bf104b9e57d36ae93bfb5dc531f178b621091b7890eecd318c6a",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAUAAJ1AABwMYcwACAEQBNWcANwAABAAAJHEAEAApQHlAAAAgJgCAAAAiucQB",
+      "slug": "skyscraper",
+      "sourceFamily": "8f80967177d05ff2",
+      "targets": [
+        [
+          38,
+          8
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 41,
+      "digits": [
+        1,
+        8
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            0,
+            0,
+            9,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            0,
+            5,
+            9,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            0,
+            5,
+            8
+          ],
+          [
+            4,
+            5,
+            8
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          41,
+          1
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          45,
+          8
+        ]
+      ],
+      [
+        [
+          41,
+          8
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        38,
+        8
+      ]
+    ]
+  },
+  {
+    "slug": "two-string-kite",
+    "index": 1,
+    "example": {
+      "animation": "example-1.svg",
+      "branches": [
+        [
+          [
+            20,
+            2
+          ],
+          [
+            29,
+            6
+          ]
+        ],
+        [
+          [
+            20,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          1,
+          9
+        ],
+        [
+          0,
+          2,
+          9,
+          1
+        ]
+      ],
+      "grid": "004801792807000401010004508000000053100000627073000014631947285420000379709300146",
+      "id": "example-1",
+      "labels": [
+        [
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          3,
+          2,
+          6
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 6,
+        "eliminations": [
+          [
+            31,
+            6
+          ]
+        ],
+        "links": [
+          [
+            1,
+            4
+          ],
+          [
+            20,
+            29
+          ]
+        ]
+      },
+      "scenarioSHA256": "1a9e6b37fccf60ffe204e354d27e45f2a97f5d8016ff05d2e415c962b772989d",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAEgBeSgHAAQBAQAEUIAAAABTEAAAYnBzAAAUYxlHKFQgAAN5cJMAFGC4t34-",
+      "slug": "two-string-kite",
+      "sourceFamily": "b1482dc452ad3bbb",
+      "targets": [
+        [
+          31,
+          6
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 20,
+      "digits": [
+        2,
+        6
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            0,
+            0,
+            1,
+            9
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            0,
+            2,
+            9,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            2,
+            2,
+            6
+          ],
+          [
+            3,
+            2,
+            6
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          20,
+          2
+        ],
+        [
+          29,
+          6
+        ]
+      ],
+      [
+        [
+          20,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        31,
+        6
+      ]
+    ]
+  },
+  {
+    "slug": "two-string-kite",
+    "index": 2,
+    "example": {
+      "animation": "example-2.svg",
+      "branches": [
+        [
+          [
+            46,
+            1
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        [
+          [
+            46,
+            6
+          ],
+          [
+            19,
+            1
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          3,
+          0,
+          1,
+          9
+        ],
+        [
+          0,
+          1,
+          9,
+          1
+        ]
+      ],
+      "grid": "607300421034270896802400753029803674703900218408702935281637549975100362346529187",
+      "id": "example-2",
+      "labels": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          5,
+          1,
+          1
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 1,
+        "eliminations": [
+          [
+            22,
+            1
+          ]
+        ],
+        "links": [
+          [
+            27,
+            31
+          ],
+          [
+            46,
+            19
+          ]
+        ]
+      },
+      "scenarioSHA256": "651a09a71f69a3773686098c024d43a6e6ca501b97011a73059712712194565e",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABYHMAQhA0JwiWgCQAdTApgDZ0cDkAIYQIcCk1KBY3VJl1EANiNGUpGHACo9JO",
+      "slug": "two-string-kite",
+      "sourceFamily": "8f4bde57fd760e84",
+      "targets": [
+        [
+          22,
+          1
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 46,
+      "digits": [
+        1,
+        6
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            3,
+            0,
+            1,
+            9
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            0,
+            1,
+            9,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            5,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          46,
+          1
+        ],
+        [
+          31,
+          1
+        ]
+      ],
+      [
+        [
+          46,
+          6
+        ],
+        [
+          19,
+          1
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        22,
+        1
+      ]
+    ]
+  },
+  {
+    "slug": "two-string-kite",
+    "index": 3,
+    "example": {
+      "animation": "example-3.svg",
+      "branches": [
+        [
+          [
+            64,
+            3
+          ],
+          [
+            61,
+            3
+          ]
+        ],
+        [
+          [
+            64,
+            7
+          ],
+          [
+            28,
+            3
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          6,
+          0,
+          1,
+          9
+        ],
+        [
+          0,
+          1,
+          9,
+          1
+        ]
+      ],
+      "grid": "020500086590867300860200000000082100259070008018005000082400507000058200145723869",
+      "id": "example-3",
+      "labels": [
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          6,
+          0,
+          3
+        ],
+        [
+          6,
+          7,
+          3
+        ],
+        [
+          7,
+          1,
+          3
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 3,
+        "eliminations": [
+          [
+            34,
+            3
+          ]
+        ],
+        "links": [
+          [
+            54,
+            61
+          ],
+          [
+            64,
+            28
+          ]
+        ]
+      },
+      "scenarioSHA256": "2f3c7c107bf9632552b12bef2f4720d6b95e5e9014d9e04cd216f83230a252f1",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAgUACGWQhnMAhgIAAAAACCEAJZBwAIAYAFAACCQAUHAABYIAFFcjhpA-ANOl",
+      "slug": "two-string-kite",
+      "sourceFamily": "093dc1067532cb9a",
+      "targets": [
+        [
+          34,
+          3
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 64,
+      "digits": [
+        3,
+        7
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            6,
+            0,
+            1,
+            9
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            6,
+            0,
+            3
+          ],
+          [
+            6,
+            7,
+            3
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            0,
+            1,
+            9,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            7,
+            1,
+            3
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          64,
+          3
+        ],
+        [
+          61,
+          3
+        ]
+      ],
+      [
+        [
+          64,
+          7
+        ],
+        [
+          28,
+          3
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        34,
+        3
+      ]
+    ]
+  },
+  {
+    "slug": "xy-wing",
+    "index": 1,
+    "example": {
+      "animation": "example-1.svg",
+      "branches": [
+        [
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            7
+          ]
+        ],
+        [
+          [
+            29,
+            6
+          ],
+          [
+            45,
+            7
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          1
+        ],
+        [
+          5,
+          0,
+          1,
+          1
+        ]
+      ],
+      "grid": "405368002000014508108095060950803000840651009001409850514907000287106905369502000",
+      "id": "example-1",
+      "labels": [
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          5,
+          0,
+          6
+        ],
+        [
+          5,
+          0,
+          7
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 7,
+        "digits": [
+          2,
+          6
+        ],
+        "eliminations": [
+          [
+            49,
+            7
+          ]
+        ],
+        "pivot": 29,
+        "wings": [
+          31,
+          45
+        ]
+      },
+      "scenarioSHA256": "3c3737f2e662d08078eb037f2efeec2ec8f5fb082dfeb3849f18f63537ab7c7d",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABQFNoACAAAUUIEICVBglQgDAAhAZRAJABQJhQUUkHAAKHEGkFNpUCAACctLNH",
+      "slug": "xy-wing",
+      "sourceFamily": "36ee5bb56bbbef80",
+      "targets": [
+        [
+          49,
+          7
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 29,
+      "digits": [
+        2,
+        6
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            3,
+            2,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            3,
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            6
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            3,
+            4,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            3,
+            4,
+            2
+          ],
+          [
+            3,
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            5,
+            0,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            5,
+            0,
+            6
+          ],
+          [
+            5,
+            0,
+            7
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          29,
+          2
+        ],
+        [
+          31,
+          7
+        ]
+      ],
+      [
+        [
+          29,
+          6
+        ],
+        [
+          45,
+          7
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        49,
+        7
+      ]
+    ]
+  },
+  {
+    "slug": "xy-wing",
+    "index": 2,
+    "example": {
+      "animation": "example-2.svg",
+      "branches": [
+        [
+          [
+            76,
+            7
+          ],
+          [
+            68,
+            3
+          ]
+        ],
+        [
+          [
+            76,
+            8
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          1,
+          1
+        ],
+        [
+          7,
+          5,
+          1,
+          1
+        ],
+        [
+          8,
+          4,
+          1,
+          1
+        ]
+      ],
+      "grid": "704105692906020514251469030897542361540601009160098045678954123425010906319206450",
+      "id": "example-2",
+      "labels": [
+        [
+          0,
+          4,
+          3
+        ],
+        [
+          0,
+          4,
+          8
+        ],
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          7,
+          5,
+          7
+        ],
+        [
+          8,
+          4,
+          7
+        ],
+        [
+          8,
+          4,
+          8
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 3,
+        "digits": [
+          7,
+          8
+        ],
+        "eliminations": [
+          [
+            14,
+            3
+          ]
+        ],
+        "pivot": 76,
+        "wings": [
+          4,
+          68
+        ]
+      },
+      "scenarioSHA256": "0ba673335e9b660a17c690eb856f14fc0bb4f721fcc385f906542ab7e6872389",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcEEFaSkGAgUUJRRpAwiXVCNhVAYBAJFgCYBFZ4lUEjQlAQkGMZIGRQDbLm1I",
+      "slug": "xy-wing",
+      "sourceFamily": "b33e792530076be7",
+      "targets": [
+        [
+          14,
+          3
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 76,
+      "digits": [
+        7,
+        8
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            0,
+            4,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            0,
+            4,
+            8
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            7,
+            5,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            7,
+            5,
+            3
+          ],
+          [
+            7,
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            8,
+            4,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            8,
+            4,
+            7
+          ],
+          [
+            8,
+            4,
+            8
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          76,
+          7
+        ],
+        [
+          68,
+          3
+        ]
+      ],
+      [
+        [
+          76,
+          8
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        14,
+        3
+      ]
+    ]
+  },
+  {
+    "slug": "xy-wing",
+    "index": 3,
+    "example": {
+      "animation": "example-3.svg",
+      "branches": [
+        [
+          [
+            29,
+            6
+          ],
+          [
+            36,
+            1
+          ]
+        ],
+        [
+          [
+            29,
+            9
+          ],
+          [
+            33,
+            1
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          6,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          1,
+          1
+        ]
+      ],
+      "grid": "070423601004796030263815749830257004005904073007301000300002000001008320702139006",
+      "id": "example-3",
+      "labels": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          3,
+          2,
+          9
+        ],
+        [
+          3,
+          6,
+          1
+        ],
+        [
+          3,
+          6,
+          9
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          6
+        ]
+      ],
+      "origin": "original Sudoku Let’s Try practice puzzle",
+      "pattern": {
+        "digit": 1,
+        "digits": [
+          6,
+          9
+        ],
+        "eliminations": [
+          [
+            42,
+            1
+          ]
+        ],
+        "pivot": 29,
+        "wings": [
+          33,
+          36
+        ]
+      },
+      "scenarioSHA256": "c6a75f150c5af7eb4729af6a1d2ed5e371ef6dcca2d5f184860d212b76d74d15",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBwQjYBAEeWAwJjgVdJgwJXAEAFkEBzAHMBAAMAACAAABAIMgcCE5AGDAmrLs",
+      "slug": "xy-wing",
+      "sourceFamily": "45bc8a460189ca11",
+      "targets": [
+        [
+          42,
+          1
+        ]
+      ]
+    },
+    "coverage": {
+      "cell": 29,
+      "digits": [
+        6,
+        9
+      ],
+      "kind": "founder-candidates"
+    },
+    "inspections": [
+      {
+        "frames": [
+          [
+            3,
+            2,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            3,
+            2,
+            9
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            3,
+            6,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            3,
+            6,
+            1
+          ],
+          [
+            3,
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "frames": [
+          [
+            4,
+            0,
+            1,
+            1
+          ]
+        ],
+        "kind": "statusStop",
+        "labels": [
+          [
+            4,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            6
+          ]
+        ]
+      }
+    ],
+    "branches": [
+      [
+        [
+          29,
+          6
+        ],
+        [
+          36,
+          1
+        ]
+      ],
+      [
+        [
+          29,
+          9
+        ],
+        [
+          33,
+          1
+        ]
+      ]
+    ],
+    "targets": [
+      [
+        42,
+        1
+      ]
+    ]
+  }
+]
