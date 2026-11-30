@@ -1,7 +1,7 @@
 [
   {
     "grid": "005100020008600000019000060090843070807500030003217890084900006900008240370400089",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "sourceFamily": "6047cf4ed615bc64",
     "initialStatus": "dilemma",
     "initialSingles": 0,
@@ -21,11 +21,24 @@
     "id": "example-1",
     "animation": "example-1.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAFEAAgAIYAAAAZAABgCQhDBwgHUAAwADIXiQCEkAAGkAAIJANwQACJCVo_uk",
-    "scenarioSHA256": "2aad3ed599867f327f5fa46ceba3400cab4eb27bace6c66107590d295588bb20"
+    "scenarioSHA256": "2aad3ed599867f327f5fa46ceba3400cab4eb27bace6c66107590d295588bb20",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "72109f71e64d90d4439fa24e143ef10f00ae32085344fae99f9202b39c8c7dee",
+      "recordingSHA256": "946c50567bb4f38bd8cb1ca5542a76ea0b27e7c8ca6292754d7d61cd08300c82",
+      "traceSHA256": "d904660beeb0254107d1c6c56d931af5fa55684113c39543f2ac6ac094d70fa5"
+    },
+    "productionTimelineSHA256": "88c1cefbf340fc048daf5f7fff5b11237f2d1f3ca73e103885dfbf44fc7542cd",
+    "productionRecipeSHA256": "050dab41a2947961874200f14c1779a81e0db98d4e15f320b43e7244640ca5e3"
   },
   {
     "grid": "003000000020386009009000063000070600000400010200030005050000240002050008080001000",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "sourceFamily": "fa40caef126d793e",
     "initialStatus": "dilemma",
     "initialSingles": 0,
@@ -45,11 +58,24 @@
     "id": "example-2",
     "animation": "example-2.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABADAAAAAgOGAJAJAABjAABwYAAAQAAQIAAwAFBQAAJAACBQAICAABAADv0H0S",
-    "scenarioSHA256": "04ee94a0f501dc1c04d177dc0ed3ee326b34b1dfee66dd2fff351a09a2578b05"
+    "scenarioSHA256": "04ee94a0f501dc1c04d177dc0ed3ee326b34b1dfee66dd2fff351a09a2578b05",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "05d03cadff9643a087efa1b9fea866a4da37652a1c5d3497dbe9fe4efe7515ee",
+      "recordingSHA256": "cf4410b2d056bf98b70c13a8d28a494b3c6c57a34ac5f74e2c8f6d460a81bfe8",
+      "traceSHA256": "eeaa283ab5eee2dd328e319b9092ccfacf73d3cd7a0bda5900f0e522581bbbb5"
+    },
+    "productionTimelineSHA256": "c8aa1f75ec86aacc65cca5e8b206c2f725ab6b32e0f31c81351f4d86b45c6ad9",
+    "productionRecipeSHA256": "ebadb1f64f323a915f7e1a14c674f1666f423cd0d25057527b76388798153cda"
   },
   {
     "grid": "070300050000800000200160000700000024900000700060003000625934000807006409094000000",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "sourceFamily": "059c64cf73dc346d",
     "initialStatus": "dilemma",
     "initialSingles": 0,
@@ -70,6 +96,19 @@
     "id": "example-3",
     "animation": "example-3.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBwMABQAAgAAAIAFgAAcAAAAkkAAAcABgADAAYlk0AAgHAGQJCUAAAACtr_88",
-    "scenarioSHA256": "afc57d4ba10d78fdf177f498fac4392580df1f544a0550b349a54be937014cb4"
+    "scenarioSHA256": "afc57d4ba10d78fdf177f498fac4392580df1f544a0550b349a54be937014cb4",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "0b154274f02e9a2313f63203097eeeacd13a6f1a63d357507b21fde28ea3a67d",
+      "recordingSHA256": "b6060049214ba6cb7b24266ff80a4aeaf162cd5656a5365003e70191c4ba0f29",
+      "traceSHA256": "49b978014843e8ab459e8112f90e875936b5517124c2fe318fc08a4688e145da"
+    },
+    "productionTimelineSHA256": "597f946ad58505a4799e6fefe37f6a069d4e71996de98bf6a031e0c0b9c1fa15",
+    "productionRecipeSHA256": "c2b1a460b8e101c2a1ff4fcec6ff55b1c045c9ce2442645aface3fe22cfcbbe4"
   }
 ]
