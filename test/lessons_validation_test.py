@@ -12,9 +12,9 @@ class Contract(unittest.TestCase):
   shutil.copyfile(ROOT/'learn/curriculum.json',self.learn/'curriculum.json')
   for n,c in enumerate(self.cases,1):
    data=(ROOT/f'learn/x-wing/example-{n}.json').read_bytes();(self.folder/f'example-{n}.json').write_bytes(data)
-   # Minimal non-executable SVG fixture tests this parser contract, not UI fidelity.
-   meta={'app':'1d3fa459e04d2ddbc5fcba8344fec78474af8c93','content':'b7794cfad7e427e85d4a302130dee5a98b9f4b90','productDirty':False,'story':{'sha256':hashlib.sha256(data).hexdigest()}}
-   (self.folder/f'example-{n}.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" data-duration="1"><metadata>'+json.dumps(meta)+'</metadata><g id="frame" display="none"><set attributeName="display" to="inline" begin="0s" dur="1s" fill="remove"/></g></svg>')
+   # Migrated routes must use their current, source-bound production vectors.
+   # Keeping the real export makes every mutation test start from valid input.
+   shutil.copyfile(ROOT/f'learn/x-wing/example-{n}.svg',self.folder/f'example-{n}.svg')
   self.write()
  def tearDown(self):self.temp.cleanup()
  def write(self):
