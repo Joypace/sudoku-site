@@ -14,7 +14,12 @@ class IntermediateLessons(unittest.TestCase):
    for n,c in enumerate(cases,1):
     with self.subTest(slug=slug,example=n):
      rules.unique_solution(c['grid']);rules.PROOFS[slug](c)
-     story=json.loads((ROOT/'learn'/slug/f'example-{n}.json').read_text());rules._stories.validate_story(story,c)
+     story_path=ROOT/'learn'/slug/f'example-{n}.json';story=json.loads(story_path.read_text())
+     if slug in rules._lesson_experience_v5.SLUGS:
+      # The original theorem remains a certificate; the current demonstration
+      # uses the requested focus-digit placement cover and direct highlights.
+      rules.check_svg(ROOT/'learn'/slug/f'example-{n}.svg',story_path,{**c,'slug':slug})
+     else:rules._stories.validate_story(story,c)
  def test_removing_trials_targets_or_complete_native_premises_is_rejected(self):
   for slug,cases in self.examples.items():
    e=cases[0]
