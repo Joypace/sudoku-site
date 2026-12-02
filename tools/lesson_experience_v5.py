@@ -8,7 +8,12 @@ import copy
 import hashlib
 import json
 import re
-import skyscraper_lesson_plan as lesson
+from pathlib import Path
+import importlib.util
+
+_plan_spec = importlib.util.spec_from_file_location('skyscraper_lesson_plan', Path(__file__).with_name('skyscraper_lesson_plan.py'))
+lesson = importlib.util.module_from_spec(_plan_spec)
+_plan_spec.loader.exec_module(lesson)
 
 SLUGS = frozenset({'skyscraper'})
 ANCHORS = frozenset({'productionCapture', 'productionRecipeSHA256', 'productionTimelineSHA256'})

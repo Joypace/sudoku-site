@@ -7,6 +7,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import subprocess
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -37,6 +38,13 @@ class PublicV5Tests(unittest.TestCase):
         raw = json.dumps(packet, ensure_ascii=False, indent=2).encode('utf-8')
         f['source']['lessonExperience']['recipeText'] = raw.decode('utf-8')
         f['source']['recipeSHA256'] = f['example']['productionRecipeSHA256'] = sha(raw)
+
+    def test_owning_validator_imports_without_tools_on_python_path(self):
+        # The production owner is also loaded by absolute filename in isolated
+        # validation tools. No PYTHONPATH or earlier test may supply its sibling.
+        script="import importlib.util,sys;from pathlib import Path;p=Path(sys.argv[1]);s=importlib.util.spec_from_file_location('isolated_owner',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)"
+        result=subprocess.run([sys.executable,'-I','-B','-c',script,str(SITE/'tools/validate_lessons.py')],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
 
     def test_actual_accepted_fixture_positive_original_certificate_unchanged(self):
         f = fixture(); before = copy.deepcopy(f); p = self.validate(f)
