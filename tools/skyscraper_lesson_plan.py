@@ -1,0 +1,317 @@
+"""Private/public-proposal v5 Skyscraper chapter consumer. Structural admission; no solver or runtime claims.
+
+The caller supplies the ORIGINAL owning proof and ordinary-position functions.
+Actual forcedness, prefix validity and target opposition require separate Core
+qualification. This proposal does not infer those facts from a valid old tree.
+"""
+import json
+import hashlib
+import copy
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
+
+
+def same(a, b):
+    return canonical(a) == canonical(b)
+
+
+def integer(v, low, high):
+    require(type(v) is int and low <= v <= high, 'Exact bounded integer required')
+
+
+def validate_plan(example, plan, *, proof, position):
+    # Trusted route is fixed by this deliberately one-profile proposal.
+    proof('skyscraper', example)
+    grid, units, cs = position(example)
+    require(type(plan) is dict and set(plan) == {
+        'schema', 'profile', 'focusDigit', 'highlight',
+        'demonstrationBranches', 'coverage'}, 'Exact lessonPlan schema required')
+    integer(plan['schema'], 1, 1)
+    require(plan['profile'] == 'skyscraper', 'Trusted profile differs')
+    p = example['pattern']; d = p['digit']; integer(d, 1, 9)
+    require(type(plan['focusDigit']) is int and plan['focusDigit'] == d, 'Technique conclusion digit required')
+    links = p['links']; kind = 'column' if p['orientation'] == 'columns' else 'row'
+    axis = lambda i: i % 9 if kind == 'column' else i // 9
+    frames = []; labels = []
+    for link in links:
+        n = axis(link[0]); require(all(axis(i) == n for i in link), 'Named unit differs')
+        unit = units[(9 if kind == 'column' else 0) + n]
+        actual = sorted(i for i in unit if d in cs.get(i, set()))
+        require(actual == sorted(link) and len(actual) == 2, 'Complete conjugate places required')
+        frames.append([0, n, 9, 1] if kind == 'column' else [n, 0, 1, 9])
+        labels.extend([[i // 9, i % 9, d] for i in actual])
+    expected_highlight = {'frames': frames, 'labels': sorted(labels)}
+    require(same(plan['highlight'], expected_highlight), 'Exact proved highlight required')
+    # This profile chooses the second original strong unit, not founder values.
+    places = sorted(links[1]); n = axis(places[0])
+    coverage = {'kind': 'unit-digit-placements', 'unit': kind, 'unitIndex': n,
+                'digit': d, 'positions': places}
+    require(same(plan['coverage'], coverage), 'Complete named placement cover required')
+    branches = plan['demonstrationBranches']
+    require(type(branches) is list and len(branches) == len(places), 'All placement alternatives required')
+    for b, i in zip(branches, places):
+        require(type(b) is list and b and same(b[0], [i, d]), 'FIRST fill must be focus-digit placement')
+        seen = [j for j in links[0] if any(i in u and j in u for u in units)]
+        require(len(seen) <= 1, 'Named bridge topology differs')
+        expected_branch = [[i, d]] + ([[next(j for j in links[0] if j not in seen), d]] if seen else [])
+        require(same(b, expected_branch), 'Only exact named opposite-link tail; no padded fill')
+        for q in b:
+            require(type(q) is list and len(q) == 2, 'Exact choice required')
+            integer(q[0], 0, 80); integer(q[1], 1, 9)
+    require(len({b[0][0] for b in branches}) == len(places), 'Duplicate placement alternative')
+    return expected_highlight
+
+
+def validate_lesson_document(document, certificate_bytes, *, proof, position, share_grid):
+    """Exact Skyscraper chapter ABI; document digest is canonical JSON, not file SHA."""
+    require(type(document) is dict and set(document) == {'schema', 'protocol', 'profile',
+        'slug', 'index', 'grid', 'shareURL', 'targets', 'focusDigit', 'highlight',
+        'demonstrationBranches', 'coverage', 'theoremCertificateSHA256', 'qualification'},
+        'Exact Skyscraper chapter document required')
+    require(type(certificate_bytes) is bytes, 'Original certificate bytes required')
+    e = json.loads(certificate_bytes)
+    require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
+            document['theoremCertificateSHA256'], 'Original canonical certificate differs')
+    require(document['protocol'] == 'lesson-experience-v5' and
+            document['slug'] == document['profile'] == 'skyscraper', 'Trusted route differs')
+    integer(document['index'], 1, 3)
+    require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
+    for key in ['grid', 'shareURL', 'targets']:
+        require(same(document[key], e[key]), 'Original puzzle/share/ALL targets differ')
+    require(share_grid(e['shareURL']) == e['grid'], 'Actual original share codec differs')
+    proof('skyscraper', e)
+    h = document['highlight']
+    require(type(h) is dict and set(h) == {'kind', 'mechanism', 'frames', 'labels',
+        'minimumOpaqueMs', 'showCount', 'totalWindowMs', 'provenance'}, 'Exact highlight ABI required')
+    require(h['kind'] == 'lessonHighlight' and h['mechanism'] == 'RevealRun.show/RevealPainter',
+            'Actual native annotation mechanism required')
+    integer(h['showCount'], 1, 1); integer(h['totalWindowMs'], 2000, 2000)
+    integer(h['minimumOpaqueMs'], 1500, 1500)
+    require(h['provenance'] == 'proof-derived lesson annotation; no user gesture or state-derived overlay fabrication',
+            'Truthful annotation provenance required')
+    plan = {k: document[k] for k in ['schema', 'profile', 'focusDigit',
+                                    'demonstrationBranches', 'coverage']}
+    plan['highlight'] = {k: h[k] for k in ['frames', 'labels']}
+    # Original owning theorem already ran above, before presentation checks.
+    return validate_plan(e, plan, proof=lambda slug, original: None, position=position)
+
+
+def validate_snapshot(state):
+    require(type(state) is dict and {'boards', 'boardCount', 'canUndo', 'canRedo',
+            'redo', 'displaySlot'} <= state.keys(), 'Full native state/history required')
+    require(type(state['boards']) is list and state['boards'], 'Native boards required')
+    integer(state['boardCount'], 1, 6)
+    require(state['boardCount'] == len(state['boards']), 'Board count differs')
+    require(type(state['canUndo']) is bool and type(state['canRedo']) is bool, 'Typed history required')
+    integer(state['displaySlot'], 0, 5)
+    slots = []
+    for b in state['boards']:
+        require(type(b) is dict and {'slot', 'host', 'overlays', 'fills', 'notes', 'fixes'} <= b.keys(),
+                'Full board/tray/fix state required')
+        integer(b['slot'], 0, 5); slots.append(b['slot'])
+        require(type(b['fills']) is list and len(b['fills']) == 81, '81 fills required')
+        for x in b['fills']: integer(x, -1, 8)
+        for key, size in [('notes', 729), ('fixes', 81)]:
+            require(type(b[key]) is list and len(b[key]) == size and all(type(x) is bool for x in b[key]),
+                    'Complete typed notes/fixes required')
+        require(type(b['overlays']) is list, 'Tray overlays required')
+    require(len(set(slots)) == len(slots) and state['displaySlot'] in slots, 'Tray identity differs')
+
+
+def validate_annotation(event, highlight, initial_state):
+    require(type(event) is dict and set(event) == {'op', 'frames', 'labels', 'startUs',
+        'observedStartUs', 'endUs', 'beforeState', 'observations', 'afterState', 'inputEvents', 'showCalls'},
+        'Exact annotation event schema required')
+    require(event['op'] == 'lessonHighlight', 'Standalone teaching annotation required')
+    require(same({k: event[k] for k in ['frames', 'labels']}, highlight), 'Wrong annotation premise')
+    require(same(event['inputEvents'], []), 'Highlight must not claim a UI input or fake click')
+    calls = event['showCalls']
+    require(type(calls) is list and len(calls) == 1, 'Exactly ONE native show call; no refresh')
+    call = calls[0]
+    require(type(call) is dict and set(call) == {'timeUs', 'frames', 'labels'} and
+            same({k: call[k] for k in ['frames', 'labels']}, highlight), 'Actual show call differs')
+    validate_snapshot(initial_state)
+    require(same(event['beforeState'], initial_state) and same(event['afterState'], initial_state),
+            'Annotation changed full state/history/tray')
+    integer(event['startUs'], 0, 3600000000)
+    integer(event['observedStartUs'], event['startUs'], 3600000000)
+    integer(call['timeUs'], event['startUs'], event['observedStartUs'])
+    integer(event['endUs'], event['observedStartUs'] + 1500000, 3600000000)
+    rows = event['observations']; require(type(rows) is list and len(rows) >= 2, 'Observed native annotation required')
+    last = None
+    opaque_start = None; longest = 0
+    for row in rows:
+        require(type(row) is dict and set(row) == {'frame', 'timeUs', 'frames', 'labels', 'state',
+                                                  'pointerDown', 'frameOpacity'},
+                'Complete annotation observation required')
+        integer(row['frame'], 0, 1000000)
+        integer(row['timeUs'], event['observedStartUs'], event['endUs'])
+        require(same(row['state'], initial_state), 'Annotation mutated an observed state')
+        require(row['pointerDown'] is False and type(row['frameOpacity']) in (int, float)
+                and 0 <= row['frameOpacity'] <= 1, 'Typed native opacity without held pointer required')
+        if row['frameOpacity'] > 0:
+            require(same({k: row[k] for k in ['frames', 'labels']}, highlight), 'Visible annotation differs')
+        else:
+            require(same({k: row[k] for k in ['frames', 'labels']}, highlight) or
+                    same({k: row[k] for k in ['frames', 'labels']}, {'frames': [], 'labels': []}),
+                    'Invisible annotation descriptor differs')
+        if row['frameOpacity'] == 1:
+            if opaque_start is None: opaque_start = row['timeUs']
+            longest = max(longest, row['timeUs'] - opaque_start)
+        else: opaque_start = None
+        if last:
+            require(row['frame'] == last['frame'] + 1 and 0 < row['timeUs'] - last['timeUs'] <= 33334,
+                    'Annotation observation gap')
+        last = row
+    require(rows[0]['timeUs'] == event['observedStartUs'] and
+            event['endUs'] - rows[-1]['timeUs'] <= 33334 and longest >= 1500000,
+            'Whole-window state observations and readable full-opacity annotation >=1500ms required')
+
+
+def validate_operation_kinds(actions):
+    require(type(actions) is list and actions, 'Actual operation list required')
+    allowed = {'lessonHighlight', 'copy', 'select', 'place', 'forced', 'overlay', 'strike'}
+    require(all(type(a) is dict and a.get('op') in allowed for a in actions),
+            'Status/panel cycling or unreviewed operation prohibited')
+    require(actions[0]['op'] == 'lessonHighlight', 'Direct premise annotation must precede copies')
+
+
+def validate_demonstration_operations(actions, plan, targets):
+    validate_operation_kinds(actions)
+    require(sum(a['op'] == 'lessonHighlight' for a in actions) == 1, 'One opening annotation required')
+    expected = []
+    for k, branch in enumerate(plan['demonstrationBranches']):
+        if k: expected.append({'op': 'select', 'slot': 0})
+        expected.append({'op': 'copy', 'source': 0, 'target': k + 1})
+        for j, q in enumerate(branch):
+            expected.append({'op': 'place' if j == 0 else 'forced', 'slot': k + 1, 'choice': q})
+    expected.append({'op': 'select', 'slot': 0})
+    expected.extend({'op': 'overlay', 'source': k + 1, 'target': 0}
+                    for k in range(len(plan['demonstrationBranches'])))
+    expected.extend({'op': 'strike', 'slot': 0, 'choice': q} for q in targets)
+    keys = ['op', 'slot', 'source', 'target', 'choice']
+    actual = [{k: a[k] for k in keys if k in a} for a in actions[1:]]
+    require(same(actual, expected), 'Exact demonstration/copy/forced-tail/overlay/ALL-target order required')
+
+
+def validate_scenario(scene, plan, certificate):
+    """Owning v5 scenario grammar, after original theorem/plan admission.
+
+    No old movie grammar or old certificate branches are consulted here.
+    """
+    require(type(scene) is dict and set(scene) == {'schema', 'protocol', 'grid', 'style',
+        'setup', 'highlight', 'steps', 'expected', 'minimumDurationMs',
+        'finalProofHoldMs', 'copyText'}, 'Exact new demonstration scenario required')
+    integer(scene['schema'], 1, 1)
+    require(scene['protocol'] == 'lesson-experience-v5' and scene['style'] == 'chill',
+            'New v5 Chill scenario required')
+    require(scene['grid'] == plan['grid'] == certificate['grid'] and
+            same(scene['setup'], []), 'Original givens only; no setup')
+    require(same(plan['targets'], certificate['targets']), 'ALL original targets required')
+    require(same(scene['highlight'], plan['highlight']), 'Scenario highlight differs from proved plan')
+    integer(scene['minimumDurationMs'], 43500, 3600000)
+    integer(scene['finalProofHoldMs'], 3000, 3600000)
+    steps = scene['steps']
+    require(type(steps) is list and all(type(s) is dict for s in steps), 'Typed new steps required')
+    require(sum(s.get('op') == 'lessonHighlight' for s in steps) == 1 and
+            steps[0].get('op') == 'lessonHighlight', 'Exactly one FIRST lessonHighlight required')
+    require(sum(s.get('op') == 'depart' for s in steps) == 1 and
+            steps[-1].get('op') == 'depart', 'Exactly one LAST depart required')
+    require(same(steps[0], {'op': 'lessonHighlight',
+        **{k: plan['highlight'][k] for k in ['showCount', 'totalWindowMs', 'minimumOpaqueMs']}}),
+        'Opening annotation timing differs from plan')
+    require(same(steps[-1], {'op': 'depart', 'minimumHoldMs': scene['finalProofHoldMs']}),
+            'Departure hold differs from final proof hold')
+    # Projection rejects extra steps, but full-key comparison below also rejects
+    # hidden input flags or ignored state fields on an otherwise valid step.
+    validate_demonstration_operations(steps[:-1], plan, plan['targets'])
+    require(all(set(s) <= {'op', 'source', 'target', 'slot', 'choice'} for s in steps[1:-1]),
+            'Unreviewed fields on physical demonstration step')
+    branches = plan['demonstrationBranches']; count = len(branches) + 1
+    expected = {'boards': count, 'initialStatus': 'dilemma',
+        'notes': [[i // 9, i % 9, d, False] for i, d in plan['targets']],
+        'overlays': [[k + 1, 0] for k in range(len(branches))],
+        'slotFills': [[k + 1, i // 9, i % 9, d]
+                      for k, branch in enumerate(branches) for i, d in branch],
+        'validSlots': list(range(count))}
+    require(same(scene['expected'], expected), 'Exact new slots/fills/overlays/ALL target expectations required')
+    text = scene['copyText']
+    require(type(text) is dict and set(text) == {'intro', 'branches', 'conclusion'} and
+            type(text['branches']) is list and len(text['branches']) == len(branches) and
+            all(type(s) is str and s.strip() for s in [text['intro'], *text['branches'], text['conclusion']]),
+            'Readable per-demonstration copy required')
+
+
+def validate_native_highlight(action, highlight, initial, initial_fixes, initial_masks):
+    """Adapter for Boyle's actual v5 producer shape. Does not certify paint truth."""
+    require(action.get('op') == 'lessonHighlight', 'Native annotation operation required')
+    for key in ['frames', 'labels']:
+        require(same(action[key], highlight[key]), 'Native annotation premise differs')
+    for key, expected in [('beforeState', initial), ('afterState', initial),
+                          ('beforeFixes', initial_fixes), ('afterFixes', initial_fixes),
+                          ('beforeMasks', initial_masks), ('afterMasks', initial_masks)]:
+        require(same(action[key], expected), 'Native annotation before/after changed')
+    def with_fixes(state):
+        combined = copy.deepcopy(state)
+        require(set(initial_fixes) == {str(b['slot']) for b in state['boards']}, 'Complete native fixes map required')
+        for b in combined['boards']: b['fixes'] = initial_fixes[str(b['slot'])]
+        validate_snapshot(combined)
+        return combined
+    for masks in [initial_masks]:
+        require(type(masks) is dict and set(masks) == set(initial_fixes), 'Complete native masks map required')
+        for table in masks.values():
+            require(type(table) is list and len(table) == 81, '81 actual masks required')
+            for value in table: integer(value, 0, 511)
+    base = with_fixes(initial); rows = action['samples']; require(type(rows) is list and rows, 'Actual samples required')
+    first_time = rows[0]['timeUs']
+    integer(first_time, 0, 3600000000)
+    integer(action['startUs'], 0, 3600000000)
+    calls = action['showCalls']
+    require(type(calls) is list and len(calls) == 1, 'Exactly ONE native show call; no refresh')
+    integer(calls[0]['timeUs'], action['startUs'], 3600000000)
+    require(calls[0]['timeUs'] == action['startUs'], 'First-sample caller requires synchronous start/show')
+    require(0 <= first_time - action['startUs'] <= 33334 and
+            0 <= first_time - calls[0]['timeUs'] <= 33334,
+            'First actual annotation sample must follow start/show within one 30fps frame')
+    observations = []; opaque = []
+    for row in rows:
+        require(same(row['state'], initial) and same(row['fixes'], initial_fixes)
+                and same(row['candidateMasks'], initial_masks), 'Native per-frame Core/fixes/masks changed')
+        require(type(row['labelsInFlight']) is bool, 'Actual labels-in-flight observation required')
+        opacity = row['frameOpacity']
+        require(type(opacity) in (int, float) and 0 <= opacity <= 1, 'Typed native opacity required')
+        if opacity == 1 and row['labelsInFlight']: opaque.append(row['timeUs'])
+        observations.append({'frame': row['frame'], 'timeUs': row['timeUs'],
+            'frames': row['stopFrames'], 'labels': row['stopLabels'],
+            'pointerDown': row['pointerDown'], 'frameOpacity': opacity if row['labelsInFlight'] else 0,
+            'state': with_fixes(row['state'])})
+    require(opaque and action['opaqueStartUs'] == opaque[0] and action['opaqueEndUs'] == opaque[-1],
+            'Declared readable interval differs from actual full-opacity samples')
+    validate_annotation({'op': 'lessonHighlight', 'frames': action['frames'], 'labels': action['labels'],
+        'startUs': action['startUs'], 'endUs': action['endUs'], 'observedStartUs': rows[0]['timeUs'],
+        'beforeState': base, 'afterState': base, 'observations': observations,
+        'showCalls': action['showCalls'], 'inputEvents': action.get('inputEvents', [])},
+        {k: highlight[k] for k in ['frames', 'labels']}, base)
+    require(action['endUs'] - action['startUs'] >= highlight['totalWindowMs'] * 1000,
+            'Total normal annotation window shortened')
+
+
+def validate_pacing(actions, duration_ms, departure, scenario):
+    previous = 0
+    for a in actions:
+        integer(a['startUs'], previous, 3600000000)
+        integer(a['endUs'], a['startUs'] + 1, 3600000000)
+        previous = a['endUs']
+    integer(duration_ms, scenario['minimumDurationMs'], 3600000)
+    integer(departure['startUs'], previous, duration_ms * 1000)
+    integer(departure['hiddenUs'], departure['startUs'], duration_ms * 1000)
+    require(departure['pointerDown'] is False and departure['coreStateUnchanged'] is True and
+            duration_ms * 1000 - departure['hiddenUs'] >= scenario['finalProofHoldMs'] * 1000,
+            'Final unobscured proof hold shortened or departure changed Core')

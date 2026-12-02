@@ -170,6 +170,7 @@ _pair_timeline=_load_sibling('pair_production_timeline')
 _trial_timeline=_load_sibling('trial_production_timeline')
 _next_timeline=_load_sibling('next_production_timeline_v2')
 _links_timeline=_load_sibling('links_production_timeline_v3')
+_lesson_experience_v5=_load_sibling('lesson_experience_v5')
 
 def check_svg(file,scenario,example):
  raw=file.read_text();without_declaration=re.sub(r'^\s*<\?xml\s[^?]*\?>','',raw,count=1);require('<?' not in without_declaration,'SVG processing instructions are forbidden');require('<!DOCTYPE' not in raw.upper() and '<!ENTITY' not in raw.upper(),'External XML declarations are forbidden');root=ET.fromstring(raw);require(root.tag=='{'+SVG+'}svg','Not a standalone SVG');require(float(root.attrib.get('data-duration',0))>0,'Not an animation');early=root.find('{'+SVG+'}metadata');source=json.JSONDecoder().raw_decode(early.text)[0] if early is not None and early.text else {};vector=source.get('kind')=='production-vector'
@@ -191,14 +192,15 @@ def check_svg(file,scenario,example):
    css=e.text or '';require('\\' not in css and '/*' not in css,'Unsupported SVG CSS escaping');faces=re.findall(r'@font-face\{([^{}]+)\}',css);require(''.join('@font-face{'+f+'}' for f in faces)==css,'Only exporter font declarations are permitted')
    for face in faces:require(bool(re.fullmatch(r'font-family:"[^"\\<>]+";font-weight:[1-9]00;src:url\("data:font/ttf;base64,[A-Za-z0-9+/=]+"\) format\("(?:truetype|opentype)"\)',face)),'Unsupported font source')
  meta=root.find('{'+SVG+'}metadata');require(meta is not None and meta.text,'Missing App export provenance');source=json.JSONDecoder().raw_decode(meta.text)[0];require(source.get('productDirty') is False and bool(re.fullmatch('[a-f0-9]{40}',source.get('app',''))) and bool(re.fullmatch('[a-f0-9]{40}',source.get('content',''))),'Unqualified App source');sha=hashlib.sha256(scenario.read_bytes()).hexdigest();require(source.get('story',{}).get('sha256')==sha==example.get('scenarioSHA256'),'Scenario/SVG provenance mismatch')
- if example.get('slug') in ({'brute-force','naked-pair','hidden-pair','pointing','claiming','locked-pair','locked-triple'}|_forced_timeline.SLUGS|_next_timeline.SLUGS|_links_timeline.SLUGS) or vector:
+ if example.get('slug') in ({'brute-force','naked-pair','hidden-pair','pointing','claiming','locked-pair','locked-triple'}|_forced_timeline.SLUGS|_next_timeline.SLUGS|_links_timeline.SLUGS|_lesson_experience_v5.SLUGS) or vector:
   require(vector,'Migrated lessons require a production play screen vector export')
   _production_vector.validate(root,source,example,require)
   if example.get('slug') in _forced_timeline.SLUGS:_forced_timeline.validate(json.loads(scenario.read_text()),example,source,require)
   if example.get('slug')=='naked-pair':_pair_timeline.validate(json.loads(scenario.read_text()),example,source,require)
   if example.get('slug') in _trial_timeline.SLUGS:_trial_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
   if example.get('slug') in _next_timeline.SLUGS:_next_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
-  if example.get('slug') in _links_timeline.SLUGS:_links_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
+  if example.get('slug') in _links_timeline.SLUGS and example.get('slug') not in _lesson_experience_v5.SLUGS:_links_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
+  if example.get('slug') in _lesson_experience_v5.SLUGS:_lesson_experience_v5.validate(json.loads(scenario.read_text()),example,source,scene_bytes=scenario.read_bytes(),trusted_slug=example['slug'],proof=lambda s,e:PROOFS[s](e),position=advanced_position,share_grid=share_grid,require=require)
 
 def validate(root):
  directory=root/'learn'
@@ -248,7 +250,7 @@ def validate(root):
    if slug=='multi-coloring':_stories.validate_story(data,example)
    if slug=='hidden-pair':hidden_pair_animation(data,example)
    if slug=='claiming':claiming_animation(data,example)
-   if slug in INTERMEDIATE:_stories.validate_story(data,example)
+   if slug in INTERMEDIATE and slug not in _lesson_experience_v5.SLUGS:_stories.validate_story(data,example)
    if slug in ADVANCED:
     require(all(o.get('kind')=='valid' for o in example.get('branchOutcomes',[])),'Contradictory advanced trials need their separate checked native outcome contract')
     _stories.validate_story(data,example)

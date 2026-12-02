@@ -1,0 +1,130 @@
+"""Actual accepted Sky1 data; only public metadata projection is test-authored.
+No private paths, converter imports, SDK/Core execution or rendering required.
+"""
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import unittest
+
+HERE = Path(__file__).resolve().parent
+SITE = HERE.parent if (HERE.parent/'tools/validate_lessons.py').is_file() else HERE.parent.parent/'sudoku-site'
+sys.path.insert(0, str(SITE/'tools'))
+import lesson_experience_v5 as v5
+spec = importlib.util.spec_from_file_location('v5_public_owning_math', SITE/'tools/validate_lessons.py')
+owner = importlib.util.module_from_spec(spec); spec.loader.exec_module(owner)
+
+
+def fixture(): return json.loads((HERE/'fixtures/accepted_sky1_public.json').read_bytes())
+def sha(data): return hashlib.sha256(data).hexdigest()
+def canon(v): return v5.lesson.canonical(v).encode('utf-8')
+
+
+class PublicV5Tests(unittest.TestCase):
+    def validate(self, f, **kw):
+        opts = dict(scene_bytes=f['sceneText'].encode('utf-8'), trusted_slug='skyscraper',
+                    proof=lambda s,e: owner.PROOFS[s](e), position=owner.advanced_position,
+                    share_grid=owner.share_grid, require=v5.lesson.require)
+        opts.update(kw)
+        return v5.validate(json.loads(f['sceneText']), f['example'], f['source'], **opts)
+
+    def reanchor_timeline(self, f):
+        f['example']['productionTimelineSHA256'] = sha(canon(f['source']['productionTimeline']))
+
+    def reanchor_packet(self, f, packet):
+        raw = json.dumps(packet, ensure_ascii=False, indent=2).encode('utf-8')
+        f['source']['lessonExperience']['recipeText'] = raw.decode('utf-8')
+        f['source']['recipeSHA256'] = f['example']['productionRecipeSHA256'] = sha(raw)
+
+    def test_actual_accepted_fixture_positive_original_certificate_unchanged(self):
+        f = fixture(); before = copy.deepcopy(f); p = self.validate(f)
+        self.assertEqual(f, before)
+        self.assertEqual(f['acceptedReviewSHA256'], '6bd50addb9f3218fac0ef1b49262571ac4c7834b86cfcc52d45908e3d1f74e80')
+        self.assertEqual(p['theoremCertificate']['branches'][0][0], [40,4])
+        self.assertEqual(p['lessonPlan']['demonstrationBranches'], [[[4,9],[27,9]],[[40,9]]])
+        self.assertNotEqual(p['theoremCertificate']['scenarioSHA256'], f['example']['scenarioSHA256'])
+
+    def test_trusted_skyscraper_route_only_no_old_fallback(self):
+        f = fixture()
+        with self.assertRaises(ValueError): self.validate(f, trusted_slug='two-string-kite')
+        del f['source']['lessonExperience']
+        with self.assertRaisesRegex(ValueError, 'v5 metadata'): self.validate(f)
+
+    def test_original_owning_proof_first(self):
+        f = fixture(); f['source'].clear(); calls = []
+        def fail(slug,e): calls.append(slug); raise ValueError('original owner first')
+        with self.assertRaisesRegex(ValueError, 'original owner first'): self.validate(f, proof=fail)
+        self.assertEqual(calls, ['skyscraper'])
+
+    def test_exact_raw_recipe_whitespace_and_sha_before_parse(self):
+        f = fixture(); f['source']['lessonExperience']['recipeText'] += '\n'
+        with self.assertRaisesRegex(ValueError, 'raw recipe SHA'): self.validate(f)
+        f = fixture(); f['source']['recipeSHA256'] = '0'*64
+        with self.assertRaisesRegex(ValueError, 'raw recipe SHA'): self.validate(f)
+
+    def test_inner_hash_certificate_and_no_operational_packet_fields(self):
+        for mutate in [lambda p: p.__setitem__('lessonPlanSHA256','0'*64),
+                       lambda p: p['theoremCertificate'].__setitem__('origin','altered'),
+                       lambda p: p.__setitem__('privateReceiptPath','/private/fake')]:
+            f = fixture(); p = json.loads(f['source']['lessonExperience']['recipeText']); mutate(p)
+            self.reanchor_packet(f,p)
+            with self.assertRaises(ValueError): self.validate(f)
+
+    def test_wrong_new_raw_scenario_anchor_and_parsed_bytes_mismatch(self):
+        f = fixture(); f['example']['scenarioSHA256'] = '0'*64
+        with self.assertRaisesRegex(ValueError, 'raw scenario'): self.validate(f)
+        f = fixture()
+        with self.assertRaisesRegex(ValueError, 'bytes differ'):
+            self.validate(f, scene_bytes=b'{}')
+        f['sceneText'] += '\n' # Semantically equal JSON is not the installed raw byte anchor.
+        with self.assertRaisesRegex(ValueError, 'raw scenario'): self.validate(f)
+
+    def test_only_three_capture_anchors_removed_no_broad_certificate_projection(self):
+        for key,value in [('origin','changed'),('sourceFamily','changed'),('grid','0'*81),
+                          ('branches',[[[40,9]]]),('targets',[])]:
+            f = fixture(); f['example'][key] = value
+            with self.assertRaises(ValueError): self.validate(f)
+
+    def test_offfocus_and_missing_cover_with_rebased_inner_and_raw_anchors(self):
+        for mutate in [lambda p: p['lessonPlan']['demonstrationBranches'][0].__setitem__(0,[40,4]),
+                       lambda p: p['lessonPlan']['coverage']['positions'].pop()]:
+            f = fixture(); p = json.loads(f['source']['lessonExperience']['recipeText']); mutate(p)
+            p['lessonPlanSHA256'] = sha(canon(p['lessonPlan'])); self.reanchor_packet(f,p)
+            with self.assertRaises(ValueError): self.validate(f)
+
+    def test_rebased_timeline_annotation_mutation_and_missing_target_rejected(self):
+        for mutate in [lambda t: t['actions'][0]['samples'][20]['state']['boards'][0]['notes'].__setitem__(0,False),
+                       lambda t: t['actions'].pop(),
+                       lambda t: t['actions'][2].__setitem__('choice',[40,4]),
+                       lambda t: t['actions'].insert(1,{'op':'statusTap'})]:
+            f = fixture(); mutate(f['source']['productionTimeline']); self.reanchor_timeline(f)
+            with self.assertRaises(ValueError): self.validate(f)
+
+    def test_unexpected_guest_fill_root_note_or_tray_delta(self):
+        for mutate in [lambda t: t['checkpoints'][3]['state']['boards'][1]['fills'].__setitem__(1,1),
+                       lambda t: t['checkpoints'][-1]['state']['boards'][0]['notes'].__setitem__(0,False),
+                       lambda t: t['checkpoints'][-2]['state']['boards'][1].__setitem__('host',None)]:
+            f = fixture(); mutate(f['source']['productionTimeline']); self.reanchor_timeline(f)
+            with self.assertRaises(ValueError): self.validate(f)
+
+    def test_capture_and_timeline_anchors_and_truthful_masks(self):
+        for mutate in [lambda f: f['source']['capture'].__setitem__('traceSHA256','0'*64),
+                       lambda f: f['example'].__setitem__('productionTimelineSHA256','0'*64),
+                       lambda f: f['source'].__setitem__('candidateMaskEvidence','no serialized masks')]:
+            f = fixture(); mutate(f)
+            with self.assertRaises(ValueError): self.validate(f)
+
+    def test_full_document_admits_indices1_2_3_with_certificate_identity(self):
+        for row in fixture()['sourceOnlyOtherProfiles']:
+            p = row['plan']; cert = row['certificateText'].encode('utf-8')
+            v5.lesson.validate_lesson_document(p,cert,proof=lambda s,e:owner.PROOFS[s](e),
+                position=owner.advanced_position,share_grid=owner.share_grid)
+            bad = copy.deepcopy(p); bad['index'] = 1
+            with self.assertRaises(ValueError):
+                v5.lesson.validate_lesson_document(bad,cert,proof=lambda s,e:owner.PROOFS[s](e),
+                    position=owner.advanced_position,share_grid=owner.share_grid)
+
+
+if __name__ == '__main__': unittest.main()
