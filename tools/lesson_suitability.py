@@ -1,0 +1,145 @@
+"""Reject advanced examples with the same advertised elimination available earlier.
+
+Skyscraper admission enumerates all twelve preceding course methods and their
+repeated deductions. It never guesses, asks a solution oracle, or resets earlier
+candidate removals. Unrelated easy moves are not a rejection. Other advanced
+profiles require their own explicit coverage; this module does not certify them.
+"""
+from itertools import combinations
+from pathlib import Path
+import importlib.util
+import re
+_spec=importlib.util.spec_from_file_location('suitability_ordinary_basis',Path(__file__).with_name('intermediate_proofs.py'))
+_basis=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_basis)
+UNITS,PEERS,DIGITS=_basis.UNITS,_basis.PEERS,_basis.DIGITS
+_candidates,_consistent=_basis._candidates,_basis._consistent
+
+# Only the complete pre-Skyscraper rule set is an admission policy here.
+# Other scores are used by source-audit callers, not a claim of global ranking.
+RANK={'full-house':0,'naked-single':1,'hidden-single':2,
+      'pointing':3,'claiming':3,'naked-pair':4,'locked-pair':4,'hidden-pair':4,
+      'naked-triple':5,'locked-triple':5,'hidden-triple':5,'x-wing':6,
+      'skyscraper':7,'two-string-kite':7,'xy-wing':7,
+      'swordfish':8,'xyz-wing':8,'w-wing':8,'empty-rectangle':8,'turbot-fish':8,
+      'naked-quadruple':8,'hidden-quadruple':8,'jellyfish':9}
+
+def witness(name,unit,cells,digits,targets,**extra):
+ return {'technique':name,'unit':unit,'cells':sorted(cells),'digits':sorted(digits),'eliminations':[list(q)for q in sorted(targets)],**extra}
+
+def deductions(grid,cs,max_rank):
+ # A placement is additionally a proof of all peer/same-cell exclusions.
+ singles=[]
+ for u,unit in enumerate(UNITS):
+  blank=[i for i in unit if not grid[i]]
+  if len(blank)==1:
+   i=blank[0];d=next(iter(DIGITS-set(grid[j]for j in unit)))
+   singles.append((0,'full-house',u,i,d))
+ for i,ds in cs.items():
+  if len(ds)==1:singles.append((1,'naked-single',None,i,next(iter(ds))))
+ for u,unit in enumerate(UNITS):
+  for d in DIGITS:
+   places=[i for i in unit if d in cs.get(i,())]
+   if len(places)==1:singles.append((2,'hidden-single',u,places[0],d))
+ for rank,name,u,i,d in sorted(set(singles),key=lambda x:(x[0],x[3],x[4],str(x[2]))):
+  if rank>=max_rank:continue
+  targets={(i,x)for x in cs[i]-{d}}|{(j,d)for j in PEERS[i]if d in cs.get(j,())}
+  yield witness(name,u,[i],[d],targets,placement=[i,d])
+ if 3<max_rank:
+  for box in range(18,27):
+   for d in DIGITS:
+    cells={i for i in UNITS[box]if d in cs.get(i,())}
+    if len(cells)<2:continue
+    for off,axis in [(0,lambda i:i//9),(9,lambda i:i%9)]:
+     values={axis(i)for i in cells}
+     if len(values)==1:
+      line=off+next(iter(values));targets={(j,d)for j in UNITS[line]-UNITS[box]if d in cs.get(j,())}
+      if targets:yield witness('pointing',box,cells,[d],targets,otherUnit=line)
+  for line in range(18):
+   for d in DIGITS:
+    cells={i for i in UNITS[line]if d in cs.get(i,())}
+    boxes={(i//27)*3+(i%9)//3 for i in cells}
+    if len(cells)>=2 and len(boxes)==1:
+     box=18+next(iter(boxes));targets={(j,d)for j in UNITS[box]-UNITS[line]if d in cs.get(j,())}
+     if targets:yield witness('claiming',line,cells,[d],targets,otherUnit=box)
+ for n,rank in [(2,4),(3,5),(4,8)]:
+  if rank>=max_rank:continue
+  for u,unit in enumerate(UNITS):
+   cells=[i for i in sorted(unit)if 1<len(cs.get(i,()))<=n]
+   for chosen in combinations(cells,n):
+    ds=set().union(*(cs[i]for i in chosen))
+    if len(ds)==n:
+     targets={(j,d)for j in unit-set(chosen)for d in ds&cs.get(j,set())}
+     if targets:yield witness(f'naked-{ {2:"pair",3:"triple",4:"quadruple"}[n]}',u,chosen,ds,targets)
+   live={d:{i for i in unit if d in cs.get(i,())}for d in DIGITS}
+   for ds in combinations([d for d in sorted(DIGITS)if 1<len(live[d])<=n],n):
+    chosen=set().union(*(live[d]for d in ds))
+    if len(chosen)==n:
+     targets={(i,d)for i in chosen for d in cs[i]-set(ds)}
+     if targets:yield witness(f'hidden-{ {2:"pair",3:"triple",4:"quadruple"}[n]}',u,chosen,ds,targets)
+ for n,rank in [(2,6),(3,8),(4,9)]:
+  if rank>=max_rank:continue
+  for transpose in [False,True]:
+   for d in DIGITS:
+    bases={r:{(i//9 if transpose else i%9)for i in UNITS[r+9*transpose]if d in cs.get(i,())}for r in range(9)}
+    for selected in combinations([r for r in range(9)if 2<=len(bases[r])<=n],n):
+     covers=set().union(*(bases[r]for r in selected))
+     if len(covers)!=n:continue
+     cells={((c*9+r)if transpose else(r*9+c))for r in selected for c in bases[r]}
+     targets={(i,d)for i in cs if d in cs[i]and(i//9 if transpose else i%9)in covers and(i%9 if transpose else i//9)not in selected}
+     if targets:yield witness({2:'x-wing',3:'swordfish',4:'jellyfish'}[n],None,cells,[d],targets,baseUnits=list(selected),coverUnits=sorted(covers),orientation='columns'if transpose else'rows')
+
+SKYSCRAPER_SIMPLER_RULES=('full-house','naked-single','hidden-single','naked-pair','locked-pair','pointing','claiming','hidden-pair','naked-triple','locked-triple','hidden-triple','x-wing')
+
+class SimplerTechniqueFound(ValueError):
+ def __init__(self,witness):
+  self.witness=witness;super().__init__('Advertised target has simpler '+witness['technique']+' deduction')
+
+def observed_witness(grid,cs,w):
+ cells=set(w['cells'])|{i for i,d in w['eliminations']}
+ for u in [w.get('unit'),w.get('otherUnit')]:
+  if u is not None:cells.update(UNITS[u])
+ if'baseUnits'in w:
+  off=9 if w['orientation']=='columns'else 0
+  for n in w['baseUnits']:cells.update(UNITS[off+n])
+  for n in w['coverUnits']:cells.update(UNITS[9-off+n])
+ return {**w,'premises':{'fills':{str(i):grid[i]for i in sorted(cells)},'candidates':{str(i):sorted(cs.get(i,()))for i in sorted(cells)}}}
+
+def apply_deduction(grid,cs,w):
+ if'placement'in w:
+  i,d=w['placement'];grid[i]=d;del cs[i]
+ for i,d in w['eliminations']:
+  if i in cs:cs[i].discard(d)
+ _consistent(grid,cs)
+
+def simpler_closure(text,max_rank):
+ grid=list(map(int,text));cs={i:set(ds)for i,ds in _candidates(grid).items()};_consistent(grid,cs);steps=[];removed=set()
+ for _ in range(729):
+  choices=list(deductions(grid,cs,max_rank))
+  if not choices:return grid,cs,steps,removed
+  choices.sort(key=lambda w:(RANK[w['technique']],w['technique'],str(w['unit']),w['cells'],w['digits']))
+  w=choices[0];steps.append(observed_witness(grid,cs,w));removed.update(map(tuple,w['eliminations']));apply_deduction(grid,cs,w)
+ raise ValueError('Simpler closure bound exhausted; no suitability pass')
+
+def require_skyscraper_suitable(example):
+ text=example.get('grid');raw=example.get('targets')
+ if type(text)is not str or re.fullmatch('[0-9]{81}',text)is None:raise ValueError('Exact original 81-cell grid required')
+ if type(raw)is not list or not raw:raise ValueError('Skyscraper elimination targets required')
+ if any(type(q)is not list or len(q)!=2 or type(q[0])is not int or type(q[1])is not int or not 0<=q[0]<81 or not 1<=q[1]<=9 for q in raw):raise ValueError('Typed original targets required')
+ targets={tuple(q)for q in raw}
+ if len(targets)!=len(raw):raise ValueError('Duplicate original target')
+ grid=list(map(int,example['grid']));cs={i:set(ds)for i,ds in _candidates(grid).items()};_consistent(grid,cs)
+ if any(d not in cs.get(i,())for i,d in targets):raise ValueError('Advertised target must initially be available')
+ # Every initial deduction is examined, never just the first available move.
+ for w in deductions(grid,cs,7):
+  overlap=targets&set(map(tuple,w['eliminations']))
+  if overlap:raise SimplerTechniqueFound({**observed_witness(grid,cs,w),'matchingTargets':[list(q)for q in sorted(overlap)],'phase':'initial'})
+ _,_,steps,removed=simpler_closure(example['grid'],7)
+ if targets&removed:
+  w=next(w for w in steps if targets&set(map(tuple,w['eliminations'])))
+  raise SimplerTechniqueFound({**w,'matchingTargets':[list(q)for q in sorted(targets&set(map(tuple,w['eliminations'])))],'phase':'simpler-only-closure','precedingSteps':steps[:steps.index(w)]})
+ return {'policy':'no-simpler-same-target-v1','scope':'Skyscraper: all twelve earlier course methods, including locked subset variants, both fish orientations and repeated simpler-only deductions','checkedRules':list(SKYSCRAPER_SIMPLER_RULES),'fixedPoint':True,'steps':steps,'targetCount':len(targets),'noTargetTrimming':True}
+
+def targets_for(e):
+ raw=e.get('targets',[])
+ return {tuple(q)if isinstance(q,list)else(q,e['digit'])for q in raw}
+
