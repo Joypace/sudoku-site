@@ -171,6 +171,7 @@ _trial_timeline=_load_sibling('trial_production_timeline')
 _next_timeline=_load_sibling('next_production_timeline_v2')
 _links_timeline=_load_sibling('links_production_timeline_v3')
 _lesson_experience_v5=_load_sibling('lesson_experience_v5')
+_lesson_suitability=_load_sibling('lesson_suitability')
 
 def check_svg(file,scenario,example):
  raw=file.read_text();without_declaration=re.sub(r'^\s*<\?xml\s[^?]*\?>','',raw,count=1);require('<?' not in without_declaration,'SVG processing instructions are forbidden');require('<!DOCTYPE' not in raw.upper() and '<!ENTITY' not in raw.upper(),'External XML declarations are forbidden');root=ET.fromstring(raw);require(root.tag=='{'+SVG+'}svg','Not a standalone SVG');require(float(root.attrib.get('data-duration',0))>0,'Not an animation');early=root.find('{'+SVG+'}metadata');source=json.JSONDecoder().raw_decode(early.text)[0] if early is not None and early.text else {};vector=source.get('kind')=='production-vector'
@@ -201,6 +202,7 @@ def check_svg(file,scenario,example):
   if example.get('slug') in _next_timeline.SLUGS:_next_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
   if example.get('slug') in _links_timeline.SLUGS and example.get('slug') not in _lesson_experience_v5.SLUGS:_links_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
   if example.get('slug') in _lesson_experience_v5.SLUGS:_lesson_experience_v5.validate(json.loads(scenario.read_text()),example,source,scene_bytes=scenario.read_bytes(),trusted_slug=example['slug'],proof=lambda s,e:PROOFS[s](e),position=advanced_position,share_grid=share_grid,require=require)
+  if example.get('slug')=='skyscraper':_lesson_suitability.require_skyscraper_suitable(example)
 
 def validate(root):
  directory=root/'learn'
