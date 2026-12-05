@@ -1,11 +1,11 @@
 """Reject advanced examples with the same advertised elimination available earlier.
 
 Skyscraper admission enumerates all twelve preceding course methods and their
-repeated deductions. It never guesses, asks a solution oracle, or resets earlier
+repeated deductions. Kite additionally checks every Skyscraper deduction. It never guesses, asks a solution oracle, or resets earlier
 candidate removals. Unrelated easy moves are not a rejection. Other advanced
 profiles require their own explicit coverage; this module does not certify them.
 """
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path
 import importlib.util
 import re
@@ -14,7 +14,7 @@ _basis=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_basis)
 UNITS,PEERS,DIGITS=_basis.UNITS,_basis.PEERS,_basis.DIGITS
 _candidates,_consistent=_basis._candidates,_basis._consistent
 
-# Only the complete pre-Skyscraper rule set is an admission policy here.
+# The Skyscraper and Kite policies declare their complete prerequisite sets.
 # Other scores are used by source-audit callers, not a claim of global ranking.
 RANK={'full-house':0,'naked-single':1,'hidden-single':2,
       'pointing':3,'claiming':3,'naked-pair':4,'locked-pair':4,'hidden-pair':4,
@@ -98,6 +98,7 @@ def observed_witness(grid,cs,w):
  cells=set(w['cells'])|{i for i,d in w['eliminations']}
  for u in [w.get('unit'),w.get('otherUnit')]:
   if u is not None:cells.update(UNITS[u])
+ for u in w.get('strongUnits',[]):cells.update(UNITS[u])
  if'baseUnits'in w:
   off=9 if w['orientation']=='columns'else 0
   for n in w['baseUnits']:cells.update(UNITS[off+n])
@@ -143,3 +144,50 @@ def targets_for(e):
  raw=e.get('targets',[])
  return {tuple(q)if isinstance(q,list)else(q,e['digit'])for q in raw}
 
+
+
+KITE_SIMPLER_RULES=SKYSCRAPER_SIMPLER_RULES+('skyscraper',)
+
+def skyscraper_deductions(grid,cs):
+ """Every complete parallel conjugate-pair pattern; no presentation filters."""
+ seen=set()
+ for columns in [False,True]:
+  for digit in sorted(DIGITS):
+   links=[(n,[i for i in sorted(UNITS[n+9*columns])if digit in cs.get(i,())])for n in range(9)]
+   for (u,left),(v,right)in combinations([(u,cells)for u,cells in links if len(cells)==2],2):
+    for (a,b),(c,f)in ((x,y)for x in permutations(left)for y in permutations(right)):
+     cross=lambda i:i//9 if columns else i%9
+     if cross(a)!=cross(c)or cross(b)==cross(f):continue
+     pattern={'digit':digit,'orientation':'columns'if columns else'rows','links':[[a,b],[c,f]]}
+     targets,frames,labels=_basis._two_links('skyscraper',pattern,cs)
+     if not targets:continue
+     key=(digit,tuple(sorted(targets)),tuple(sorted([a,b,c,f])))
+     if key in seen:continue
+     seen.add(key)
+     yield witness('skyscraper',None,[a,b,c,f],[digit],targets,pattern=pattern,strongUnits=[u+9*columns,v+9*columns])
+
+def kite_simpler_deductions(grid,cs):
+ yield from deductions(grid,cs,7)
+ yield from skyscraper_deductions(grid,cs)
+
+def kite_simpler_closure(text):
+ grid=list(map(int,text));cs={i:set(ds)for i,ds in _candidates(grid).items()};_consistent(grid,cs);steps=[];removed=set()
+ for _ in range(729):
+  choices=list(kite_simpler_deductions(grid,cs))
+  if not choices:return grid,cs,steps,removed
+  choices.sort(key=lambda w:(RANK[w['technique']],w['technique'],str(w['unit']),w['cells'],w['digits']))
+  w=choices[0];steps.append(observed_witness(grid,cs,w));removed.update(map(tuple,w['eliminations']));apply_deduction(grid,cs,w)
+ raise ValueError('Kite simpler closure bound exhausted; no suitability pass')
+
+def require_kite_suitable(example):
+ # Reuse strict raw-target/type/availability and complete basic/X-Wing checks.
+ require_skyscraper_suitable(example)
+ targets=targets_for(example);grid=list(map(int,example['grid']));cs=_candidates(grid)
+ for w in skyscraper_deductions(grid,cs):
+  hit=targets&set(map(tuple,w['eliminations']))
+  if hit:raise SimplerTechniqueFound({**observed_witness(grid,cs,w),'matchingTargets':[list(q)for q in sorted(hit)],'phase':'initial'})
+ _,_,steps,removed=kite_simpler_closure(example['grid'])
+ if targets&removed:
+  w=next(w for w in steps if targets&set(map(tuple,w['eliminations'])))
+  raise SimplerTechniqueFound({**w,'matchingTargets':[list(q)for q in sorted(targets&set(map(tuple,w['eliminations'])))],'phase':'simpler-only-closure','precedingSteps':steps[:steps.index(w)]})
+ return {'policy':'no-simpler-same-target-v1','scope':'Two-String Kite: twelve preceding basic/fish methods plus exhaustive Skyscraper and their repeated deductions','checkedRules':list(KITE_SIMPLER_RULES),'fixedPoint':True,'steps':steps,'targetCount':len(targets),'noTargetTrimming':True}

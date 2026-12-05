@@ -37,4 +37,35 @@ class SuitabilityTests(unittest.TestCase):
   w=next(w for w in a.deductions(grid,cs,7)if w.get('placement')==[1,1])
   a.apply_deduction(grid,cs,w);self.assertNotIn(9,cs[0]);self.assertIn(9,a._candidates(grid)[0]);self.assertEqual(grid[1],1)
 
+
+class KiteSuitabilityTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):
+  cls.data=json.loads((HERE/'fixtures/kite_suitability.json').read_bytes())
+ def test_old_kites_have_same_target_shortcuts(self):
+  for e in self.data['oldExamples']:
+   with self.subTest(example=e['id']),self.assertRaises(a.SimplerTechniqueFound):a.require_kite_suitable(e)
+  e=self.data['oldExamples'][1];grid=list(map(int,e['grid']))
+  matches=[w for w in a.skyscraper_deductions(grid,a._candidates(grid))if a.targets_for(e)&set(map(tuple,w['eliminations']))]
+  self.assertTrue(matches)
+  for w in matches:
+   targets,_,_=a._basis._two_links('skyscraper',w['pattern'],a._candidates(grid))
+   self.assertEqual(targets,set(map(tuple,w['eliminations'])))
+ def test_every_candidate_retains_full_kite_targets_after_simpler_closure(self):
+  for e in self.data['candidateExamples']:
+   with self.subTest(pattern=e['pattern']):
+    before=copy.deepcopy(e);owner.PROOFS['two-string-kite'](e)
+    result=a.require_kite_suitable(e)
+    self.assertEqual(e,before);self.assertTrue(result['fixedPoint']);self.assertEqual(len(result['checkedRules']),13)
+    self.assertTrue(all(not(a.targets_for(e)&set(map(tuple,w['eliminations'])))for w in result['steps']))
+ def test_skyscraper_enumerates_both_orientations_without_first_match_filter(self):
+  # Transposition is an independent Sudoku symmetry: every row proof must
+  # remain a column proof with its full transformed target set.
+  e=self.data['oldExamples'][1];g=list(map(int,e['grid']));trans=lambda i:i%9*9+i//9
+  original=list(a.skyscraper_deductions(g,a._candidates(g)));self.assertTrue(original)
+  gt=[g[trans(i)]for i in range(81)];turned=list(a.skyscraper_deductions(gt,a._candidates(gt)))
+  expected={(w['digits'][0],tuple(sorted((trans(i),d)for i,d in w['eliminations'])))for w in original}
+  actual={(w['digits'][0],tuple(sorted(map(tuple,w['eliminations']))))for w in turned}
+  self.assertEqual(expected,actual)
+
 if __name__=='__main__':unittest.main()
