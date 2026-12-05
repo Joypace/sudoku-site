@@ -1,0 +1,366 @@
+{
+  "oldExamples": [
+    {
+      "id": "example-1",
+      "grid": "405368002000014508108095060950803000840651009001409850514907000287106905369502000",
+      "targets": [
+        [
+          49,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "example-2",
+      "grid": "704105692906020514251469030897542361540601009160098045678954123425010906319206450",
+      "targets": [
+        [
+          14,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "example-3",
+      "grid": "070423601004796030263815749830257004005904073007301000300002000001008320702139006",
+      "targets": [
+        [
+          42,
+          1
+        ]
+      ]
+    }
+  ],
+  "candidateExamples": [
+    {
+      "grid": "826000500345080700179005800438010956961854237752369481587126394693478125214593678",
+      "pattern": {
+        "digit": 6,
+        "pivot": 14,
+        "wings": [
+          16,
+          21
+        ],
+        "digits": [
+          1,
+          2
+        ]
+      },
+      "targets": [
+        [
+          12,
+          6
+        ],
+        [
+          25,
+          6
+        ]
+      ],
+      "frames": [
+        [
+          1,
+          5,
+          1,
+          1
+        ],
+        [
+          1,
+          7,
+          1,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          1,
+          7,
+          1
+        ],
+        [
+          1,
+          7,
+          6
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          6
+        ]
+      ],
+      "branches": [
+        [
+          [
+            14,
+            1
+          ],
+          [
+            16,
+            6
+          ]
+        ],
+        [
+          [
+            14,
+            2
+          ],
+          [
+            21,
+            6
+          ]
+        ]
+      ],
+      "branchOutcomes": [
+        {
+          "kind": "valid"
+        },
+        {
+          "kind": "valid"
+        }
+      ],
+      "id": "example-1",
+      "animation": "example-1.svg",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgmAAUANFCAcAF5AFgAQ4AQlWlhhUI3dSNpSBWHEmOUaTR4ElIUWTZ4B1SnZS"
+    },
+    {
+      "grid": "050402080207180540080375092000007004070200000010043000529731468341628975768004231",
+      "pattern": {
+        "digit": 9,
+        "pivot": 2,
+        "wings": [
+          4,
+          10
+        ],
+        "digits": [
+          3,
+          6
+        ]
+      },
+      "targets": [
+        [
+          0,
+          9
+        ],
+        [
+          14,
+          9
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          4,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          0,
+          4,
+          9
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          9
+        ]
+      ],
+      "branches": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        [
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            9
+          ]
+        ]
+      ],
+      "branchOutcomes": [
+        {
+          "kind": "valid"
+        },
+        {
+          "kind": "valid"
+        }
+      ],
+      "id": "example-2",
+      "animation": "example-2.svg",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBQQCCAIHGAVACAN1CSAAAHAEBwIAAAAQBDAAUpcxRoNBYol1doAEIxCmHBqA"
+    },
+    {
+      "grid": "809530001000000090000906000014700905950000087080359140195673020648291753000845619",
+      "pattern": {
+        "digit": 2,
+        "pivot": 34,
+        "wings": [
+          27,
+          53
+        ],
+        "digits": [
+          3,
+          6
+        ]
+      },
+      "targets": [
+        [
+          45,
+          2
+        ],
+        [
+          47,
+          2
+        ]
+      ],
+      "frames": [
+        [
+          3,
+          0,
+          1,
+          1
+        ],
+        [
+          3,
+          7,
+          1,
+          1
+        ],
+        [
+          5,
+          8,
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          3,
+          7,
+          3
+        ],
+        [
+          3,
+          7,
+          6
+        ],
+        [
+          5,
+          8,
+          2
+        ],
+        [
+          5,
+          8,
+          6
+        ]
+      ],
+      "branches": [
+        [
+          [
+            34,
+            3
+          ],
+          [
+            27,
+            2
+          ]
+        ],
+        [
+          [
+            34,
+            6
+          ],
+          [
+            53,
+            2
+          ]
+        ]
+      ],
+      "branchOutcomes": [
+        {
+          "kind": "valid"
+        },
+        {
+          "kind": "valid"
+        }
+      ],
+      "id": "example-3",
+      "animation": "example-3.svg",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgJUwABAAAACQAAkGAAAUcAkFlQAACHCANZFAGVZzAgZIKRdTAAhFYZBv_WxL"
+    }
+  ]
+}

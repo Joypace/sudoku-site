@@ -68,4 +68,34 @@ class KiteSuitabilityTests(unittest.TestCase):
   actual={(w['digits'][0],tuple(sorted(map(tuple,w['eliminations']))))for w in turned}
   self.assertEqual(expected,actual)
 
+class XYWingSuitabilityTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):cls.data=json.loads((HERE/'fixtures/xy_wing_suitability.json').read_bytes())
+ def test_all_old_xy_examples_have_same_target_shortcuts(self):
+  for e in self.data['oldExamples']:
+   with self.subTest(example=e['id']),self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_xy_wing_suitable(e)
+   self.assertTrue(a.targets_for(e)&set(map(tuple,caught.exception.witness['matchingTargets'])))
+  e=self.data['oldExamples'][1]
+  with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_xy_wing_suitable(e)
+  w=caught.exception.witness;self.assertEqual(w['phase'],'simpler-only-closure');self.assertEqual(w['technique'],'naked-single')
+  grid=list(map(int,e['grid']));cs={i:set(v)for i,v in a._candidates(grid).items()}
+  self.assertIn(3,cs[14])
+  for step in [*w['precedingSteps'],w]:
+   if 'placement'in step:self.assertIn(tuple(step['placement']),a._basis._forced(grid,cs))
+   a.apply_deduction(grid,cs,step)
+  self.assertNotIn(3,cs.get(14,set()))
+ def test_candidate_full_targets_survive_all_fourteen_prerequisites(self):
+  for e in self.data['candidateExamples']:
+   with self.subTest(pattern=e['pattern']):
+    before=copy.deepcopy(e);owner.PROOFS['xy-wing'](e);r=a.require_xy_wing_suitable(e)
+    self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),14);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+ def test_kite_lower_rule_is_exhaustive_under_transposition(self):
+  e=json.loads((ROOT/'learn/two-string-kite/examples.json').read_bytes())[0];g=list(map(int,e['grid']));cs=a._candidates(g)
+  original=list(a.kite_deductions(g,cs));wanted=a.targets_for(e)
+  self.assertTrue(any(wanted==set(map(tuple,w['eliminations']))and w['digits']==[e['pattern']['digit']]for w in original))
+  trans=lambda i:i%9*9+i//9;gt=[g[trans(i)]for i in range(81)]
+  turned=list(a.kite_deductions(gt,a._candidates(gt)))
+  expected={(w['digits'][0],tuple(sorted((trans(i),d)for i,d in w['eliminations'])))for w in original}
+  actual={(w['digits'][0],tuple(sorted(map(tuple,w['eliminations']))))for w in turned};self.assertEqual(expected,actual)
+
 if __name__=='__main__':unittest.main()

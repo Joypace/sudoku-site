@@ -1,7 +1,9 @@
 """Reject advanced examples with the same advertised elimination available earlier.
 
 Skyscraper admission enumerates all twelve preceding course methods and their
-repeated deductions. Kite additionally checks every Skyscraper deduction. It never guesses, asks a solution oracle, or resets earlier
+repeated deductions. Kite additionally checks every Skyscraper deduction;
+XY-Wing also checks every Kite deduction. It never guesses or uses a solution
+oracle, and it never resets earlier
 candidate removals. Unrelated easy moves are not a rejection. Other advanced
 profiles require their own explicit coverage; this module does not certify them.
 """
@@ -14,7 +16,7 @@ _basis=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_basis)
 UNITS,PEERS,DIGITS=_basis.UNITS,_basis.PEERS,_basis.DIGITS
 _candidates,_consistent=_basis._candidates,_basis._consistent
 
-# The Skyscraper and Kite policies declare their complete prerequisite sets.
+# The Skyscraper, Kite and XY-Wing policies declare their complete prerequisite sets.
 # Other scores are used by source-audit callers, not a claim of global ranking.
 RANK={'full-house':0,'naked-single':1,'hidden-single':2,
       'pointing':3,'claiming':3,'naked-pair':4,'locked-pair':4,'hidden-pair':4,
@@ -112,33 +114,38 @@ def apply_deduction(grid,cs,w):
   if i in cs:cs[i].discard(d)
  _consistent(grid,cs)
 
-def simpler_closure(text,max_rank):
+def _closure(text,generate):
  grid=list(map(int,text));cs={i:set(ds)for i,ds in _candidates(grid).items()};_consistent(grid,cs);steps=[];removed=set()
  for _ in range(729):
-  choices=list(deductions(grid,cs,max_rank))
+  choices=list(generate(grid,cs))
   if not choices:return grid,cs,steps,removed
   choices.sort(key=lambda w:(RANK[w['technique']],w['technique'],str(w['unit']),w['cells'],w['digits']))
   w=choices[0];steps.append(observed_witness(grid,cs,w));removed.update(map(tuple,w['eliminations']));apply_deduction(grid,cs,w)
  raise ValueError('Simpler closure bound exhausted; no suitability pass')
 
-def require_skyscraper_suitable(example):
+def simpler_closure(text,max_rank):
+ return _closure(text,lambda grid,cs:deductions(grid,cs,max_rank))
+
+def _require_suitable(example,rules,scope,generate):
  text=example.get('grid');raw=example.get('targets')
  if type(text)is not str or re.fullmatch('[0-9]{81}',text)is None:raise ValueError('Exact original 81-cell grid required')
- if type(raw)is not list or not raw:raise ValueError('Skyscraper elimination targets required')
+ if type(raw)is not list or not raw:raise ValueError('Elimination targets required')
  if any(type(q)is not list or len(q)!=2 or type(q[0])is not int or type(q[1])is not int or not 0<=q[0]<81 or not 1<=q[1]<=9 for q in raw):raise ValueError('Typed original targets required')
  targets={tuple(q)for q in raw}
  if len(targets)!=len(raw):raise ValueError('Duplicate original target')
- grid=list(map(int,example['grid']));cs={i:set(ds)for i,ds in _candidates(grid).items()};_consistent(grid,cs)
+ grid=list(map(int,text));cs={i:set(ds)for i,ds in _candidates(grid).items()};_consistent(grid,cs)
  if any(d not in cs.get(i,())for i,d in targets):raise ValueError('Advertised target must initially be available')
- # Every initial deduction is examined, never just the first available move.
- for w in deductions(grid,cs,7):
+ for w in generate(grid,cs):
   overlap=targets&set(map(tuple,w['eliminations']))
   if overlap:raise SimplerTechniqueFound({**observed_witness(grid,cs,w),'matchingTargets':[list(q)for q in sorted(overlap)],'phase':'initial'})
- _,_,steps,removed=simpler_closure(example['grid'],7)
+ _,_,steps,removed=_closure(text,generate)
  if targets&removed:
   w=next(w for w in steps if targets&set(map(tuple,w['eliminations'])))
   raise SimplerTechniqueFound({**w,'matchingTargets':[list(q)for q in sorted(targets&set(map(tuple,w['eliminations'])))],'phase':'simpler-only-closure','precedingSteps':steps[:steps.index(w)]})
- return {'policy':'no-simpler-same-target-v1','scope':'Skyscraper: all twelve earlier course methods, including locked subset variants, both fish orientations and repeated simpler-only deductions','checkedRules':list(SKYSCRAPER_SIMPLER_RULES),'fixedPoint':True,'steps':steps,'targetCount':len(targets),'noTargetTrimming':True}
+ return {'policy':'no-simpler-same-target-v1','scope':scope,'checkedRules':list(rules),'fixedPoint':True,'steps':steps,'targetCount':len(targets),'noTargetTrimming':True}
+
+def require_skyscraper_suitable(example):
+ return _require_suitable(example,SKYSCRAPER_SIMPLER_RULES,'Skyscraper: all twelve earlier course methods, including locked subset variants, both fish orientations and repeated simpler-only deductions',lambda grid,cs:deductions(grid,cs,7))
 
 def targets_for(e):
  raw=e.get('targets',[])
@@ -171,23 +178,35 @@ def kite_simpler_deductions(grid,cs):
  yield from skyscraper_deductions(grid,cs)
 
 def kite_simpler_closure(text):
- grid=list(map(int,text));cs={i:set(ds)for i,ds in _candidates(grid).items()};_consistent(grid,cs);steps=[];removed=set()
- for _ in range(729):
-  choices=list(kite_simpler_deductions(grid,cs))
-  if not choices:return grid,cs,steps,removed
-  choices.sort(key=lambda w:(RANK[w['technique']],w['technique'],str(w['unit']),w['cells'],w['digits']))
-  w=choices[0];steps.append(observed_witness(grid,cs,w));removed.update(map(tuple,w['eliminations']));apply_deduction(grid,cs,w)
- raise ValueError('Kite simpler closure bound exhausted; no suitability pass')
+ return _closure(text,kite_simpler_deductions)
 
 def require_kite_suitable(example):
- # Reuse strict raw-target/type/availability and complete basic/X-Wing checks.
- require_skyscraper_suitable(example)
- targets=targets_for(example);grid=list(map(int,example['grid']));cs=_candidates(grid)
- for w in skyscraper_deductions(grid,cs):
-  hit=targets&set(map(tuple,w['eliminations']))
-  if hit:raise SimplerTechniqueFound({**observed_witness(grid,cs,w),'matchingTargets':[list(q)for q in sorted(hit)],'phase':'initial'})
- _,_,steps,removed=kite_simpler_closure(example['grid'])
- if targets&removed:
-  w=next(w for w in steps if targets&set(map(tuple,w['eliminations'])))
-  raise SimplerTechniqueFound({**w,'matchingTargets':[list(q)for q in sorted(targets&set(map(tuple,w['eliminations'])))],'phase':'simpler-only-closure','precedingSteps':steps[:steps.index(w)]})
- return {'policy':'no-simpler-same-target-v1','scope':'Two-String Kite: twelve preceding basic/fish methods plus exhaustive Skyscraper and their repeated deductions','checkedRules':list(KITE_SIMPLER_RULES),'fixedPoint':True,'steps':steps,'targetCount':len(targets),'noTargetTrimming':True}
+ return _require_suitable(example,KITE_SIMPLER_RULES,'Two-String Kite: twelve preceding basic/fish methods plus exhaustive Skyscraper and their repeated deductions',kite_simpler_deductions)
+
+def kite_deductions(grid,cs):
+ """All complete row/column conjugate links with distinct inner box ends."""
+ seen=set()
+ for digit in sorted(DIGITS):
+  rows=[(n,[i for i in sorted(UNITS[n])if digit in cs.get(i,())])for n in range(9)]
+  cols=[(n,[i for i in sorted(UNITS[9+n])if digit in cs.get(i,())])for n in range(9)]
+  for r,row in rows:
+   if len(row)!=2:continue
+   for col,column in cols:
+    if len(column)!=2:continue
+    for (a,b),(c,f)in ((x,y)for x in permutations(row)for y in permutations(column)):
+     if len({a,b,c,f})!=4 or (a//27,a%9//3)!=(c//27,c%9//3):continue
+     pattern={'digit':digit,'links':[[a,b],[c,f]]}
+     targets,_,_=_basis._two_links('two-string-kite',pattern,cs)
+     key=(digit,tuple(sorted(targets)),tuple(sorted([a,b,c,f])))
+     if not targets or key in seen:continue
+     seen.add(key)
+     yield witness('two-string-kite',None,[a,b,c,f],[digit],targets,pattern=pattern,strongUnits=[r,9+col])
+
+XY_WING_SIMPLER_RULES=KITE_SIMPLER_RULES+('two-string-kite',)
+
+def xy_wing_simpler_deductions(grid,cs):
+ yield from kite_simpler_deductions(grid,cs)
+ yield from kite_deductions(grid,cs)
+
+def require_xy_wing_suitable(example):
+ return _require_suitable(example,XY_WING_SIMPLER_RULES,'XY-Wing: twelve preceding basic/fish methods plus exhaustive Skyscraper and Two-String Kite and their repeated deductions',xy_wing_simpler_deductions)
