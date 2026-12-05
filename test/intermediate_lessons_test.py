@@ -7,6 +7,7 @@ class IntermediateLessons(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
   cls.examples={slug:json.loads((ROOT/'learn'/slug/'examples.json').read_text()) for slug in rules.INTERMEDIATE}
+  cls.legacy_xy=json.loads((ROOT/'test/fixtures/legacy_xy_story.json').read_text())
  def test_every_original_example_has_a_complete_named_proof_and_bound_native_story(self):
   for slug,cases in self.examples.items():
    self.assertEqual(len(cases),3)
@@ -30,7 +31,9 @@ class IntermediateLessons(unittest.TestCase):
      with self.assertRaises(ValueError):rules.PROOFS[slug](changed)
  def test_native_moves_cannot_skip_copies_forced_double_taps_or_overlays(self):
   for slug in ['xy-wing','xyz-wing']:
-   e=self.examples[slug][0];base=json.loads((ROOT/'learn'/slug/'example-1.json').read_text())
+   # Preserve the exact legacy parser assertions against its published format.
+   e=self.legacy_xy['example']if slug=='xy-wing'else self.examples[slug][0]
+   base=self.legacy_xy['scenario']if slug=='xy-wing'else json.loads((ROOT/'learn'/slug/'example-1.json').read_text())
    for key,value in [('initialStatus','definite'),('boards',1),('validSlots',[]),('slotFills',[]),('overlays',[]),('notes',[]),('fills',[]),('revealFrameCount',0),('revealLabelCount',0)]:
     with self.subTest(slug=slug,key=key):
      changed=copy.deepcopy(base);changed['expected'][key]=value
@@ -50,7 +53,7 @@ class IntermediateLessons(unittest.TestCase):
        if f['do']=='up':f['time']=changed['presentation']['duration']+1000
      with self.assertRaises(ValueError):rules._stories.validate_story(changed,e)
  def test_action_order_movement_completion_and_end_time_are_independent_guards(self):
-  e=self.examples['xy-wing'][0];base=json.loads((ROOT/'learn/xy-wing/example-1.json').read_text())
+  e=self.legacy_xy['example'];base=self.legacy_xy['scenario']
   reordered=copy.deepcopy(base);frames=reordered['frames'];up=next(i for i,f in enumerate(frames) if f['do']=='up');release=frames.pop(up);single=next(i for i,f in enumerate(frames) if f['do']=='tap' and f.get('count')==2);frames.insert(single+1,release)
   for n,f in enumerate(frames):f['time']=500+n*2000
   reordered['presentation']['duration']=frames[-1]['time']+2000
@@ -59,4 +62,23 @@ class IntermediateLessons(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Finish each movement'):rules._stories.validate_story(overlap,e)
   shortened=copy.deepcopy(base);shortened['presentation']['duration']=shortened['frames'][-1]['time']-1
   with self.assertRaisesRegex(ValueError,'finish its last action'):rules._stories.validate_story(shortened,e)
+ def test_current_xy_sequence_rejects_wrong_copy_fill_overlay_strike_and_extra_single(self):
+  fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())['xyWing'];packet=json.loads(fixture['source']['lessonExperience']['recipeText']);plan=packet['lessonPlan'];certificate=packet['theoremCertificate'];base=json.loads(fixture['sceneText']);lesson=rules._lesson_experience_v5.lesson
+  rules.PROOFS['xy-wing'](certificate);lesson.validate_scenario(base,plan,certificate)
+  for operation in ['copy','wheel','overlay','strike','extra-single','wrong-expectation']:
+   changed=copy.deepcopy(base)
+   if operation=='copy':next(v for v in changed['steps']if v['op']=='copy')['source']=1
+   if operation=='wheel':next(v for v in changed['steps']if v['op']=='place')['choice'][1]=0
+   if operation=='overlay':next(v for v in changed['steps']if v['op']=='overlay')['target']=1
+   if operation=='strike':next(v for v in changed['steps']if v['op']=='strike')['slot']=1
+   if operation=='extra-single':changed['steps'].insert(3,{'op':'forced','slot':1,'choice':[14,1]})
+   if operation=='wrong-expectation':changed['expected']['notes'].pop()
+   with self.subTest(operation=operation),self.assertRaises(ValueError):lesson.validate_scenario(changed,plan,certificate)
+ def test_current_xy_actual_pacing_rejects_overlap_and_release_after_video(self):
+  fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())['xyWing'];source=fixture['source'];timeline=source['productionTimeline'];scene=json.loads(fixture['sceneText']);lesson=rules._lesson_experience_v5.lesson
+  lesson.validate_pacing(timeline['actions'],timeline['durationMs'],source['handDeparture'],scene)
+  overlap=copy.deepcopy(timeline['actions']);overlap[2]['endUs']=overlap[3]['startUs']+1
+  with self.assertRaises(ValueError):lesson.validate_pacing(overlap,timeline['durationMs'],source['handDeparture'],scene)
+  late=copy.deepcopy(source['handDeparture']);late['hiddenUs']=timeline['durationMs']*1000+1
+  with self.assertRaises(ValueError):lesson.validate_pacing(timeline['actions'],timeline['durationMs'],late,scene)
 if __name__=='__main__':unittest.main()
