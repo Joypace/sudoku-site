@@ -1,6 +1,7 @@
 """Named-rule mathematics, independent of fixture discovery and rendering."""
 
 import copy
+import json
 import importlib.util
 from pathlib import Path
 import unittest
@@ -144,6 +145,24 @@ class TrialContract(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 p._appearance(raw, expected, 4, 'frames')
 
+
+class SwordfishUnitCoverage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data=json.loads((Path(__file__).parent/'fixtures/swordfish_unit_examples.json').read_bytes())
+    def test_new_focus_domains_and_legacy_branches_both_remain_valid(self):
+        self.assertEqual([len(e['branches'])for e in self.data['unitExamples']],[2,3,3])
+        for e in self.data['legacyExamples']+self.data['unitExamples']:
+            before=copy.deepcopy(e);p.validate_pattern('swordfish',e);self.assertEqual(e,before)
+    def test_unit_cover_rejects_missing_case_wrong_base_axis_digit_and_extra_move(self):
+        for original in self.data['unitExamples']:
+            mutations=[lambda e:e['branches'].pop(),lambda e:e['branchCoverage']['positions'].pop(),lambda e:e['branchCoverage'].__setitem__('unitIndex',next(v for v in range(9)if v not in e['pattern']['bases'])),lambda e:e['branchCoverage'].__setitem__('unit','box'),lambda e:e['branches'][0][0].__setitem__(1,1 if e['pattern']['digit']!=1 else 2),lambda e:e['branches'][0].append(list(e['branches'][0][0])),lambda e:e['targets'].pop(),lambda e:e.__delitem__('branchCoverage')]
+            for mutate in mutations:
+                e=copy.deepcopy(original);mutate(e)
+                with self.subTest(example=e.get('id'),value=e),self.assertRaises(ValueError):p.validate_pattern('swordfish',e)
+    def test_new_tag_cannot_bypass_another_techniques_founder_contract(self):
+        e=json.loads((Path(__file__).resolve().parents[1]/'learn/skyscraper/examples.json').read_bytes())[0];e['branchCoverage']={}
+        with self.assertRaisesRegex(ValueError,'scoped to Swordfish'):p.validate_pattern('skyscraper',e)
 
 if __name__ == '__main__':
     unittest.main()

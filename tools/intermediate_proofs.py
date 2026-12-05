@@ -127,6 +127,32 @@ def _branches(e, grid, cs, targets):
                      'Every target must be excluded in every trial')
 
 
+
+def _fish_unit_branches(e,grid,cs,targets):
+    """Explicit new Swordfish cover: every focus position in one named base."""
+    p=e['pattern'];cover=e['branchCoverage']
+    _require(type(cover)is dict and set(cover)=={'kind','unit','unitIndex','digit','positions'},'Exact Swordfish unit coverage required')
+    kind='row'if p['orientation']=='rows'else'column';digit=p['digit']
+    n=_integer(cover['unitIndex'],9,'coverage unit')
+    _require(cover['kind']=='unit-digit-placements'and cover['unit']==kind and n in p['bases'],'Coverage must use a named Swordfish base')
+    _require(type(cover['digit'])is int and cover['digit']==digit,'Coverage must use the fish digit')
+    unit=UNITS[n+(9 if kind=='column'else 0)]
+    places=sorted(i for i in unit if digit in cs.get(i,()))
+    _require(2<=len(places)<=3 and _cells(cover['positions'])==places,'Complete sorted base focus positions required')
+    branches=e['branches']
+    _require(type(branches)is list and len(branches)==len(places)and all(type(b)is list and b for b in branches),'Every base placement needs one branch')
+    _require([_choice(b[0])for b in branches]==[(i,digit)for i in places],'Branches must exhaust base positions with focus FIRST')
+    named=set(p['positions'])
+    for branch in branches:
+        state=grid.copy();current=cs
+        for step,raw in enumerate(branch):
+            i,d=_choice(raw)
+            _require(d==digit and i in named and d in current.get(i,()),'Fish branches only fill available named focus choices')
+            if step:_require((i,d)in _forced(state,current),'Only first fish placement may be a guess')
+            state[i]=d;current=_candidates(state);_consistent(state,current)
+        _require(all(state[i]!=d and d not in current.get(i,())for i,d in targets),'Every full target must be excluded in each unit branch')
+
+
 def _frame(kind, n):
     _integer(n, 9, 'frame unit index')
     if kind == 'row':
@@ -365,6 +391,9 @@ def validate_pattern(slug, e):
                      'Pattern elimination record differs from derived targets')
         _appearance(e['frames'], frames, 4, 'Reveal frames')
         _appearance(e['labels'], labels, 3, 'Reveal labels')
-        _branches(e, grid, cs, targets)
+        if 'branchCoverage'in e:
+            _require(slug=='swordfish','Explicit fish coverage is scoped to Swordfish')
+            _fish_unit_branches(e,grid,cs,targets)
+        else:_branches(e, grid, cs, targets)
     except (KeyError, TypeError, IndexError, AttributeError) as error:
         raise ValueError('Malformed intermediate pattern fixture') from error

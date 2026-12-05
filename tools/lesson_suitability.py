@@ -210,3 +210,26 @@ def xy_wing_simpler_deductions(grid,cs):
 
 def require_xy_wing_suitable(example):
  return _require_suitable(example,XY_WING_SIMPLER_RULES,'XY-Wing: twelve preceding basic/fish methods plus exhaustive Skyscraper and Two-String Kite and their repeated deductions',xy_wing_simpler_deductions)
+
+def xy_wing_deductions(grid,cs):
+ """All bivalue pivots/peer wings, including valid degenerate visibility."""
+ for pivot in sorted(cs):
+  if len(cs[pivot])!=2:continue
+  wings=sorted(i for i in PEERS[pivot]if len(cs.get(i,()))==2)
+  for a,b in combinations(wings,2):
+   for digit in sorted(cs[a]&cs[b]):
+    if digit in cs[pivot]:continue
+    if {frozenset(cs[a]-{digit}),frozenset(cs[b]-{digit})}!={frozenset({v})for v in cs[pivot]}:continue
+    pattern={'pivot':pivot,'wings':[a,b],'digits':sorted(cs[pivot]),'digit':digit}
+    targets,_,_=_basis._wings('xy-wing',pattern,cs)
+    if targets:yield witness('xy-wing',None,[pivot,a,b],cs[pivot]|{digit},targets,pattern=pattern)
+
+SWORDFISH_SIMPLER_RULES=XY_WING_SIMPLER_RULES+('xy-wing','naked-quadruple','hidden-quadruple')
+
+def swordfish_simpler_deductions(grid,cs):
+ yield from xy_wing_simpler_deductions(grid,cs)
+ yield from xy_wing_deductions(grid,cs)
+ yield from (w for w in deductions(grid,cs,9)if w['technique']in ('naked-quadruple','hidden-quadruple'))
+
+def require_swordfish_suitable(example):
+ return _require_suitable(example,SWORDFISH_SIMPLER_RULES,'Swordfish: earlier basic/fish/link/XY-Wing methods plus all local quadruples, and their repeated deductions',swordfish_simpler_deductions)

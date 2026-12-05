@@ -98,4 +98,19 @@ class XYWingSuitabilityTests(unittest.TestCase):
   expected={(w['digits'][0],tuple(sorted((trans(i),d)for i,d in w['eliminations'])))for w in original}
   actual={(w['digits'][0],tuple(sorted(map(tuple,w['eliminations']))))for w in turned};self.assertEqual(expected,actual)
 
+class SwordfishSuitabilityTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):cls.data=json.loads((HERE/'fixtures/swordfish_unit_examples.json').read_bytes())
+ def test_old_advertised_targets_have_simpler_shortcuts(self):
+  for e in self.data['legacyExamples']:
+   with self.subTest(example=e['id']),self.assertRaises(a.SimplerTechniqueFound):a.require_swordfish_suitable(e)
+ def test_replacements_keep_all_targets_and_resist_seventeen_methods(self):
+  for e in self.data['unitExamples']:
+   before=copy.deepcopy(e);owner.PROOFS['swordfish'](e);r=a.require_swordfish_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),17);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+ def test_lower_xy_enumerator_preserves_full_targets_under_transposition(self):
+  e=json.loads((ROOT/'learn/xy-wing/examples.json').read_bytes())[0];g=list(map(int,e['grid']));original=list(a.xy_wing_deductions(g,a._candidates(g)));self.assertTrue(any(a.targets_for(e)==set(map(tuple,w['eliminations']))for w in original))
+  trans=lambda i:i%9*9+i//9;gt=[g[trans(i)]for i in range(81)];turned=list(a.xy_wing_deductions(gt,a._candidates(gt)))
+  expected={(tuple(w['digits']),tuple(sorted((trans(i),d)for i,d in w['eliminations'])))for w in original};actual={(tuple(w['digits']),tuple(sorted(map(tuple,w['eliminations']))))for w in turned};self.assertEqual(expected,actual)
+
 if __name__=='__main__':unittest.main()
