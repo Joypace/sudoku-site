@@ -15,7 +15,7 @@ _plan_spec = importlib.util.spec_from_file_location('skyscraper_lesson_plan', Pa
 lesson = importlib.util.module_from_spec(_plan_spec)
 _plan_spec.loader.exec_module(lesson)
 
-SLUGS = frozenset({'skyscraper'})
+SLUGS = frozenset({'skyscraper','two-string-kite'})
 ANCHORS = frozenset({'productionCapture', 'productionRecipeSHA256', 'productionTimelineSHA256'})
 MASK_EVIDENCE = 'Full state/masks/fixes per annotation frame; inline actual Core comparisons at every semantic step'
 
@@ -53,7 +53,7 @@ def _state(state, grid, require):
 
 
 def validate(scene, example, source, *, scene_bytes, trusted_slug, proof, position, share_grid, require):
-    require(trusted_slug in SLUGS, 'Only trusted Skyscraper route admits v5')
+    require(trusted_slug in SLUGS, 'Only supported trusted lesson routes admit v5')
     # The outer validator retains this same owning proof FIRST. Rechecking the
     # original certificate below is small and keeps this public API safe alone.
     proof(trusted_slug, example)

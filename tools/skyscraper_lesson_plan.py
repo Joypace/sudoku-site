@@ -1,4 +1,4 @@
-"""Private/public-proposal v5 Skyscraper chapter consumer. Structural admission; no solver or runtime claims.
+"""Focus-digit consumer for Skyscraper and Two-String Kite. Structural admission; no solver or runtime claims.
 
 The caller supplies the ORIGINAL owning proof and ordinary-position functions.
 Actual forcedness, prefix validity and target opposition require separate Core
@@ -27,26 +27,34 @@ def integer(v, low, high):
 
 
 def validate_plan(example, plan, *, proof, position):
-    # Trusted route is fixed by this deliberately one-profile proposal.
-    proof('skyscraper', example)
+    # Only the two explicitly implemented lesson profiles are admitted.
+    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite'), 'Unsupported technique profile')
+    proof(profile, example)
     grid, units, cs = position(example)
     require(type(plan) is dict and set(plan) == {
         'schema', 'profile', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage'}, 'Exact lessonPlan schema required')
     integer(plan['schema'], 1, 1)
-    require(plan['profile'] == 'skyscraper', 'Trusted profile differs')
+    require(plan['profile'] == profile, 'Trusted profile differs')
     p = example['pattern']; d = p['digit']; integer(d, 1, 9)
     require(type(plan['focusDigit']) is int and plan['focusDigit'] == d, 'Technique conclusion digit required')
-    links = p['links']; kind = 'column' if p['orientation'] == 'columns' else 'row'
-    axis = lambda i: i % 9 if kind == 'column' else i // 9
-    frames = []; labels = []
-    for link in links:
-        n = axis(link[0]); require(all(axis(i) == n for i in link), 'Named unit differs')
-        unit = units[(9 if kind == 'column' else 0) + n]
-        actual = sorted(i for i in unit if d in cs.get(i, set()))
-        require(actual == sorted(link) and len(actual) == 2, 'Complete conjugate places required')
-        frames.append([0, n, 9, 1] if kind == 'column' else [n, 0, 1, 9])
-        labels.extend([[i // 9, i % 9, d] for i in actual])
+    links = p['links']; kite=profile=='two-string-kite'
+    if kite:
+        require(links[0][0]//9==links[0][1]//9 and links[1][0]%9==links[1][1]%9,
+                'Ordered row then column Kite strings required')
+    kind = 'column' if kite or p['orientation']=='columns' else 'row'
+    axis = lambda i: i % 9 if kind=='column' else i//9
+    frames=[];labels=[]
+    for number,link in enumerate(links):
+        link_kind=('row' if number==0 else 'column') if kite else kind
+        n=link[0]%9 if link_kind=='column' else link[0]//9
+        require(all((i%9 if link_kind=='column' else i//9)==n for i in link), 'Named unit differs')
+        unit=units[(9 if link_kind=='column' else 0)+n]
+        actual=sorted(i for i in unit if d in cs.get(i,set()))
+        require(actual==sorted(link) and len(actual)==2, 'Complete conjugate places required')
+        frames.append([0,n,9,1] if link_kind=='column' else [n,0,1,9])
+        labels.extend([[i//9,i%9,d]for i in actual])
+    if kite:frames.sort()
     expected_highlight = {'frames': frames, 'labels': sorted(labels)}
     require(same(plan['highlight'], expected_highlight), 'Exact proved highlight required')
     # This profile chooses the second original strong unit, not founder values.
@@ -80,13 +88,13 @@ def validate_lesson_document(document, certificate_bytes, *, proof, position, sh
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v5' and
-            document['slug'] == document['profile'] == 'skyscraper', 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL', 'targets']:
         require(same(document[key], e[key]), 'Original puzzle/share/ALL targets differ')
     require(share_grid(e['shareURL']) == e['grid'], 'Actual original share codec differs')
-    proof('skyscraper', e)
+    proof(document['profile'], e)
     h = document['highlight']
     require(type(h) is dict and set(h) == {'kind', 'mechanism', 'frames', 'labels',
         'minimumOpaqueMs', 'showCount', 'totalWindowMs', 'provenance'}, 'Exact highlight ABI required')

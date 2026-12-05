@@ -135,4 +135,23 @@ class PublicV5Tests(unittest.TestCase):
                     position=owner.advanced_position,share_grid=owner.share_grid)
 
 
+class KiteV5Tests(unittest.TestCase):
+    validate = PublicV5Tests.validate
+    reanchor_packet = PublicV5Tests.reanchor_packet
+    def test_kite_actual_accepted_focus_first_cover(self):
+        f=fixture()['kite'];before=copy.deepcopy(f)
+        p=self.validate(f,trusted_slug='two-string-kite')
+        self.assertEqual(f,before)
+        self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[9,9],[5,9]],[[45,9]]])
+        self.assertEqual(p['lessonPlan']['coverage']['positions'],[9,45])
+        self.assertEqual(f['acceptedReviewSHA256'],'a23542625e7bd5c689a257a9aa17cb1302141533b0fe76ca555fbcdcb4de30f0')
+    def test_kite_old_off_digit_first_move_is_rejected(self):
+        f=fixture()['kite'];p=json.loads(f['source']['lessonExperience']['recipeText'])
+        p['lessonPlan']['demonstrationBranches'][0][0][1]=3
+        p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        with self.assertRaisesRegex(ValueError,'FIRST fill'):self.validate(f,trusted_slug='two-string-kite')
+    def test_kite_full_target_certificate_cannot_be_trimmed(self):
+        f=fixture()['kite'];f['example']['targets']=[]
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='two-string-kite')
+
 if __name__ == '__main__': unittest.main()
