@@ -101,7 +101,8 @@
       "traceSHA256": "003e69b26a733d88982b5be0dc2f50f4b420d106b3d961a69da7e346ccb9bed3"
     },
     "productionRecipeSHA256": "81108c03fc18c54bb0e2e2dbdff9810f77aa5aa4b6b9a116d279a0ef40b23537",
-    "productionTimelineSHA256": "d193ec8ef302450062fce8dd07826b74fd1c0ca2503950bc166af53960c0dc19"
+    "productionTimelineSHA256": "d193ec8ef302450062fce8dd07826b74fd1c0ca2503950bc166af53960c0dc19",
+    "animation": "example-1.svg"
   },
   {
     "branchOutcomes": [
@@ -205,7 +206,8 @@
       "traceSHA256": "70b62e95d331db5c131bc5ee1e210e959c900951510319e0927031c16b3bff04"
     },
     "productionRecipeSHA256": "3ca89e7ae5f0b939d6c25b4dbc1b1dbf8acc6557b1f2b019e4bea0b9bfa15c68",
-    "productionTimelineSHA256": "a312cf87af32f51044ebcb82c60c6068b04fa232a5f09e987f34a544d6570d76"
+    "productionTimelineSHA256": "a312cf87af32f51044ebcb82c60c6068b04fa232a5f09e987f34a544d6570d76",
+    "animation": "example-2.svg"
   },
   {
     "branchOutcomes": [
@@ -309,6 +311,7 @@
       "traceSHA256": "b0307bcb0e1bed097ba395f5e630a32340cc09328122a5d7dd47944304a005ae"
     },
     "productionRecipeSHA256": "e49fee9c1df5dc6a205568ca4cccf3e9d93b39382d8cfb863c293916024d1b1a",
-    "productionTimelineSHA256": "e7c4f017f8fe2e5d4e9e1aa1d240a741d79a2f412f5ecde58d2294f209796521"
+    "productionTimelineSHA256": "e7c4f017f8fe2e5d4e9e1aa1d240a741d79a2f412f5ecde58d2294f209796521",
+    "animation": "example-3.svg"
   }
 ]

@@ -150,6 +150,11 @@ class KiteV5Tests(unittest.TestCase):
         p['lessonPlan']['demonstrationBranches'][0][0][1]=3
         p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaisesRegex(ValueError,'FIRST fill'):self.validate(f,trusted_slug='two-string-kite')
+    def test_kite_animation_filename_is_derived_from_its_case(self):
+        for value in [None,'example-2.svg','../example-1.svg']:
+            f=fixture()['kite'];f['example']['animation']=value
+            with self.subTest(value=value),self.assertRaisesRegex(ValueError,'animation filename'):
+                self.validate(f,trusted_slug='two-string-kite')
     def test_kite_full_target_certificate_cannot_be_trimmed(self):
         f=fixture()['kite'];f['example']['targets']=[]
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='two-string-kite')

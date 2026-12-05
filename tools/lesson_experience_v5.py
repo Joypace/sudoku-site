@@ -92,6 +92,10 @@ def validate(scene, example, source, *, scene_bytes, trusted_slug, proof, positi
     # SHA is NOT stripped: replace its historical value only in this comparison
     # copy with the separately verified NEW installed raw scene digest.
     projected_cert = copy.deepcopy(cert); projected_cert['scenarioSHA256'] = scene_sha
+    animation = f"example-{plan['index']}.svg"
+    require(cert.get('animation', animation) == example.get('animation') == animation,
+            'Exact public animation filename required')
+    projected_cert['animation'] = animation
     project = lambda e: {k: v for k, v in e.items() if k not in ANCHORS | {'slug'}}
     require(_same(project(example), project(projected_cert)), 'Original non-anchor certificate fields changed')
     highlight = lesson.validate_lesson_document(plan, lesson.canonical(cert).encode('utf-8'),
