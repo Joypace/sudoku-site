@@ -1,111 +1,114 @@
 [
   {
-    "slug": "xy-wing",
-    "grid": "405368002000014508108095060950803000840651009001409850514907000287106905369502000",
-    "targets": [
-      [
-        49,
-        7
-      ]
+    "animation": "example-1.svg",
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
     ],
     "branches": [
       [
         [
-          29,
+          14,
+          1
+        ],
+        [
+          16,
+          6
+        ]
+      ],
+      [
+        [
+          14,
           2
         ],
         [
-          31,
-          7
-        ]
-      ],
-      [
-        [
-          29,
+          21,
           6
-        ],
-        [
-          45,
-          7
         ]
       ]
     ],
     "frames": [
       [
-        3,
-        2,
         1,
-        1
-      ],
-      [
-        3,
-        4,
-        1,
-        1
-      ],
-      [
         5,
-        0,
+        1,
+        1
+      ],
+      [
+        1,
+        7,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
         1,
         1
       ]
     ],
+    "grid": "826000500345080700179005800438010956961854237752369481587126394693478125214593678",
+    "id": "example-1",
     "labels": [
       [
-        3,
-        2,
+        1,
+        5,
+        1
+      ],
+      [
+        1,
+        5,
         2
       ],
       [
-        3,
-        2,
+        1,
+        7,
+        1
+      ],
+      [
+        1,
+        7,
         6
       ],
       [
+        2,
         3,
-        4,
         2
       ],
       [
+        2,
         3,
-        4,
-        7
-      ],
-      [
-        5,
-        0,
         6
-      ],
-      [
-        5,
-        0,
-        7
       ]
     ],
     "pattern": {
-      "pivot": 29,
-      "wings": [
-        31,
-        45
-      ],
+      "digit": 6,
       "digits": [
-        2,
-        6
+        1,
+        2
       ],
-      "digit": 7,
-      "eliminations": [
-        [
-          49,
-          7
-        ]
+      "pivot": 14,
+      "wings": [
+        16,
+        21
       ]
     },
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "36ee5bb56bbbef80",
-    "id": "example-1",
-    "animation": "example-1.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABQFNoACAAAUUIEICVBglQgDAAhAZRAJABQJhQUUkHAAKHEGkFNpUCAACctLNH",
-    "scenarioSHA256": "3c3737f2e662d08078eb037f2efeec2ec8f5fb082dfeb3849f18f63537ab7c7d",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgmAAUANFCAcAF5AFgAQ4AQlWlhhUI3dSNpSBWHEmOUaTR4ElIUWTZ4B1SnZS",
+    "targets": [
+      [
+        12,
+        6
+      ],
+      [
+        25,
+        6
+      ]
+    ],
+    "scenarioSHA256": "a7c858b94eed0d543df8b06244c0cb3db6360967158d69b185e7168b2f147f77",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -113,120 +116,123 @@
         390,
         844
       ],
-      "harnessSHA256": "e60ef3f6316cfe3519ae8b45047ff87d0bc3661f90e2074cca5c3810b4c3d7e0",
-      "recordingSHA256": "f4a9468d7c544768c714d51fdcf5d6a2f7e60f9edd3a9cf75327d356be72a44b",
-      "traceSHA256": "a9a8656adf38d797974d526b7ce05b590f8f6f2960828189ca19517d7ec918b5"
+      "harnessSHA256": "9729610faf0fa59831c789594823e5514f78d1e756d5ff5989324aefce6aec93",
+      "recordingSHA256": "5503ba112dbfb11edacfe78a79c8fbf71feedca6e663a23385191cc6c80674e9",
+      "traceSHA256": "37ae8e137feb596c5ee0375eb29b4e65b0e0c4305fc1faf318813a5c542cd93c"
     },
-    "productionTimelineSHA256": "d1dff3b1ed1c83a611dabd61a666cef43e0a2a2e156f2a4d7c4b4e3799204cf1",
-    "productionRecipeSHA256": "8c0be729cd6de5dbdeca89d3fc4ab8f6fbe9fce847f3893ae9a6e3a7bf31bf7e"
+    "productionRecipeSHA256": "4a55d491df6e903e2b57f962ccd9945e06a9d585d85761283de2d4e32c6eea3a",
+    "productionTimelineSHA256": "c9ad5a46004396debfac19706f95a70611f46683254b02700557cf4f72729039"
   },
   {
-    "slug": "xy-wing",
-    "grid": "704105692906020514251469030897542361540601009160098045678954123425010906319206450",
-    "targets": [
-      [
-        14,
-        3
-      ]
+    "animation": "example-2.svg",
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
     ],
     "branches": [
       [
         [
-          76,
-          7
+          2,
+          3
         ],
         [
-          68,
-          3
+          10,
+          9
         ]
       ],
       [
         [
-          76,
-          8
+          2,
+          6
         ],
         [
           4,
-          3
+          9
         ]
       ]
     ],
     "frames": [
       [
         0,
+        2,
+        1,
+        1
+      ],
+      [
+        0,
         4,
         1,
         1
       ],
       [
-        7,
-        5,
         1,
-        1
-      ],
-      [
-        8,
-        4,
+        1,
         1,
         1
       ]
     ],
+    "grid": "050402080207180540080375092000007004070200000010043000529731468341628975768004231",
+    "id": "example-2",
     "labels": [
       [
         0,
-        4,
+        2,
         3
       ],
       [
         0,
-        4,
-        8
+        2,
+        6
       ],
       [
-        7,
-        5,
+        0,
+        4,
+        6
+      ],
+      [
+        0,
+        4,
+        9
+      ],
+      [
+        1,
+        1,
         3
       ],
       [
-        7,
-        5,
-        7
-      ],
-      [
-        8,
-        4,
-        7
-      ],
-      [
-        8,
-        4,
-        8
+        1,
+        1,
+        9
       ]
     ],
     "pattern": {
-      "pivot": 76,
+      "digit": 9,
+      "digits": [
+        3,
+        6
+      ],
+      "pivot": 2,
       "wings": [
         4,
-        68
-      ],
-      "digits": [
-        7,
-        8
-      ],
-      "digit": 3,
-      "eliminations": [
-        [
-          14,
-          3
-        ]
+        10
       ]
     },
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "b33e792530076be7",
-    "id": "example-2",
-    "animation": "example-2.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcEEFaSkGAgUUJRRpAwiXVCNhVAYBAJFgCYBFZ4lUEjQlAQkGMZIGRQDbLm1I",
-    "scenarioSHA256": "0ba673335e9b660a17c690eb856f14fc0bb4f721fcc385f906542ab7e6872389",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBQQCCAIHGAVACAN1CSAAAHAEBwIAAAAQBDAAUpcxRoNBYol1doAEIxCmHBqA",
+    "targets": [
+      [
+        0,
+        9
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "scenarioSHA256": "afc28226ab358ce36b525aadff072b1774a4b0fb2bca47b5a68c4c2adc27981b",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -234,120 +240,123 @@
         390,
         844
       ],
-      "harnessSHA256": "b61655887bf70962bdf1b92bca97afb6199799af138595c94c16e9bc35040dd1",
-      "recordingSHA256": "80214832466112c3f9c79329356864b85e895eb06c137dabf7d9c35b34244055",
-      "traceSHA256": "2bc946051b162087871bd0d33ae47f26a1b6cb31feee0219703bca9c7df351d2"
+      "harnessSHA256": "11722fcce8905cbd7b961adbd84bb97bc2aac682b311f2bccb6c26dbb53e2b23",
+      "recordingSHA256": "95f11d0ec47b3242dfac3b9e648cd8cdc26025628c3f0b73d0c072526d564cc3",
+      "traceSHA256": "cbab135bef4f05eb394f8d108ad416b40d055dca68dfffe3cad1bb5293172cc1"
     },
-    "productionTimelineSHA256": "cbf70b871c9605b593a1cdda5a8a18ff62d36f09216fab0676ea9b7735233ce8",
-    "productionRecipeSHA256": "846b888107f6caa8702ddbb0d183b1036192c1e011aad6e88e9c24e0ba94e89c"
+    "productionRecipeSHA256": "74ef08712b085c7d187f751d31283440d24ddf587543f173b53a89d22e078cbe",
+    "productionTimelineSHA256": "9aa03b227387c42cba78a835e4e6f9632263c6718b8433ea9a28198594bebbf5"
   },
   {
-    "slug": "xy-wing",
-    "grid": "070423601004796030263815749830257004005904073007301000300002000001008320702139006",
-    "targets": [
-      [
-        42,
-        1
-      ]
+    "animation": "example-3.svg",
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
     ],
     "branches": [
       [
         [
-          29,
-          6
+          34,
+          3
         ],
         [
-          36,
-          1
+          27,
+          2
         ]
       ],
       [
         [
-          29,
-          9
+          34,
+          6
         ],
         [
-          33,
-          1
+          53,
+          2
         ]
       ]
     ],
     "frames": [
       [
         3,
-        2,
+        0,
         1,
         1
       ],
       [
         3,
-        6,
+        7,
         1,
         1
       ],
       [
-        4,
-        0,
+        5,
+        8,
         1,
         1
       ]
     ],
+    "grid": "809530001000000090000906000014700905950000087080359140195673020648291753000845619",
+    "id": "example-3",
     "labels": [
       [
         3,
-        2,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        3
+      ],
+      [
+        3,
+        7,
+        3
+      ],
+      [
+        3,
+        7,
         6
       ],
       [
-        3,
-        2,
-        9
+        5,
+        8,
+        2
       ],
       [
-        3,
-        6,
-        1
-      ],
-      [
-        3,
-        6,
-        9
-      ],
-      [
-        4,
-        0,
-        1
-      ],
-      [
-        4,
-        0,
+        5,
+        8,
         6
       ]
     ],
     "pattern": {
-      "pivot": 29,
-      "wings": [
-        33,
-        36
-      ],
+      "digit": 2,
       "digits": [
-        6,
-        9
+        3,
+        6
       ],
-      "digit": 1,
-      "eliminations": [
-        [
-          42,
-          1
-        ]
+      "pivot": 34,
+      "wings": [
+        27,
+        53
       ]
     },
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "45bc8a460189ca11",
-    "id": "example-3",
-    "animation": "example-3.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBwQjYBAEeWAwJjgVdJgwJXAEAFkEBzAHMBAAMAACAAABAIMgcCE5AGDAmrLs",
-    "scenarioSHA256": "c6a75f150c5af7eb4729af6a1d2ed5e371ef6dcca2d5f184860d212b76d74d15",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgJUwABAAAACQAAkGAAAUcAkFlQAACHCANZFAGVZzAgZIKRdTAAhFYZBv_WxL",
+    "targets": [
+      [
+        45,
+        2
+      ],
+      [
+        47,
+        2
+      ]
+    ],
+    "scenarioSHA256": "80d5d3403110404053cbc8dca5294deb4df1f81ef10ce3b88480f35973988915",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -355,11 +364,11 @@
         390,
         844
       ],
-      "harnessSHA256": "35c90e0d08ceb19c14e1a953926d393a1f6e2a3b3aa8462ecbcabb6025e1a9af",
-      "recordingSHA256": "2c5bff5aec922f0a6dd18778b79704292aea5038040fb192698078d1df7b712f",
-      "traceSHA256": "a2e9684a6fa9401d81f4da071c31202d51ea0616ef2a4939555b1d443c8d6895"
+      "harnessSHA256": "cc3f30ee25f9facbaceb1859d6df362533b7aeea66cf181cd4d09ddbe265ffff",
+      "recordingSHA256": "60fe62e0444c2892c3c3a854af9b544f65680996ba998f437aeebcfc5a639113",
+      "traceSHA256": "ad0f31193b12f6f2e1be2752aef39582c04d632cd21cb6bae7953e155cb0f4c9"
     },
-    "productionTimelineSHA256": "f75f6e5f0c5d94c08d9e943f807f34781c00ce2ae4b2e31db59698e6daaec6d5",
-    "productionRecipeSHA256": "388327399856e89fe0c8bfa18d06a87b7f14a8b6c1ed4d8bc5d87feb75e19e98"
+    "productionRecipeSHA256": "feeee5e84f1e68e7c8fcf2ca8b052cb7ccb61d9beb57c6ecb0732ddd5b1667a2",
+    "productionTimelineSHA256": "e2fe60f8d5ffcf7e4fc482fcbbccd0ac7dfa481b41d20416cd8f1ae117801ffc"
   }
 ]

@@ -159,4 +159,24 @@ class KiteV5Tests(unittest.TestCase):
         f=fixture()['kite'];f['example']['targets']=[]
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='two-string-kite')
 
+class XYWingV5Tests(unittest.TestCase):
+    validate = PublicV5Tests.validate
+    reanchor_packet = PublicV5Tests.reanchor_packet
+    def test_actual_xy_focus_cover_preserves_both_targets(self):
+        f=fixture()['xyWing'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='xy-wing')
+        self.assertEqual(f,before)
+        self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[16,6]],[[21,6]]])
+        self.assertEqual(p['lessonPlan']['coverage'],{'kind':'at-least-one-wing-digit','digit':6,'pivot':14,'wings':[16,21],'exclusive':False})
+        self.assertEqual(p['lessonPlan']['targets'],[[12,6],[25,6]])
+        self.assertEqual(f['acceptedReviewSHA256'],'1e0060cd9aaaff33efc60182b7f502e4ea8cd925b0882c3f8967463bc3839f59')
+    def test_xy_does_not_assume_exclusive_wings(self):
+        f=fixture()['xyWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['coverage']['exclusive']=True;p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        with self.assertRaisesRegex(ValueError,'exclusivity'):self.validate(f,trusted_slug='xy-wing')
+    def test_xy_copy_cannot_start_with_a_pivot_digit(self):
+        f=fixture()['xyWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'][0][0]=[14,1];p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        with self.assertRaisesRegex(ValueError,'FIRST fill'):self.validate(f,trusted_slug='xy-wing')
+    def test_xy_cannot_trim_a_true_second_target(self):
+        f=fixture()['xyWing'];f['example']['targets'].pop()
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='xy-wing')
+
 if __name__ == '__main__': unittest.main()

@@ -1,4 +1,4 @@
-"""Focus-digit consumer for Skyscraper and Two-String Kite. Structural admission; no solver or runtime claims.
+"""Focus-digit consumer for Skyscraper, Two-String Kite and XY-Wing. Structural admission; no solver or runtime claims.
 
 The caller supplies the ORIGINAL owning proof and ordinary-position functions.
 Actual forcedness, prefix validity and target opposition require separate Core
@@ -26,9 +26,20 @@ def integer(v, low, high):
     require(type(v) is int and low <= v <= high, 'Exact bounded integer required')
 
 
+def _validate_xy_wing(example,plan,cs):
+    p=example['pattern'];d=p['digit'];pivot=p['pivot'];wings=sorted(p['wings']);cells=sorted([pivot,*wings])
+    highlight={'frames':[[i//9,i%9,1,1]for i in cells],
+               'labels':sorted([[i//9,i%9,v]for i in cells for v in cs[i]])}
+    require(same(plan['highlight'],highlight),'Exact proved highlight required')
+    cover={'kind':'at-least-one-wing-digit','digit':d,'pivot':pivot,'wings':wings,'exclusive':False}
+    require(same(plan['coverage'],cover),'XY-Wing cover needs both focus placements; exclusivity is not assumed')
+    require(same(plan['demonstrationBranches'],[[[i,d]]for i in wings]),'FIRST fill must be focus-digit wing placement; no other-digit/padded moves')
+    return highlight
+
+
 def validate_plan(example, plan, *, proof, position):
-    # Only the two explicitly implemented lesson profiles are admitted.
-    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite'), 'Unsupported technique profile')
+    # Only explicitly implemented lesson profiles are admitted.
+    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing'), 'Unsupported technique profile')
     proof(profile, example)
     grid, units, cs = position(example)
     require(type(plan) is dict and set(plan) == {
@@ -38,6 +49,7 @@ def validate_plan(example, plan, *, proof, position):
     require(plan['profile'] == profile, 'Trusted profile differs')
     p = example['pattern']; d = p['digit']; integer(d, 1, 9)
     require(type(plan['focusDigit']) is int and plan['focusDigit'] == d, 'Technique conclusion digit required')
+    if profile=='xy-wing': return _validate_xy_wing(example,plan,cs)
     links = p['links']; kite=profile=='two-string-kite'
     if kite:
         require(links[0][0]//9==links[0][1]//9 and links[1][0]%9==links[1][1]%9,
@@ -78,17 +90,17 @@ def validate_plan(example, plan, *, proof, position):
 
 
 def validate_lesson_document(document, certificate_bytes, *, proof, position, share_grid):
-    """Exact Skyscraper chapter ABI; document digest is canonical JSON, not file SHA."""
+    """Exact focus-first chapter ABI; document digest is canonical JSON, not file SHA."""
     require(type(document) is dict and set(document) == {'schema', 'protocol', 'profile',
         'slug', 'index', 'grid', 'shareURL', 'targets', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage', 'theoremCertificateSHA256', 'qualification'},
-        'Exact Skyscraper chapter document required')
+        'Exact focus-first chapter document required')
     require(type(certificate_bytes) is bytes, 'Original certificate bytes required')
     e = json.loads(certificate_bytes)
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v5' and
-            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite'), 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL', 'targets']:

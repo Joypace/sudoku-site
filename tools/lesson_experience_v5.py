@@ -1,4 +1,4 @@
-"""Skyscraper-only public admission PROPOSAL; generic SVG/C6 guards stay owning.
+"""Public admission for implemented focus-first profiles; generic SVG/C6 guards stay owning.
 
 Private Core/native/visual qualification authenticates actual SINGLE/paint facts.
 This consumer binds the published proof, scenario, annotation and state deltas;
@@ -15,7 +15,7 @@ _plan_spec = importlib.util.spec_from_file_location('skyscraper_lesson_plan', Pa
 lesson = importlib.util.module_from_spec(_plan_spec)
 _plan_spec.loader.exec_module(lesson)
 
-SLUGS = frozenset({'skyscraper','two-string-kite'})
+SLUGS = frozenset({'skyscraper','two-string-kite','xy-wing'})
 ANCHORS = frozenset({'productionCapture', 'productionRecipeSHA256', 'productionTimelineSHA256'})
 MASK_EVIDENCE = 'Full state/masks/fixes per annotation frame; inline actual Core comparisons at every semantic step'
 

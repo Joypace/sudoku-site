@@ -204,6 +204,7 @@ def check_svg(file,scenario,example):
   if example.get('slug') in _lesson_experience_v5.SLUGS:_lesson_experience_v5.validate(json.loads(scenario.read_text()),example,source,scene_bytes=scenario.read_bytes(),trusted_slug=example['slug'],proof=lambda s,e:PROOFS[s](e),position=advanced_position,share_grid=share_grid,require=require)
   if example.get('slug')=='skyscraper':_lesson_suitability.require_skyscraper_suitable(example)
   if example.get('slug')=='two-string-kite':_lesson_suitability.require_kite_suitable(example)
+  if example.get('slug')=='xy-wing':_lesson_suitability.require_xy_wing_suitable(example)
 
 def validate(root):
  directory=root/'learn'
