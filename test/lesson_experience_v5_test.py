@@ -179,4 +179,30 @@ class XYWingV5Tests(unittest.TestCase):
         f=fixture()['xyWing'];f['example']['targets'].pop()
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='xy-wing')
 
+class SwordfishActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_accepted_swordfish_complete_states_and_annotation(self):
+        f=fixture()['swordfish'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='swordfish')
+        self.assertEqual(f,before);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[11,8],[71,8]],[[12,8],[44,8]]])
+        self.assertEqual(f['acceptedReviewSHA256'],'0c46d6a843d939af8dd02b1b2eb0f5eecc1a9e75b731e262e3adab48e050bfe9')
+    def test_swordfish_cannot_drop_an_exhaustive_case_after_reanchoring(self):
+        f=fixture()['swordfish'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'].pop();p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='swordfish')
+
+
+class SwordfishPlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_actual_two_and_three_placement_plan_profiles(self):
+        for row in fixture()['swordfishPlans']:
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before)
+            self.assertEqual([b[0][0]for b in row['plan']['demonstrationBranches']],row['plan']['coverage']['positions'])
+    def test_swordfish_missing_cover_offfocus_wrong_highlight_and_extra_tail(self):
+        for row in fixture()['swordfishPlans']:
+            for mutate in [lambda p:p['coverage']['positions'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,1),lambda p:p['highlight']['labels'].pop(),lambda p:p['demonstrationBranches'][0].append([0,p['focusDigit']])]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+
+
 if __name__ == '__main__': unittest.main()

@@ -1,43 +1,212 @@
 [
   {
-    "slug": "swordfish",
-    "grid": "581060237040710650076350041790021060150630700632075410027503186815206070060187000",
-    "targets": [
-      [
-        74,
-        4
-      ]
+    "animation": "example-1.svg",
+    "branchCoverage": {
+      "digit": 8,
+      "kind": "unit-digit-placements",
+      "positions": [
+        11,
+        12
+      ],
+      "unit": "row",
+      "unitIndex": 1
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
     ],
     "branches": [
       [
         [
-          38,
+          11,
+          8
+        ],
+        [
+          71,
+          8
+        ]
+      ],
+      [
+        [
+          12,
+          8
+        ],
+        [
+          44,
+          8
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        1,
+        0,
+        1,
+        9
+      ],
+      [
+        4,
+        0,
+        1,
+        9
+      ],
+      [
+        7,
+        0,
+        1,
+        9
+      ]
+    ],
+    "grid": "069100207100062090000900681090300000040009100280040060900080020300090500007000000",
+    "id": "example-1",
+    "labels": [
+      [
+        1,
+        2,
+        8
+      ],
+      [
+        1,
+        3,
+        8
+      ],
+      [
+        4,
+        3,
+        8
+      ],
+      [
+        4,
+        8,
+        8
+      ],
+      [
+        7,
+        2,
+        8
+      ],
+      [
+        7,
+        8,
+        8
+      ]
+    ],
+    "pattern": {
+      "bases": [
+        1,
+        4,
+        7
+      ],
+      "covers": [
+        2,
+        3,
+        8
+      ],
+      "digit": 8,
+      "orientation": "rows",
+      "positions": [
+        11,
+        12,
+        39,
+        44,
+        65,
+        71
+      ]
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBpEAIHEABiCQAAkAaBCQMAAABAAJEAKABABgkACAAgMACQUAAHAAAAAxu_GG",
+    "targets": [
+      [
+        35,
+        8
+      ],
+      [
+        80,
+        8
+      ]
+    ],
+    "scenarioSHA256": "e6c2a6b3d20736aa881872a1d5f3390ba10ef140fc0ed9a88acb73f03611cc09",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "a728e128b65f7a643453826295082cc08db9b8306bf90c6bc7a901e20a8953d3",
+      "recordingSHA256": "272e27da132b6e23e871550af8f092fffbf60d839d34332d0a22cacc61dcd958",
+      "traceSHA256": "c8aa715962ed4156ed93fec837c1714ce39bcb99f9c9ac4c16a7d88150d46739"
+    },
+    "productionRecipeSHA256": "ca049ce172fcc9ea0de431a758f9213a499e020e5f1a9ba81043190ad1a57d9c",
+    "productionTimelineSHA256": "b81e8f428641b783496e3a17f77068c36c116eed12a6fecd53fa80f62cea824e"
+  },
+  {
+    "animation": "example-2.svg",
+    "branchCoverage": {
+      "digit": 4,
+      "kind": "unit-digit-placements",
+      "positions": [
+        10,
+        28,
+        46
+      ],
+      "unit": "column",
+      "unitIndex": 1
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "branches": [
+      [
+        [
+          10,
           4
         ],
         [
-          5,
+          31,
           4
         ],
         [
-          30,
+          52,
           4
         ]
       ],
       [
         [
-          38,
-          8
-        ],
-        [
-          29,
+          28,
           4
         ],
         [
-          3,
+          13,
           4
         ],
         [
-          41,
+          52,
+          4
+        ]
+      ],
+      [
+        [
+          46,
+          4
+        ],
+        [
+          34,
+          4
+        ],
+        [
+          13,
           4
         ]
       ]
@@ -45,348 +214,313 @@
     "frames": [
       [
         0,
-        0,
         1,
-        9
+        9,
+        1
       ],
       [
-        3,
         0,
-        1,
-        9
-      ],
-      [
         4,
+        9,
+        1
+      ],
+      [
         0,
-        1,
-        9
+        7,
+        9,
+        1
       ]
     ],
+    "grid": "107006400802000000050010000005002000010050760000970000001000904000400083020003005",
+    "id": "example-2",
     "labels": [
       [
-        0,
-        3,
+        1,
+        1,
         4
       ],
       [
-        0,
-        5,
-        4
-      ],
-      [
-        3,
-        2,
-        4
-      ],
-      [
-        3,
-        3,
-        4
-      ],
-      [
+        1,
         4,
-        2,
         4
       ],
       [
+        3,
+        1,
+        4
+      ],
+      [
+        3,
         4,
+        4
+      ],
+      [
+        3,
+        7,
+        4
+      ],
+      [
         5,
+        1,
+        4
+      ],
+      [
+        5,
+        7,
         4
       ]
     ],
     "pattern": {
-      "orientation": "rows",
       "bases": [
-        0,
-        3,
-        4
+        1,
+        4,
+        7
       ],
       "covers": [
-        2,
+        1,
         3,
         5
       ],
       "digit": 4,
-      "positions": [
-        3,
-        5,
-        29,
-        30,
-        38,
-        41
-      ],
-      "eliminations": [
-        [
-          74,
-          4
-        ]
-      ]
-    },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "c7e9ecc4726207a3",
-    "id": "example-1",
-    "animation": "example-1.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABWBBgI3BAcQZQB2NQBBeQAhBgFQYwcAYyB1QQAnUDGGgVIGBwBgGHAADqivBb",
-    "scenarioSHA256": "bb69287686d3ab33d8bc84b1867d62cafb6b022c6852a6464f89c159784f4886"
-  },
-  {
-    "slug": "swordfish",
-    "grid": "047000000190070000563294718000002007000500021625147389984720003000060804006408002",
-    "targets": [
-      [
-        70,
-        9
-      ]
-    ],
-    "branches": [
-      [
-        [
-          66,
-          3
-        ],
-        [
-          30,
-          9
-        ],
-        [
-          38,
-          9
-        ],
-        [
-          68,
-          9
-        ]
-      ],
-      [
-        [
-          66,
-          9
-        ],
-        [
-          29,
-          9
-        ],
-        [
-          41,
-          9
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        0,
-        2,
-        9,
-        1
-      ],
-      [
-        0,
-        3,
-        9,
-        1
-      ],
-      [
-        0,
-        5,
-        9,
-        1
-      ]
-    ],
-    "labels": [
-      [
-        3,
-        2,
-        9
-      ],
-      [
-        3,
-        3,
-        9
-      ],
-      [
-        4,
-        2,
-        9
-      ],
-      [
-        4,
-        5,
-        9
-      ],
-      [
-        7,
-        3,
-        9
-      ],
-      [
-        7,
-        5,
-        9
-      ]
-    ],
-    "pattern": {
       "orientation": "columns",
-      "bases": [
-        2,
-        3,
-        5
-      ],
-      "covers": [
-        3,
-        4,
-        7
-      ],
-      "digit": 9,
       "positions": [
-        29,
-        30,
-        38,
-        41,
-        66,
-        68
-      ],
-      "eliminations": [
-        [
-          70,
-          9
-        ]
-      ]
-    },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "7eea2546fb89c25a",
-    "id": "example-2",
-    "animation": "example-2.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBHAAAAGQBwAAVjKUcYAAACAHAAUAAhYlFHOJmEcgADAABggEAGQIACAoiKNm",
-    "scenarioSHA256": "277c5b0b3f54b7672fe75ab1410508ffdd1c90cdb78f458cf667ee109c7e039d"
-  },
-  {
-    "slug": "swordfish",
-    "grid": "821596374647001050953472168504067001000105746176040805060710503008050617715600400",
-    "targets": [
-      [
-        76,
-        8
-      ]
-    ],
-    "branches": [
-      [
-        [
-          12,
-          3
-        ],
-        [
-          13,
-          8
-        ],
-        [
-          30,
-          8
-        ],
-        [
-          37,
-          8
-        ]
-      ],
-      [
-        [
-          12,
-          8
-        ],
-        [
-          28,
-          8
-        ],
-        [
-          40,
-          8
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        1,
-        0,
-        1,
-        9
-      ],
-      [
-        3,
-        0,
-        1,
-        9
-      ],
-      [
-        4,
-        0,
-        1,
-        9
-      ]
-    ],
-    "labels": [
-      [
-        1,
-        3,
-        8
-      ],
-      [
-        1,
-        4,
-        8
-      ],
-      [
-        3,
-        1,
-        8
-      ],
-      [
-        3,
-        3,
-        8
-      ],
-      [
-        4,
-        1,
-        8
-      ],
-      [
-        4,
-        4,
-        8
-      ]
-    ],
-    "pattern": {
-      "orientation": "rows",
-      "bases": [
-        1,
-        3,
-        4
-      ],
-      "covers": [
-        1,
-        3,
-        4
-      ],
-      "digit": 8,
-      "positions": [
-        12,
+        10,
         13,
         28,
-        30,
-        37,
-        40
-      ],
-      "eliminations": [
-        [
-          76,
-          8
-        ]
+        31,
+        34,
+        46,
+        52
       ]
     },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "4121237098699fa5",
-    "id": "example-3",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEHAGQAgCAAAABQAQAAAFACAAAQBQdgAAlwAAABAAkEAAQACDAgADAFCZvUq4",
+    "targets": [
+      [
+        14,
+        4
+      ],
+      [
+        27,
+        4
+      ],
+      [
+        45,
+        4
+      ],
+      [
+        47,
+        4
+      ],
+      [
+        50,
+        4
+      ]
+    ],
+    "scenarioSHA256": "9766bf286fff38d0470ec9c604a821513f8ea1ee324e07ca97e71a4a81daecbf",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "4a62ef4936695cdad87ea8da5c7fb92ddffb829b9da3ec713510c2d892f1b1e6",
+      "recordingSHA256": "04068819b5e4f588569c34d9a35f16b330f723f068985059581490d473eb474c",
+      "traceSHA256": "88329dafafb06021a28c05d63478b86a20f09e751c494be767cb973fe91c0778"
+    },
+    "productionRecipeSHA256": "77618566aed10c2cc13ca0e75fa93e2372585295334f5246f12e11cde7c8f189",
+    "productionTimelineSHA256": "4595b0ad3a6da53298c4ed7b62e9394a9f2bbf8f91654c8a1c813abad92910a5"
+  },
+  {
     "animation": "example-3.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABghWWN0ZHABBQlTRyFoUEBnABAAEFdGF2BAgFBgcQUDAIBQYXcVYAQAB_gVQi",
-    "scenarioSHA256": "27e49a851e99a5bb08a64e3fefc80e65185ac387702d93a75c484f9e6f76c9f3"
+    "branchCoverage": {
+      "digit": 6,
+      "kind": "unit-digit-placements",
+      "positions": [
+        9,
+        11,
+        12
+      ],
+      "unit": "row",
+      "unitIndex": 1
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "branches": [
+      [
+        [
+          9,
+          6
+        ],
+        [
+          47,
+          6
+        ],
+        [
+          66,
+          6
+        ]
+      ],
+      [
+        [
+          11,
+          6
+        ],
+        [
+          45,
+          6
+        ],
+        [
+          66,
+          6
+        ]
+      ],
+      [
+        [
+          12,
+          6
+        ],
+        [
+          63,
+          6
+        ],
+        [
+          47,
+          6
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        1,
+        0,
+        1,
+        9
+      ],
+      [
+        5,
+        0,
+        1,
+        9
+      ],
+      [
+        7,
+        0,
+        1,
+        9
+      ]
+    ],
+    "grid": "008000051030001829100800043000060415504102936010045278700010362021007584000000197",
+    "id": "example-3",
+    "labels": [
+      [
+        1,
+        0,
+        6
+      ],
+      [
+        1,
+        2,
+        6
+      ],
+      [
+        1,
+        3,
+        6
+      ],
+      [
+        5,
+        0,
+        6
+      ],
+      [
+        5,
+        2,
+        6
+      ],
+      [
+        7,
+        0,
+        6
+      ],
+      [
+        7,
+        3,
+        6
+      ]
+    ],
+    "pattern": {
+      "bases": [
+        1,
+        5,
+        7
+      ],
+      "covers": [
+        0,
+        2,
+        3
+      ],
+      "digit": 6,
+      "orientation": "rows",
+      "positions": [
+        9,
+        11,
+        12,
+        45,
+        47,
+        63,
+        66
+      ]
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAIAABRAwABgpEAgABDAABgQVUEECk2AQBFJ4cAAQNiAhAHWEAAAAGXD-Eojx",
+    "targets": [
+      [
+        0,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        72,
+        6
+      ],
+      [
+        74,
+        6
+      ],
+      [
+        75,
+        6
+      ]
+    ],
+    "scenarioSHA256": "eebc6f8842a0a1467bf6c9b0c69d82153dac205c6639c3ec0d1f78ca9b7ad615",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "efd2e39e8ef95eaa0557173cb2c821653053d6d0a23f9565216143b5f765db7a",
+      "recordingSHA256": "d5361e1c24725cb2b8f7860382d047c0b2d82cc37a318d847f7e227f6b0de9ab",
+      "traceSHA256": "58e1c14ffe7a42f98ca23a668fc0495c0aba181e5d3cbc1a8f8fc93540746826"
+    },
+    "productionRecipeSHA256": "44181cb6f5c86be1c838c22906c81e517fbd7404ae68b7748e4d4699e84d06ca",
+    "productionTimelineSHA256": "680022085a7c4e694b781db5f41157d6b7d119067bcdcc8402a7f20981ffb456"
   }
 ]

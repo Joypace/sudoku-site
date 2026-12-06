@@ -37,9 +37,20 @@ def _validate_xy_wing(example,plan,cs):
     return highlight
 
 
+def _validate_swordfish(example,plan,cs):
+    # The original owning fish proof has already checked geometry, full targets,
+    # actual ordinary forced tails and exhaustive tagged unit coverage.
+    d=example['pattern']['digit']; cover=example['branchCoverage']
+    highlight={k:example[k]for k in ['frames','labels']}
+    require(same(plan['highlight'],highlight),'Exact proved highlight required')
+    require(same(plan['coverage'],cover),'Complete named unit focus-placement cover required')
+    require(same(plan['demonstrationBranches'],example['branches']),'Exact focus-first forced branches required')
+    return highlight
+
+
 def validate_plan(example, plan, *, proof, position):
     # Only explicitly implemented lesson profiles are admitted.
-    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing'), 'Unsupported technique profile')
+    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish'), 'Unsupported technique profile')
     proof(profile, example)
     grid, units, cs = position(example)
     require(type(plan) is dict and set(plan) == {
@@ -49,6 +60,7 @@ def validate_plan(example, plan, *, proof, position):
     require(plan['profile'] == profile, 'Trusted profile differs')
     p = example['pattern']; d = p['digit']; integer(d, 1, 9)
     require(type(plan['focusDigit']) is int and plan['focusDigit'] == d, 'Technique conclusion digit required')
+    if profile=='swordfish': return _validate_swordfish(example,plan,cs)
     if profile=='xy-wing': return _validate_xy_wing(example,plan,cs)
     links = p['links']; kite=profile=='two-string-kite'
     if kite:
@@ -100,7 +112,7 @@ def validate_lesson_document(document, certificate_bytes, *, proof, position, sh
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v5' and
-            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing'), 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL', 'targets']:
