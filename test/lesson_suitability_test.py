@@ -130,4 +130,16 @@ class XWingSuitabilityTests(unittest.TestCase):
    with self.assertRaises(ValueError):a.require_x_wing_suitable(bad)
 
 
+class NakedPairSuitabilityTests(unittest.TestCase):
+ def test_three_original_pairs_keep_full_targets_after_simpler_closure(self):
+  for e in json.loads((ROOT/'learn/naked-pair/examples.json').read_bytes()):
+   before=copy.deepcopy(e);owner.PROOFS['naked-pair'](e);r=a.require_naked_pair_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),5);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+ def test_genuine_pair_with_same_pointing_elimination_is_not_teaching_example(self):
+  f=json.loads((HERE/'fixtures/naked_pair_suitability.json').read_bytes());e=f['example'];owner.PROOFS['naked-pair'](e);w=f['pointingWitness'];line=w['otherUnit']
+  owner.pointing({'grid':e['grid'],'boxIndex':w['unit']-18,'line':'row'if line<9 else'column','lineIndex':line%9,'digit':w['digits'][0],'positions':w['cells'],'targets':[i for i,d in w['eliminations']]})
+  with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_naked_pair_suitable(e)
+  self.assertEqual(caught.exception.witness['technique'],'pointing');self.assertEqual(set(map(tuple,caught.exception.witness['matchingTargets'])),a.targets_for(e))
+
+
 if __name__=='__main__':unittest.main()

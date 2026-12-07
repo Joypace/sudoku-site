@@ -1,0 +1,62 @@
+{
+  "example": {
+    "grid": "290056300000902065568037902782364591000705620605029030156298473873641259020573186",
+    "unit": "box",
+    "unitIndex": 2,
+    "pair": [
+      7,
+      25
+    ],
+    "digits": [
+      1,
+      4
+    ],
+    "targets": [
+      [
+        8,
+        4
+      ]
+    ],
+    "branches": [
+      [
+        [
+          7,
+          1
+        ],
+        [
+          25,
+          4
+        ]
+      ],
+      [
+        [
+          7,
+          4
+        ],
+        [
+          25,
+          1
+        ]
+      ]
+    ]
+  },
+  "pointingWitness": {
+    "technique": "pointing",
+    "unit": 23,
+    "cells": [
+      44,
+      53
+    ],
+    "digits": [
+      4
+    ],
+    "eliminations": [
+      [
+        8,
+        4
+      ]
+    ],
+    "otherUnit": 17
+  },
+  "sourceGrid": "learn/empty-rectangle/examples.json"
+}
