@@ -1,0 +1,58 @@
+{
+  "example": {
+    "grid": "050402080207180540080375092000007004070200000010043000529731468341628975768004231",
+    "orientation": "rows",
+    "digit": 1,
+    "bases": [
+      0,
+      2
+    ],
+    "covers": [
+      0,
+      6
+    ],
+    "corners": [
+      0,
+      6,
+      18,
+      24
+    ],
+    "branches": [
+      [
+        0,
+        24
+      ],
+      [
+        6,
+        18
+      ]
+    ],
+    "targets": [
+      33,
+      42
+    ]
+  },
+  "pointingWitness": {
+    "technique": "pointing",
+    "unit": 20,
+    "cells": [
+      6,
+      24
+    ],
+    "digits": [
+      1
+    ],
+    "eliminations": [
+      [
+        33,
+        1
+      ],
+      [
+        42,
+        1
+      ]
+    ],
+    "otherUnit": 15
+  },
+  "sourceGrid": "learn/brute-force/examples.json"
+}

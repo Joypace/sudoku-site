@@ -113,4 +113,21 @@ class SwordfishSuitabilityTests(unittest.TestCase):
   trans=lambda i:i%9*9+i//9;gt=[g[trans(i)]for i in range(81)];turned=list(a.xy_wing_deductions(gt,a._candidates(gt)))
   expected={(tuple(w['digits']),tuple(sorted((trans(i),d)for i,d in w['eliminations'])))for w in original};actual={(tuple(w['digits']),tuple(sorted(map(tuple,w['eliminations']))))for w in turned};self.assertEqual(expected,actual)
 
+class XWingSuitabilityTests(unittest.TestCase):
+ def test_original_three_puzzles_keep_complete_targets_after_basic_closure(self):
+  for e in json.loads((ROOT/'learn/x-wing/examples.json').read_bytes()):
+   before=copy.deepcopy(e);owner.PROOFS['x-wing'](e);r=a.require_x_wing_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),11);self.assertNotIn('x-wing',r['checkedRules']);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+ def test_genuine_xwing_with_same_pointing_targets_is_not_suitable(self):
+  f=json.loads((HERE/'fixtures/x_wing_suitability.json').read_bytes());e=f['example'];owner.PROOFS['x-wing'](e);w=f['pointingWitness'];line=w['otherUnit']
+  owner.pointing({'grid':e['grid'],'boxIndex':w['unit']-18,'line':'row'if line<9 else'column','lineIndex':line%9,'digit':w['digits'][0],'positions':w['cells'],'targets':[i for i,d in w['eliminations']]})
+  with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_x_wing_suitable(e)
+  self.assertEqual(caught.exception.witness['technique'],'pointing');self.assertEqual(set(map(tuple,caught.exception.witness['matchingTargets'])),a.targets_for(e))
+ def test_flat_target_normalization_does_not_admit_numeric_aliases_or_duplicates(self):
+  e=json.loads((ROOT/'learn/x-wing/examples.json').read_bytes())[0]
+  for mutate in [lambda x:x.__setitem__('digit',True),lambda x:x.__setitem__('digit',float(x['digit'])),lambda x:x['targets'].__setitem__(0,float(x['targets'][0])),lambda x:x['targets'].__setitem__(0,True),lambda x:x['targets'].append(x['targets'][0])]:
+   bad=copy.deepcopy(e);mutate(bad)
+   with self.assertRaises(ValueError):a.require_x_wing_suitable(bad)
+
+
 if __name__=='__main__':unittest.main()

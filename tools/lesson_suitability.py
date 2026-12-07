@@ -1,6 +1,7 @@
 """Reject advanced examples with the same advertised elimination available earlier.
 
-Skyscraper admission enumerates all twelve preceding course methods and their
+X-Wing checks eleven preceding basic methods. Skyscraper admission enumerates
+all twelve preceding course methods and their
 repeated deductions. Kite additionally checks every Skyscraper deduction;
 XY-Wing also checks every Kite deduction. It never guesses or uses a solution
 oracle, and it never resets earlier
@@ -151,6 +152,18 @@ def targets_for(e):
  raw=e.get('targets',[])
  return {tuple(q)if isinstance(q,list)else(q,e['digit'])for q in raw}
 
+
+
+X_WING_SIMPLER_RULES=tuple(name for name in SKYSCRAPER_SIMPLER_RULES if name!='x-wing')
+
+def require_x_wing_suitable(example):
+ # The original X-Wing certificate uses flat target cells and one shared digit.
+ # Normalize a comparison copy only; preserve the full original certificate.
+ digit=example.get('digit');cells=example.get('targets')
+ if type(digit)is not int or not 1<=digit<=9:raise ValueError('Typed X-Wing digit required')
+ if type(cells)is not list or any(type(i)is not int or not 0<=i<81 for i in cells):raise ValueError('Typed X-Wing target cells required')
+ compared={**example,'targets':[[i,digit]for i in cells]}
+ return _require_suitable(compared,X_WING_SIMPLER_RULES,'X-Wing: all eleven preceding basic methods and their repeated deductions',lambda grid,cs:deductions(grid,cs,6))
 
 
 KITE_SIMPLER_RULES=SKYSCRAPER_SIMPLER_RULES+('skyscraper',)
