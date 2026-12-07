@@ -201,124 +201,128 @@
   ],
   "replacementExamples": [
     {
-      "grid": "705008000100900520060000000800060000000090010200810609043080000000074203000300480",
+      "grid": "405000070003000054700534800000340000374000500000902040259716438831400706647803005",
       "unit": "row",
-      "unitIndex": 3,
+      "unitIndex": 4,
       "pair": [
-        28,
-        29
+        43,
+        44
       ],
       "digits": [
-        1,
+        2,
         9
       ],
       "targets": [
         [
-          28,
-          3
+          43,
+          1
         ],
         [
-          28,
-          5
+          43,
+          6
         ],
         [
-          28,
-          7
+          43,
+          8
         ],
         [
-          29,
-          4
-        ],
-        [
-          29,
-          7
+          44,
+          1
         ]
       ],
       "branches": [
         [
           [
-            28,
-            1
+            43,
+            2
           ],
           [
-            29,
+            44,
             9
           ]
         ],
         [
           [
-            28,
+            43,
             9
           ],
           [
-            29,
-            1
+            44,
+            2
           ]
         ]
       ],
-      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcFAIAAEAkAUgBgAAAAgABgAAAACQAQIAgQYJBDCAAAAAB0IDAAMASACiSIH4",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABQFAABwADAABUcAU0gAAANAAAN0AAUAAAkCBAJZcWQ4gxQAcGZHgDAFDYr9DC",
       "origin": "original Sudoku Let’s Try practice puzzle",
       "initialStatus": "dilemma",
       "initialSingles": 0,
       "id": "example-1",
       "animation": "example-1.svg",
-      "sourceFamily": "361411a9970ceb0e"
+      "sourceFamily": "54c10182da026ad0"
     },
     {
-      "grid": "069100207100062090000900681090300000040009100280040060900080020300090500007000000",
+      "grid": "107006400802000000050010000005002000010050760000970000001000904000400083020003005",
       "unit": "column",
-      "unitIndex": 1,
+      "unitIndex": 8,
       "pair": [
-        10,
-        19
+        17,
+        26
       ],
       "digits": [
-        3,
+        6,
         7
       ],
       "targets": [
         [
-          10,
-          5
+          17,
+          1
         ],
         [
-          19,
+          17,
+          9
+        ],
+        [
+          26,
           2
         ],
         [
-          19,
-          5
+          26,
+          8
+        ],
+        [
+          26,
+          9
         ]
       ],
       "branches": [
         [
           [
-            10,
-            3
+            17,
+            6
           ],
           [
-            19,
+            26,
             7
           ]
         ],
         [
           [
-            10,
+            17,
             7
           ],
           [
-            19,
-            3
+            26,
+            6
           ]
         ]
       ],
-      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBpEAIHEABiCQAAkAaBCQMAAABAAJEAKABABgkACAAgMACQUAAHAAAAAxu_GG",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEHAGQAgCAAAABQAQAAAFACAAAQBQdgAAlwAAABAAkEAAQACDAgADAFCZvUq4",
       "origin": "original Sudoku Let’s Try practice puzzle",
       "initialStatus": "dilemma",
       "initialSingles": 0,
       "id": "example-2",
       "animation": "example-2.svg",
-      "sourceFamily": "3792cd95d14929a8"
+      "sourceFamily": "96433357e87b44b8"
     },
     {
       "grid": "389050000502009003704030950023005009498020305057390200875942136241763598936581427",
