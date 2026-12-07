@@ -142,4 +142,18 @@ class NakedPairSuitabilityTests(unittest.TestCase):
   self.assertEqual(caught.exception.witness['technique'],'pointing');self.assertEqual(set(map(tuple,caught.exception.witness['matchingTargets'])),a.targets_for(e))
 
 
+class HiddenPairSuitabilityTests(unittest.TestCase):
+ def test_original_hidden_pairs_have_simpler_same_target_exclusions(self):
+  f=json.loads((HERE/'fixtures/hidden_pair_suitability.json').read_bytes())
+  for e in f['legacyExamples']:
+   owner.PROOFS['hidden-pair'](e)
+   with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_hidden_pair_suitable(e)
+   w=caught.exception.witness;self.assertTrue(set(map(tuple,w['matchingTargets']))&a.targets_for(e));self.assertIn(w['technique'],a.NAKED_PAIR_SIMPLER_RULES)
+ def test_replacements_keep_full_hidden_pair_targets_after_simpler_closure(self):
+  f=json.loads((HERE/'fixtures/hidden_pair_suitability.json').read_bytes())
+  for e in f['replacementExamples']:
+   before=copy.deepcopy(e);owner.PROOFS['hidden-pair'](e);r=a.require_hidden_pair_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+
+
 if __name__=='__main__':unittest.main()

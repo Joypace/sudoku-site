@@ -160,6 +160,10 @@ def require_naked_pair_suitable(example):
  return _require_suitable(example,NAKED_PAIR_SIMPLER_RULES,'Naked Pair: singles and locked candidates, including repeated deductions',lambda grid,cs:deductions(grid,cs,4))
 
 
+def require_hidden_pair_suitable(example):
+ return _require_suitable(example,NAKED_PAIR_SIMPLER_RULES,'Hidden Pair: singles and locked candidates, including repeated deductions',lambda grid,cs:deductions(grid,cs,4))
+
+
 X_WING_SIMPLER_RULES=tuple(name for name in SKYSCRAPER_SIMPLER_RULES if name!='x-wing')
 
 def require_x_wing_suitable(example):
