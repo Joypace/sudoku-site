@@ -148,12 +148,20 @@ class HiddenPairSuitabilityTests(unittest.TestCase):
   for e in f['legacyExamples']:
    owner.PROOFS['hidden-pair'](e)
    with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_hidden_pair_suitable(e)
-   w=caught.exception.witness;self.assertTrue(set(map(tuple,w['matchingTargets']))&a.targets_for(e));self.assertIn(w['technique'],a.NAKED_PAIR_SIMPLER_RULES)
+   w=caught.exception.witness;self.assertTrue(set(map(tuple,w['matchingTargets']))&a.targets_for(e));self.assertIn(w['technique'],a.HIDDEN_PAIR_SIMPLER_RULES)
  def test_replacements_keep_full_hidden_pair_targets_after_simpler_closure(self):
   f=json.loads((HERE/'fixtures/hidden_pair_suitability.json').read_bytes())
   for e in f['replacementExamples']:
    before=copy.deepcopy(e);owner.PROOFS['hidden-pair'](e);r=a.require_hidden_pair_suitable(e)
-   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+   self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),7);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
 
+
+ def test_hidden_pair_examples_cannot_be_shortcuts_for_an_earlier_naked_pair(self):
+  f=json.loads((HERE/'fixtures/hidden_pair_suitability.json').read_bytes())
+  for e in f['pairShortcutExamples']:
+   owner.PROOFS['hidden-pair'](e)
+   a._require_suitable(e,a.NAKED_PAIR_SIMPLER_RULES,'Earlier insufficient five-method check',lambda g,c:a.deductions(g,c,4))
+   with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_hidden_pair_suitable(e)
+   self.assertEqual(caught.exception.witness['technique'],'naked-pair');self.assertTrue(caught.exception.witness['matchingTargets'])
 
 if __name__=='__main__':unittest.main()

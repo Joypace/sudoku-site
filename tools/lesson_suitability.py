@@ -160,8 +160,15 @@ def require_naked_pair_suitable(example):
  return _require_suitable(example,NAKED_PAIR_SIMPLER_RULES,'Naked Pair: singles and locked candidates, including repeated deductions',lambda grid,cs:deductions(grid,cs,4))
 
 
+HIDDEN_PAIR_SIMPLER_RULES=('full-house','naked-single','hidden-single','naked-pair','locked-pair','pointing','claiming')
+
+def hidden_pair_simpler_deductions(grid,cs):
+ # Locked Pair is the union of its two house-specific Naked Pair deductions.
+ # Exclude Hidden Pair itself; it must not reject its own teaching examples.
+ yield from (w for w in deductions(grid,cs,5)if w['technique']!='hidden-pair')
+
 def require_hidden_pair_suitable(example):
- return _require_suitable(example,NAKED_PAIR_SIMPLER_RULES,'Hidden Pair: singles and locked candidates, including repeated deductions',lambda grid,cs:deductions(grid,cs,4))
+ return _require_suitable(example,HIDDEN_PAIR_SIMPLER_RULES,'Hidden Pair: all seven preceding course methods, including repeated deductions',hidden_pair_simpler_deductions)
 
 
 X_WING_SIMPLER_RULES=tuple(name for name in SKYSCRAPER_SIMPLER_RULES if name!='x-wing')
