@@ -1,31 +1,9 @@
 [
   {
-    "grid": "067000000008001907004703000400000000086900270570000006640800002700009618800306000",
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "c9a535f3cd4160e8",
-    "initialStatus": "dilemma",
-    "initialSingles": 0,
-    "orientation": "rows",
-    "digit": 9,
+    "animation": "example-1.svg",
     "bases": [
       5,
       6
-    ],
-    "covers": [
-      2,
-      7
-    ],
-    "corners": [
-      47,
-      52,
-      56,
-      61
-    ],
-    "targets": [
-      29,
-      34,
-      74,
-      79
     ],
     "branches": [
       [
@@ -37,11 +15,33 @@
         56
       ]
     ],
-    "solutionCount": 1,
+    "corners": [
+      47,
+      52,
+      56,
+      61
+    ],
+    "covers": [
+      2,
+      7
+    ],
+    "digit": 9,
+    "grid": "067000000008001907004703000400000000086900270570000006640800002700009618800306000",
     "id": "example-1",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
+    "orientation": "rows",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBnAAAAAIABkHAEcDAAQAAAAACGkAJwVwAAAGZAgAACcAAJYYgAMGAADHHv4Q",
-    "animation": "example-1.svg",
-    "scenarioSHA256": "9145f38f75b5cbdac9a537e8fdfc42c97e205f9d727edf370801aa0540a3a402",
+    "solutionCount": 1,
+    "sourceFamily": "c9a535f3cd4160e8",
+    "targets": [
+      29,
+      34,
+      74,
+      79
+    ],
+    "scenarioSHA256": "e2874a85f4433721546dfc693ffb04a22cefbf1d8608bc9ac4d9ee5b838a59b5",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -49,40 +49,18 @@
         390,
         844
       ],
-      "harnessSHA256": "a9c90d7d94b2fea8899b7eab4168b8f284d9f1755e995841d920e208bb7a43c0",
-      "recordingSHA256": "384bcf592496a0fbbfd06322de5043d27312362fb23154f3024cc346c86d7183",
-      "traceSHA256": "4a24d92ba6dd7db836921debedea3d954ebc4b79a03841a87200c5c88c441efc"
+      "harnessSHA256": "051a055517880fcfb5697961f1afae244d0a3b87e868582df0fe56e3547eb3ab",
+      "recordingSHA256": "24c5e6e999909f3b8d996aaba97e3a3b8f51bdaac8b5c42a5a41fa9663080c0e",
+      "traceSHA256": "3bdb70eb681551fbdbd7499731c5997fca6a6e5b6118e8cbdb0cb5e3d81204d7"
     },
-    "productionTimelineSHA256": "5da3caa657d3c1b8f871145201dc18e7c976acb5a621d67bdb24757df61781f1",
-    "productionRecipeSHA256": "2594dae6f6891c5d2c094ab87b3c5acd2e039a3240d4b158160acb348b7232bd"
+    "productionRecipeSHA256": "b8b983aa78c0d7d6ae98e858d70c6e219f965393e2a58303c7c22bc900aaa9e4",
+    "productionTimelineSHA256": "967e173919b66124df44f9046825a88f7b20e13ec093ee23bb8db460863bc702"
   },
   {
-    "grid": "008309004003004800100682009060900005200045000007260400000036070030497000000021040",
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "a2d340239588c131",
-    "initialStatus": "dilemma",
-    "initialSingles": 0,
-    "orientation": "columns",
-    "digit": 7,
+    "animation": "example-2.svg",
     "bases": [
       3,
       8
-    ],
-    "covers": [
-      1,
-      4
-    ],
-    "corners": [
-      12,
-      39,
-      17,
-      44
-    ],
-    "targets": [
-      9,
-      10,
-      13,
-      42
     ],
     "branches": [
       [
@@ -94,11 +72,33 @@
         17
       ]
     ],
-    "solutionCount": 1,
+    "corners": [
+      12,
+      39,
+      17,
+      44
+    ],
+    "covers": [
+      1,
+      4
+    ],
+    "digit": 7,
+    "grid": "008309004003004800100682009060900005200045000007260400000036070030497000000021040",
     "id": "example-2",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
+    "orientation": "columns",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAIMJAEADAEgAEAaCAJBgkAAFIABFAAAHJgQAAAA2BwAwSXAAAAAhBACeD9JP",
-    "animation": "example-2.svg",
-    "scenarioSHA256": "eca85df402af1b91cdfd6b372b134fca1efa4882b6a71b4a8c80c44fb4d8fbdb",
+    "solutionCount": 1,
+    "sourceFamily": "a2d340239588c131",
+    "targets": [
+      9,
+      10,
+      13,
+      42
+    ],
+    "scenarioSHA256": "35aa91a21b4f1d84f0547bbe675203bdd4c78a6790f57e773e8f27eaf54032f7",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -106,40 +106,18 @@
         390,
         844
       ],
-      "harnessSHA256": "e486f4555267544218784436e3acb057c161f5037fe8f9e99d9eee17ee4fb4cc",
-      "recordingSHA256": "c3e2608d9e953b7793302df875492bee756d2bf5d1a2ff72762317b070d8a71e",
-      "traceSHA256": "80da52b47905438fad6319c0b9d9dd8d6c92321748aed5d38fcd12f8afaa45d2"
+      "harnessSHA256": "1319f2225b1387159972a80b2be9d30cbb3f8181892a2df14c9b8b540fda939e",
+      "recordingSHA256": "a8e2d4777de65156b223e339573babcb6e98ba65bd978671bbfa1e7d50f7ad08",
+      "traceSHA256": "f2bb250f4ea33e071373da4d7537bf2e306a30e9dc79c2a3f51b2e3a0560e6b4"
     },
-    "productionTimelineSHA256": "46840c75bbb47e2c31e932dd7b09dfc3c81d94b3265a119a1e06a860527d2e4b",
-    "productionRecipeSHA256": "f49c687b93e900a77ca37b38f9bb3a9fee67f5a5cebbdf0b4828e39fa25bdab7"
+    "productionRecipeSHA256": "06d6b0473a29106e345d2ba7ef0b3bdd687d754991edd3958f5c83f031c899c3",
+    "productionTimelineSHA256": "e31b20782f58a56c7f9841f975d49d328acd572ac54a7f0d5dd7dd4f505996f2"
   },
   {
-    "grid": "082500003009034000370028000600400700047002030000300005000800100000206300090040560",
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "df589b5edfac611b",
-    "initialStatus": "dilemma",
-    "initialSingles": 0,
-    "orientation": "rows",
-    "digit": 6,
+    "animation": "example-3.svg",
     "bases": [
       0,
       5
-    ],
-    "covers": [
-      4,
-      6
-    ],
-    "corners": [
-      4,
-      6,
-      49,
-      51
-    ],
-    "targets": [
-      15,
-      24,
-      40,
-      42
     ],
     "branches": [
       [
@@ -151,11 +129,33 @@
         49
       ]
     ],
-    "solutionCount": 1,
+    "corners": [
+      4,
+      6,
+      49,
+      51
+    ],
+    "covers": [
+      4,
+      6
+    ],
+    "digit": 6,
+    "grid": "082500003009034000370028000600400700047002030000300005000800100000206300090040560",
     "id": "example-3",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
+    "orientation": "rows",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABCCUAADAJA0AANwAoAAYAQAcABHACAwAAMAAFAAgAEAAAIGMACQBAVgCNlXK8",
-    "animation": "example-3.svg",
-    "scenarioSHA256": "0980097d99abf30288043d6686fbf876ebc09a44b950ad1e54f9d3e3b4e7f642",
+    "solutionCount": 1,
+    "sourceFamily": "df589b5edfac611b",
+    "targets": [
+      15,
+      24,
+      40,
+      42
+    ],
+    "scenarioSHA256": "9cd15e7f2358fc6283ddd53ae7afaaf51984e56ca59583847b7fc599ebb22a08",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -163,11 +163,11 @@
         390,
         844
       ],
-      "harnessSHA256": "8f13f92fd4b569859e876f00d3e4f0198629a4240b1b5bae6332bcd36d35b7d7",
-      "recordingSHA256": "ba06a1793dbc5ade1bdf643eee4dea6bd1554b8c9734eae98f798084efa9ffc8",
-      "traceSHA256": "3e694e2fa7685db99576d2304f2c9f17581c2f2b1a76ca4038178cde9b71120c"
+      "harnessSHA256": "1b1467a58f182e49bb2cf7a486e2192e00cc241598b8064f3c027891a047c4d5",
+      "recordingSHA256": "b7f54b3f0ad1f90b88e53333122c9189f0539120a61853a5b8dc44f50ec553ea",
+      "traceSHA256": "067ef338565e57d5dad14057117098ca065f6db949e7aecec86edccf8d1daf3e"
     },
-    "productionTimelineSHA256": "0245664aa3a9e4154d3db13a6f2f12469d6e7522837a6901547b11a290e0e850",
-    "productionRecipeSHA256": "6988c1e8e4d90a5ee19f3744946f80247dbcd7a8d0810e82423161ba63cf18fb"
+    "productionRecipeSHA256": "c6d94418e40a5fb12c2b66d23fd561e07bf0e0e5fb13328e6efafc9440ac6c74",
+    "productionTimelineSHA256": "e93f054bffe2b67ce2ce7ee869277f02d0691ec6c2778b2215a1e9357d5eb3e5"
   }
 ]

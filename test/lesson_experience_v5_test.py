@@ -205,4 +205,31 @@ class SwordfishPlanTests(unittest.TestCase):
                 with self.assertRaises(ValueError):self.admit(bad)
 
 
+class XWingActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_accepted_xwing_preserves_flat_math_and_full_state(self):
+        f=fixture()['xWing'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='x-wing')
+        self.assertEqual(f,before);self.assertEqual(p['theoremCertificate']['targets'],[29,34,74,79]);self.assertEqual(p['lessonPlan']['targets'],[[29,9],[34,9],[74,9],[79,9]])
+        self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[47,9],[61,9]],[[52,9],[56,9]]]);self.assertEqual(f['acceptedReviewSHA256'],'7e64212df6fbf4f2cb2832a246bbbe1a22c501fc3d6891f25c25e78b9c1170ac')
+    def test_flat_theorem_targets_are_not_a_second_presentation_abi(self):
+        f=fixture()['xWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['targets']=p['theoremCertificate']['targets'];p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='x-wing')
+
+
+class XWingPlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_original_flat_certificates_keep_all_targets_and_diagonal_cases(self):
+        for row in fixture()['xWingPlans']:
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before)
+            e=row['example'];self.assertEqual(row['plan']['targets'],[[i,e['digit']]for i in e['targets']])
+            self.assertEqual(row['plan']['demonstrationBranches'],[[[i,e['digit']],[j,e['digit']]]for i,j in sorted(e['branches'])])
+    def test_xwing_normalization_cannot_trim_targets_or_change_focus_geometry(self):
+        for row in fixture()['xWingPlans']:
+            for mutate in [lambda p:p['targets'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,1),lambda p:p['coverage']['positions'].pop(),lambda p:p['highlight']['labels'].pop()]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+
+
 if __name__ == '__main__': unittest.main()

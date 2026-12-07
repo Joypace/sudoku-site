@@ -199,11 +199,12 @@ def check_svg(file,scenario,example):
   if example.get('slug') in _forced_timeline.SLUGS:_forced_timeline.validate(json.loads(scenario.read_text()),example,source,require)
   if example.get('slug')=='naked-pair':_pair_timeline.validate(json.loads(scenario.read_text()),example,source,require)
   if example.get('slug') in _trial_timeline.SLUGS:_trial_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
-  if example.get('slug') in _next_timeline.SLUGS:_next_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
+  if example.get('slug') in _next_timeline.SLUGS and example.get('slug') not in _lesson_experience_v5.SLUGS:_next_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
   if example.get('slug') in _links_timeline.SLUGS and example.get('slug') not in _lesson_experience_v5.SLUGS:_links_timeline.validate(json.loads(scenario.read_text()),example,source,require,position=advanced_position)
   if example.get('slug') in _lesson_experience_v5.SLUGS:_lesson_experience_v5.validate(json.loads(scenario.read_text()),example,source,scene_bytes=scenario.read_bytes(),trusted_slug=example['slug'],proof=lambda s,e:PROOFS[s](e),position=advanced_position,share_grid=share_grid,require=require)
   if example.get('slug')=='skyscraper':_lesson_suitability.require_skyscraper_suitable(example)
   if example.get('slug')=='two-string-kite':_lesson_suitability.require_kite_suitable(example)
+  if example.get('slug')=='x-wing':_lesson_suitability.require_x_wing_suitable(example)
   if example.get('slug')=='swordfish':_lesson_suitability.require_swordfish_suitable(example)
   if example.get('slug')=='xy-wing':_lesson_suitability.require_xy_wing_suitable(example)
 

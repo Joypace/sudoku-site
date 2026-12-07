@@ -15,7 +15,7 @@ _plan_spec = importlib.util.spec_from_file_location('skyscraper_lesson_plan', Pa
 lesson = importlib.util.module_from_spec(_plan_spec)
 _plan_spec.loader.exec_module(lesson)
 
-SLUGS = frozenset({'skyscraper','two-string-kite','xy-wing','swordfish'})
+SLUGS = frozenset({'skyscraper','two-string-kite','xy-wing','swordfish','x-wing'})
 ANCHORS = frozenset({'productionCapture', 'productionRecipeSHA256', 'productionTimelineSHA256'})
 MASK_EVIDENCE = 'Full state/masks/fixes per annotation frame; inline actual Core comparisons at every semantic step'
 
@@ -111,7 +111,7 @@ def validate(scene, example, source, *, scene_bytes, trusted_slug, proof, positi
     require(_same(source.get('coverage'), plan['coverage']) and
             source.get('candidateMaskEvidence') == MASK_EVIDENCE, 'Coverage or native evidence claim differs')
     actions, checks = timeline['actions'], timeline['checkpoints']
-    lesson.validate_demonstration_operations(actions, plan, cert['targets'])
+    lesson.validate_demonstration_operations(actions, plan, plan['targets'])
     require(type(checks) is list and len(checks) == len(actions)+1, 'Every action needs full native checkpoint')
     initial = checks[0]['state']; grid = cert['grid']
     _state(initial, grid, require)
