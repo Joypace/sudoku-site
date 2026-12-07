@@ -80,9 +80,23 @@ def _validate_x_wing(example,plan,cs):
     return highlight
 
 
+def _validate_naked_pair(example,plan,cs):
+    pair=sorted(example['pair']);digits=sorted(example['digits']);focus=plan['focusDigit'];integer(focus,1,9)
+    require(focus in digits,'Reserved pair focus required')
+    other=next(d for d in digits if d!=focus)
+    highlight={'frames':[[i//9,i%9,1,1]for i in pair],
+               'labels':[[i//9,i%9,d]for i in pair for d in digits]}
+    require(same(plan['highlight'],highlight),'Exact proved highlight required')
+    cover={'kind':'pair-permutations','unit':example['unit'],'unitIndex':example['unitIndex'],'pair':pair,'digits':digits,'focusDigit':focus}
+    require(same(plan['coverage'],cover),'Complete reserved pair assignments required')
+    a,b=pair;branches=[[[a,focus],[b,other]],[[b,focus],[a,other]]]
+    require(same(plan['demonstrationBranches'],branches),'Both copies start with same reserved digit; exact opposite SINGLE follows')
+    return highlight
+
+
 def validate_plan(example, plan, *, proof, position):
     # Only explicitly implemented lesson profiles are admitted.
-    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing'), 'Unsupported technique profile')
+    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair'), 'Unsupported technique profile')
     proof(profile, example)
     grid, units, cs = position(example)
     require(type(plan) is dict and set(plan) == {
@@ -90,6 +104,7 @@ def validate_plan(example, plan, *, proof, position):
         'demonstrationBranches', 'coverage'}, 'Exact lessonPlan schema required')
     integer(plan['schema'], 1, 1)
     require(plan['profile'] == profile, 'Trusted profile differs')
+    if profile=='naked-pair': return _validate_naked_pair(example,plan,cs)
     if profile=='x-wing': return _validate_x_wing(example,plan,cs)
     p = example['pattern']; d = p['digit']; integer(d, 1, 9)
     require(type(plan['focusDigit']) is int and plan['focusDigit'] == d, 'Technique conclusion digit required')
@@ -145,7 +160,7 @@ def validate_lesson_document(document, certificate_bytes, *, proof, position, sh
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v5' and
-            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing'), 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL']:
