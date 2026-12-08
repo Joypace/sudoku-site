@@ -40,12 +40,15 @@ class Pointing(unittest.TestCase):
     with self.assertRaisesRegex(ValueError,'cell indices'):p.pointing(c)
  def test_native_animation_binds_all_trials_marks_and_box_labels(self):
   for n,c in enumerate(self.cases,1):
-   data=json.loads((ROOT/f'learn/pointing/example-{n}.json').read_text());p.pointing_animation(data,c)
-   mutations=[('expected','slotFills',[]),('expected','boards',99),('expected','validSlots',[0]),('expected','overlays',[]),('expected','notes',[]),('expected','revealFrameCount',2),('expected','revealLabelCount',1),('reveal','frames',[[0,0,1,1]]),('reveal','labels',[])]
+   scenario=ROOT/f'learn/pointing/example-{n}.json';data=json.loads(scenario.read_text());p.check_svg(ROOT/f'learn/pointing/example-{n}.svg',scenario,{**c,'slug':'pointing'})
+   import xml.etree.ElementTree as ET
+   source=json.loads(ET.parse(ROOT/f'learn/pointing/example-{n}.svg').getroot().find('{http://www.w3.org/2000/svg}metadata').text)
+   def check(scene):return p._lesson_experience_v5.validate(scene,{**c,'slug':'pointing'},source,scene_bytes=scenario.read_bytes(),trusted_slug='pointing',proof=lambda slug,e:p.PROOFS[slug](e),position=p.advanced_position,share_grid=p.share_grid,require=p.require)
+   mutations=[('expected','slotFills',[]),('expected','boards',99),('expected','validSlots',[0]),('expected','overlays',[]),('expected','notes',[]),('reveal','showCount',2),('reveal','minimumOpaqueMs',1),('reveal','frames',[[0,0,1,1]]),('reveal','labels',[])]
    for group,key,value in mutations:
     with self.subTest(example=n,group=group,key=key):
-     changed=copy.deepcopy(data);target=changed['expected'] if group=='expected' else changed['presentation']['choiceReveal'];target[key]=value
-     with self.assertRaises(ValueError):p.pointing_animation(changed,c)
+     changed=copy.deepcopy(data);target=changed['expected'] if group=='expected' else changed['highlight'];target[key]=value
+     with self.assertRaises(ValueError):check(changed)
  def test_forced_moves_elsewhere_reject_advanced_start(self):
   c=copy.deepcopy(self.cases[0]);c['grid']='532790010007000500010205407108000004964020070000069000700906001080152703001340000'
   with self.assertRaisesRegex(ValueError,'forced single'):p.pointing(c)

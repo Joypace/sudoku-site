@@ -49,7 +49,7 @@ def _validate_swordfish(example,plan,cs):
 
 
 def presentation_targets(example, profile):
-    if profile!='x-wing': return example['targets']
+    if profile not in ('x-wing','pointing'): return example['targets']
     d=example['digit'];integer(d,1,9)
     require(type(example['targets'])is list and example['targets'],'Original X-Wing targets required')
     for i in example['targets']:integer(i,0,80)
@@ -110,9 +110,22 @@ def _validate_hidden_pair(example,plan,cs):
     return highlight
 
 
+def _validate_pointing(example,plan,cs):
+    require(type(plan)is dict and set(plan)=={'schema','profile','focusDigit','highlight','demonstrationBranches','coverage'},'Exact lessonPlan schema required')
+    integer(plan['schema'],1,1);require(plan['profile']=='pointing','Trusted profile differs')
+    digit=example['digit'];integer(plan['focusDigit'],1,9);require(plan['focusDigit']==digit,'Pointing digit required')
+    positions=sorted(example['positions']);box=example['boxIndex']
+    highlight={'frames':[[box//3*3,box%3*3,3,3]],'labels':[[i//9,i%9,digit]for i in positions]}
+    require(same(plan['highlight'],highlight),'Exact proved source-box highlight required')
+    cover={'kind':'source-box-digit-positions','boxIndex':box,'digit':digit,'positions':positions}
+    require(same(plan['coverage'],cover),'Every source-box digit position required')
+    require(same(plan['demonstrationBranches'],[[[i,digit]]for i in positions]),'Each complete case first fills the focus digit; no padded forced moves')
+    return highlight
+
+
 def validate_plan(example, plan, *, proof, position):
     # Only explicitly implemented lesson profiles are admitted.
-    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair'), 'Unsupported technique profile')
+    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing'), 'Unsupported technique profile')
     proof(profile, example)
     grid, units, cs = position(example)
     require(type(plan) is dict and set(plan) == {
@@ -120,6 +133,7 @@ def validate_plan(example, plan, *, proof, position):
         'demonstrationBranches', 'coverage'}, 'Exact lessonPlan schema required')
     integer(plan['schema'], 1, 1)
     require(plan['profile'] == profile, 'Trusted profile differs')
+    if profile=='pointing': return _validate_pointing(example,plan,cs)
     if profile=='hidden-pair': return _validate_hidden_pair(example,plan,cs)
     if profile=='naked-pair': return _validate_naked_pair(example,plan,cs)
     if profile=='x-wing': return _validate_x_wing(example,plan,cs)
@@ -177,7 +191,7 @@ def validate_lesson_document(document, certificate_bytes, *, proof, position, sh
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v5' and
-            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair'), 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL']:

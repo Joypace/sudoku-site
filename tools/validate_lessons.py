@@ -206,6 +206,7 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='two-string-kite':_lesson_suitability.require_kite_suitable(example)
   if example.get('slug')=='naked-pair':_lesson_suitability.require_naked_pair_suitable(example)
   if example.get('slug')=='hidden-pair':_lesson_suitability.require_hidden_pair_suitable(example)
+  if example.get('slug')=='pointing':_lesson_suitability.require_pointing_suitable(example)
   if example.get('slug')=='x-wing':_lesson_suitability.require_x_wing_suitable(example)
   if example.get('slug')=='swordfish':_lesson_suitability.require_swordfish_suitable(example)
   if example.get('slug')=='xy-wing':_lesson_suitability.require_xy_wing_suitable(example)
@@ -241,7 +242,7 @@ def validate(root):
     require(reveal.get('frames')==[geometry] and reveal.get('labels')==[choice] and reveal.get('start')==500,'Hidden-single highlight must reveal the complete named unit and target candidate')
     actions=[f for f in data['frames'] if f['do'] not in ['hover','depart','hide']]
     require(len(actions)==1 and actions[0]['do']=='tap' and actions[0].get('count')==2 and actions[0].get('at')=={'part':'cell','cell':choice[:2]},'Hidden-single capture must use one cell-centered forced double tap')
-   if slug=='pointing':pointing_animation(data,example)
+   if slug=='pointing' and slug not in _lesson_experience_v5.SLUGS:pointing_animation(data,example)
    if slug=='naked-single':naked_single_animation(data,example)
    if slug=='full-house':_full_house.validate_story(data,example,forced_single_animation,require)
    if slug=='locked-pair':_stories.validate_story(data,example)
