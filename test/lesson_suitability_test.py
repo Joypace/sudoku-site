@@ -164,4 +164,15 @@ class HiddenPairSuitabilityTests(unittest.TestCase):
    with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_hidden_pair_suitable(e)
    self.assertEqual(caught.exception.witness['technique'],'naked-pair');self.assertTrue(caught.exception.witness['matchingTargets'])
 
+class PointingSuitabilityTests(unittest.TestCase):
+ def test_all_original_targets_survive_repeated_simpler_single_deductions(self):
+  for e in json.loads((ROOT/'learn/pointing/examples.json').read_bytes()):
+   before=copy.deepcopy(e);owner.PROOFS['pointing'](e);r=a.require_pointing_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(len(r['checkedRules']),3);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+ def test_pointing_flat_targets_reject_aliases_and_duplicates(self):
+  e=json.loads((ROOT/'learn/pointing/examples.json').read_bytes())[0]
+  for mutate in [lambda x:x.__setitem__('digit',True),lambda x:x.__setitem__('digit',float(x['digit'])),lambda x:x['targets'].__setitem__(0,True),lambda x:x['targets'].append(x['targets'][0])]:
+   bad=copy.deepcopy(e);mutate(bad)
+   with self.assertRaises(ValueError):a.require_pointing_suitable(bad)
+
 if __name__=='__main__':unittest.main()

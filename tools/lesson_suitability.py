@@ -263,3 +263,10 @@ def swordfish_simpler_deductions(grid,cs):
 
 def require_swordfish_suitable(example):
  return _require_suitable(example,SWORDFISH_SIMPLER_RULES,'Swordfish: earlier basic/fish/link/XY-Wing methods plus all local quadruples, and their repeated deductions',swordfish_simpler_deductions)
+
+
+def require_pointing_suitable(example):
+ digit=example.get('digit');cells=example.get('targets')
+ if type(digit)is not int or not 1<=digit<=9:raise ValueError('Typed Pointing digit required')
+ if type(cells)is not list or any(type(i)is not int or not 0<=i<81 for i in cells):raise ValueError('Typed Pointing target cells required')
+ return _require_suitable({**example,'targets':[[i,digit]for i in cells]},('full-house','naked-single','hidden-single'),'Pointing: strictly simpler singles and repeated closure',lambda grid,cs:deductions(grid,cs,3))
