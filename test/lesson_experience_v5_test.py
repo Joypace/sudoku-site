@@ -258,4 +258,33 @@ class NakedPairActualV5Tests(unittest.TestCase):
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='naked-pair')
 
 
+class HiddenPairPlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_full_unit_hidden_digit_cover_and_same_focus_first_copies(self):
+        for row in fixture()['hiddenPairPlans']:
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before)
+            e=row['example'];p=row['plan'];g,units,cs=owner.advanced_position(e);unit=units[{'row':0,'column':9,'box':18}[e['unit']]+e['unitIndex']]
+            self.assertTrue(any(len(cs[i])>2 for i in e['pair']))
+            for digit in e['digits']:self.assertEqual({i for i in unit if digit in cs.get(i,())},set(e['pair']))
+            self.assertTrue(all(b[0][1]==p['focusDigit']for b in p['demonstrationBranches']));self.assertEqual(p['targets'],e['targets'])
+    def test_hidden_pair_cannot_use_bivalue_cell_cue_or_off_focus_copy(self):
+        for row in fixture()['hiddenPairPlans']:
+            for mutate in [lambda p:p['highlight'].__setitem__('frames',[[i//9,i%9,1,1]for i in row['example']['pair']]),lambda p:p['demonstrationBranches'][1].reverse(),lambda p:p['targets'].pop(),lambda p:p['coverage']['pair'].pop()]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+
+
+class HiddenPairActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_reserved_digit_cover_preserves_all_extra_notes_as_targets(self):
+        f=fixture()['hiddenPair'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='hidden-pair')
+        self.assertEqual(f,before);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[43,2],[44,9]],[[44,2],[43,9]]]);self.assertEqual(p['lessonPlan']['targets'],[[43,1],[43,6],[43,8],[44,1]])
+        self.assertEqual(f['acceptedReviewSHA256'],'ce329ef383d17a629f49d693dd789777e8aef0efcacd9b8e1470babc4c9e0f4a')
+    def test_actual_hidden_pair_does_not_accept_old_off_focus_case_order(self):
+        f=fixture()['hiddenPair'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'][1].reverse();p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='hidden-pair')
+
+
 if __name__ == '__main__': unittest.main()
