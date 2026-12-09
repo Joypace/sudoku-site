@@ -186,4 +186,10 @@ class ClaimingSuitabilityTests(unittest.TestCase):
    bad=copy.deepcopy(e);mutate(bad)
    with self.assertRaises(ValueError):a.require_claiming_suitable(bad)
 
+class LockedPairSuitabilityTests(unittest.TestCase):
+ def test_all_original_targets_in_both_houses_survive_simpler_closure(self):
+  for e in json.loads((ROOT/'learn/locked-pair/examples.json').read_bytes()):
+   before=copy.deepcopy(e);owner.PROOFS['locked-pair'](e);r=a.require_locked_pair_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(r['checkedRules'],list(a.NAKED_PAIR_SIMPLER_RULES));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+
 if __name__=='__main__':unittest.main()

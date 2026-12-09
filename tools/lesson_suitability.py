@@ -159,6 +159,9 @@ NAKED_PAIR_SIMPLER_RULES=('full-house','naked-single','hidden-single','pointing'
 def require_naked_pair_suitable(example):
  return _require_suitable(example,NAKED_PAIR_SIMPLER_RULES,'Naked Pair: singles and locked candidates, including repeated deductions',lambda grid,cs:deductions(grid,cs,4))
 
+def require_locked_pair_suitable(example):
+ return _require_suitable(example,NAKED_PAIR_SIMPLER_RULES,'Locked Pair: singles and locked candidates in either house, including repeated deductions',lambda grid,cs:deductions(grid,cs,4))
+
 
 HIDDEN_PAIR_SIMPLER_RULES=('full-house','naked-single','hidden-single','naked-pair','locked-pair','pointing','claiming')
 
