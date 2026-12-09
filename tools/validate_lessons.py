@@ -206,6 +206,7 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='two-string-kite':_lesson_suitability.require_kite_suitable(example)
   if example.get('slug')=='naked-pair':_lesson_suitability.require_naked_pair_suitable(example)
   if example.get('slug')=='hidden-pair':_lesson_suitability.require_hidden_pair_suitable(example)
+  if example.get('slug')=='claiming':_lesson_suitability.require_claiming_suitable(example)
   if example.get('slug')=='pointing':_lesson_suitability.require_pointing_suitable(example)
   if example.get('slug')=='x-wing':_lesson_suitability.require_x_wing_suitable(example)
   if example.get('slug')=='swordfish':_lesson_suitability.require_swordfish_suitable(example)
@@ -258,7 +259,7 @@ def validate(root):
    if slug=='sashimi-jellyfish':_stories.validate_story(data,example)
    if slug=='multi-coloring':_stories.validate_story(data,example)
    if slug=='hidden-pair' and slug not in _lesson_experience_v5.SLUGS:hidden_pair_animation(data,example)
-   if slug=='claiming':claiming_animation(data,example)
+   if slug=='claiming' and slug not in _lesson_experience_v5.SLUGS:claiming_animation(data,example)
    if slug in INTERMEDIATE and slug not in _lesson_experience_v5.SLUGS:_stories.validate_story(data,example)
    if slug in ADVANCED:
     require(all(o.get('kind')=='valid' for o in example.get('branchOutcomes',[])),'Contradictory advanced trials need their separate checked native outcome contract')

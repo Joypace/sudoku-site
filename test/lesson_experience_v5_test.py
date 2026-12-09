@@ -314,4 +314,31 @@ class PointingActualV5Tests(unittest.TestCase):
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='pointing')
 
 
+class ClaimingPlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_two_two_three_complete_source_line_cases_and_flat_math_targets(self):
+        for n,row in enumerate(fixture()['claimingPlans']):
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan']
+            self.assertEqual(len(p['demonstrationBranches']),[2,2,3][n]);self.assertEqual(p['demonstrationBranches'],[[[i,e['digit']]]for i in sorted(e['positions'])]);self.assertEqual(p['targets'],[[i,e['digit']]for i in e['targets']])
+    def test_missing_source_placement_padded_tail_off_focus_and_trimmed_target_reject(self):
+        for row in fixture()['claimingPlans']:
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['demonstrationBranches'][0].append([0,p['focusDigit']]),lambda p:p.__setitem__('focusDigit',5),lambda p:p['coverage']['positions'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['highlight'].__setitem__('frames',[[row['example']['boxIndex']//3*3,row['example']['boxIndex']%3*3,3,3]])]:
+                bad=copy.deepcopy(row)
+                mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+
+
+class ClaimingActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_source_line_cases_keep_flat_certificate_and_all_targets(self):
+        f=fixture()['claiming'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='claiming')
+        self.assertEqual(f,before);self.assertEqual(p['theoremCertificate']['targets'],[35]);self.assertEqual(p['lessonPlan']['targets'],[[35,1]]);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[42,1]],[[44,1]]])
+        self.assertEqual(f['acceptedReviewSHA256'],'a6671024420bc24ee97e9cc14081bc5cfe7ef5c428469765ccb53a7a1b8cf529')
+    def test_actual_claiming_cannot_skip_a_possible_placement_after_reanchoring(self):
+        f=fixture()['claiming'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'].pop();p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='claiming')
+
+
 if __name__ == '__main__': unittest.main()

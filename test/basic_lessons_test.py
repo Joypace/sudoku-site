@@ -10,7 +10,7 @@ class Basic(unittest.TestCase):
    for n,c in enumerate(cases,1):
     with self.subTest(slug=slug,n=n):
      p.unique_solution(c['grid']);p.PROOFS[slug](c);scenario=ROOT/'learn'/slug/f'example-{n}.json';story=json.loads(scenario.read_text())
-     if slug=='hidden-pair':p.check_svg(ROOT/'learn'/slug/f'example-{n}.svg',scenario,{**c,'slug':slug})
+     if slug in ('hidden-pair','claiming'):p.check_svg(ROOT/'learn'/slug/f'example-{n}.svg',scenario,{**c,'slug':slug})
      else:{'naked-single':p.naked_single_animation,'claiming':p.claiming_animation}[slug](story,c)
  def test_single_requires_sole_candidate_and_eight_original_witnesses(self):
   c=self.data['naked-single'][0]
@@ -52,18 +52,20 @@ class Basic(unittest.TestCase):
  def test_native_checks_cannot_be_omitted_or_point_elsewhere(self):
   for slug,cases in self.data.items():
    c=cases[0];base=json.loads((ROOT/'learn'/slug/'example-1.json').read_text())
-   if slug=='hidden-pair':
+   if slug in ('hidden-pair','claiming'):
     import xml.etree.ElementTree as ET
     source=json.loads(ET.parse(ROOT/'learn'/slug/'example-1.svg').getroot().find('{http://www.w3.org/2000/svg}metadata').text)
     def check(scene,e):return p._lesson_experience_v5.validate(scene,{**e,'slug':slug},source,scene_bytes=(ROOT/'learn'/slug/'example-1.json').read_bytes(),trusted_slug=slug,proof=lambda name,x:p.PROOFS[name](x),position=p.advanced_position,share_grid=p.share_grid,require=p.require)
-   else:check={'naked-single':p.naked_single_animation,'claiming':p.claiming_animation}[slug]
+   if slug=='claiming':
+    packet=json.loads(source['lessonExperience']['recipeText'])
+    def check(scene,e):return p._lesson_experience_v5.lesson.validate_scenario(scene,packet['lessonPlan'],packet['theoremCertificate'])
+   elif slug=='naked-single':check=p.naked_single_animation
    mutations=[('checks','slotFills',[]),('checks','boards',99),('checks','validSlots',[]),('reveal','labels',[]),('reveal','frames',[])]
-   if slug=='hidden-pair':mutations += [('checks','overlays',[]),('checks','notes',[]),('reveal','showCount',99),('reveal','totalWindowMs',None)]
-   elif slug!='naked-single':mutations += [('checks','overlays',[]),('checks','notes',[]),('checks','revealLabelCount',99),('checks','revealFrameCount',None)]
+   if slug in ('hidden-pair','claiming'):mutations += [('checks','overlays',[]),('checks','notes',[]),('reveal','showCount',99),('reveal','totalWindowMs',None)]
    else:mutations += [('checks','initialStatus','dilemma'),('checks','initialSingle',[0,0,1]),('checks','overlays',[[1,0]]),('checks','fills',[])]
    for kind,key,value in mutations:
     with self.subTest(slug=slug,key=key):
-     changed=copy.deepcopy(base);target=changed['expected'] if kind=='checks' else (changed['highlight']if slug=='hidden-pair'else changed['presentation']['choiceReveal']);target[key]=value
+     changed=copy.deepcopy(base);target=changed['expected'] if kind=='checks' else (changed['highlight']if slug in ('hidden-pair','claiming')else changed['presentation']['choiceReveal']);target[key]=value
      with self.assertRaises(ValueError):check(changed,c)
  def test_single_uses_only_one_cell_centered_forced_double_tap(self):
   c=self.data['naked-single'][0];base=json.loads((ROOT/'learn/naked-single/example-1.json').read_text());p.naked_single_animation(base,c)
