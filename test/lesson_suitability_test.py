@@ -175,4 +175,15 @@ class PointingSuitabilityTests(unittest.TestCase):
    bad=copy.deepcopy(e);mutate(bad)
    with self.assertRaises(ValueError):a.require_pointing_suitable(bad)
 
+class ClaimingSuitabilityTests(unittest.TestCase):
+ def test_all_original_targets_survive_repeated_simpler_single_deductions(self):
+  for e in json.loads((ROOT/'learn/claiming/examples.json').read_bytes()):
+   before=copy.deepcopy(e);owner.PROOFS['claiming'](e);r=a.require_claiming_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(r['checkedRules'],['full-house','naked-single','hidden-single']);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+ def test_claiming_flat_targets_reject_aliases_and_duplicates(self):
+  e=json.loads((ROOT/'learn/claiming/examples.json').read_bytes())[0]
+  for mutate in [lambda x:x.__setitem__('digit',True),lambda x:x.__setitem__('digit',float(x['digit'])),lambda x:x['targets'].__setitem__(0,True),lambda x:x['targets'].append(x['targets'][0])]:
+   bad=copy.deepcopy(e);mutate(bad)
+   with self.assertRaises(ValueError):a.require_claiming_suitable(bad)
+
 if __name__=='__main__':unittest.main()

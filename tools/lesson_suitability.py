@@ -270,3 +270,9 @@ def require_pointing_suitable(example):
  if type(digit)is not int or not 1<=digit<=9:raise ValueError('Typed Pointing digit required')
  if type(cells)is not list or any(type(i)is not int or not 0<=i<81 for i in cells):raise ValueError('Typed Pointing target cells required')
  return _require_suitable({**example,'targets':[[i,digit]for i in cells]},('full-house','naked-single','hidden-single'),'Pointing: strictly simpler singles and repeated closure',lambda grid,cs:deductions(grid,cs,3))
+
+def require_claiming_suitable(example):
+ digit=example.get('digit');cells=example.get('targets')
+ if type(digit)is not int or not 1<=digit<=9:raise ValueError('Typed Claiming digit required')
+ if type(cells)is not list or any(type(i)is not int or not 0<=i<81 for i in cells):raise ValueError('Typed Claiming target cells required')
+ return _require_suitable({**example,'targets':[[i,digit]for i in cells]},('full-house','naked-single','hidden-single'),'Claiming: strictly simpler singles and repeated closure',lambda grid,cs:deductions(grid,cs,3))
