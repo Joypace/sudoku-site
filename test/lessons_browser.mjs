@@ -25,6 +25,11 @@ try{
  await read('document.querySelector("[data-example-animation]").scrollIntoView({block:"center",behavior:"instant"})');
  const svg='document.querySelector("[data-example-animation] object")?.contentDocument?.documentElement';
  await until(`${svg}?.localName==='svg' && !document.querySelector('[data-play]').disabled`,'First real SVG not ready',60000);assert(await read(`${svg}.animationsPaused() && ${svg}.getCurrentTime()<.05`),'Unexpected autoplay');
+ // Loading the real portrait SVG changes the lazy placeholder's height. A
+ // programmatic click on an offscreen button can precede IntersectionObserver.
+ await read('document.querySelector("[data-play]").scrollIntoView({block:"center",behavior:"instant"})');
+ await read('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
+ assert(await read('(()=>{const r=document.querySelector("[data-play]").getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===document.querySelector("[data-play]")})()'),'Play must be visible and reachable before clicking');
  await read('document.querySelector("[data-play]").click()');await until(`${svg}.getCurrentTime()>.2 && !${svg}.animationsPaused()`,'Play did not advance');await read('document.querySelector("[data-play]").click()');assert(await read(`${svg}.animationsPaused()`));const paused=await read(`${svg}.getCurrentTime()`);await wait(150);assert(Math.abs(await read(`${svg}.getCurrentTime()`)-paused)<.06);
  const seekTime=await read('Number(document.querySelector(".animation-controls input").max)/2');assert(seekTime>0);
  await read(`const s=document.querySelector(".animation-controls input");s.value=${seekTime};s.dispatchEvent(new Event("input",{bubbles:true}))`);assert(Math.abs(await read(`${svg}.getCurrentTime()`)-seekTime)<.06,'Scrub did not seek');
