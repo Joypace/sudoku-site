@@ -1,6 +1,6 @@
 """A pair reserves the line AND box, with complete eliminations in both."""
 from pathlib import Path
-import copy,importlib.util,unittest
+import copy,json,importlib.util,unittest,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('locked_pair_rules',ROOT/'tools/validate_lessons.py');p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
 FIXTURE={'grid': '006100030130042700000803100001030070005009018090001040683000401752010003914300067', 'slug': 'locked-pair', 'unit': 'row', 'unitIndex': 7, 'boxIndex': 8, 'pair': [69, 70], 'digits': [8, 9], 'targets': [[61, 9], [66, 9], [68, 8], [78, 8]], 'branches': [[[69, 8], [70, 9]], [[69, 9], [70, 8]]], 'frames': [[7, 0, 1, 9], [6, 6, 3, 3]], 'labels': [[7, 6, 8], [7, 6, 9], [7, 7, 8], [7, 7, 9]]}
@@ -29,4 +29,12 @@ class LockedPair(unittest.TestCase):
   with self.assertRaises(ValueError):p.PROOFS['locked-pair'](e)
   e=copy.deepcopy(FIXTURE);e['pair'][1]=0
   with self.assertRaisesRegex(ValueError,'both named houses'):p.PROOFS['locked-pair'](e)
+ def test_actual_focus_first_cases_and_runtime_expectations(self):
+  for n,e in enumerate(json.loads((ROOT/'learn/locked-pair/examples.json').read_bytes()),1):
+   scenario=ROOT/f'learn/locked-pair/example-{n}.json';svg=ROOT/f'learn/locked-pair/example-{n}.svg';p.check_svg(svg,scenario,{**e,'slug':'locked-pair'})
+   source=json.loads(ET.parse(svg).getroot().find('{http://www.w3.org/2000/svg}metadata').text);packet=json.loads(source['lessonExperience']['recipeText']);scene=json.loads(scenario.read_bytes())
+   for group,key,value in [('expected','slotFills',[]),('expected','boards',99),('expected','validSlots',[]),('expected','overlays',[]),('expected','notes',[]),('highlight','frames',[]),('highlight','labels',[]),('highlight','showCount',2)]:
+    with self.subTest(example=n,group=group,key=key):
+     bad=copy.deepcopy(scene);bad[group][key]=value
+     with self.assertRaises(ValueError):p._lesson_experience_v5.lesson.validate_scenario(bad,packet['lessonPlan'],packet['theoremCertificate'])
 if __name__=='__main__':unittest.main()

@@ -1,20 +1,79 @@
 [
   {
-    "grid": "006100030130042700000803100001030070005009018090001040683000401752010003914300067",
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "863c26f588176e0e",
-    "slug": "locked-pair",
-    "unit": "row",
-    "unitIndex": 7,
+    "animation": "example-1.svg",
     "boxIndex": 8,
-    "pair": [
-      69,
-      70
+    "branches": [
+      [
+        [
+          69,
+          8
+        ],
+        [
+          70,
+          9
+        ]
+      ],
+      [
+        [
+          69,
+          9
+        ],
+        [
+          70,
+          8
+        ]
+      ]
     ],
     "digits": [
       8,
       9
     ],
+    "frames": [
+      [
+        7,
+        0,
+        1,
+        9
+      ],
+      [
+        6,
+        6,
+        3,
+        3
+      ]
+    ],
+    "grid": "006100030130042700000803100001030070005009018090001040683000401752010003914300067",
+    "id": "example-1",
+    "labels": [
+      [
+        7,
+        6,
+        8
+      ],
+      [
+        7,
+        6,
+        9
+      ],
+      [
+        7,
+        7,
+        8
+      ],
+      [
+        7,
+        7,
+        9
+      ]
+    ],
+    "origin": "original Sudoku Let’s Try practice puzzle",
+    "pair": [
+      69,
+      70
+    ],
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAGEAAwEwBCcAAAgDEAABAwBwAFAJAYCQABBAaDAAQBdSAQADkUMABnBdtiY0",
+    "slug": "locked-pair",
+    "sourceFamily": "863c26f588176e0e",
     "targets": [
       [
         61,
@@ -33,68 +92,9 @@
         8
       ]
     ],
-    "branches": [
-      [
-        [
-          69,
-          8
-        ],
-        [
-          70,
-          9
-        ]
-      ],
-      [
-        [
-          69,
-          9
-        ],
-        [
-          70,
-          8
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        7,
-        0,
-        1,
-        9
-      ],
-      [
-        6,
-        6,
-        3,
-        3
-      ]
-    ],
-    "labels": [
-      [
-        7,
-        6,
-        8
-      ],
-      [
-        7,
-        6,
-        9
-      ],
-      [
-        7,
-        7,
-        8
-      ],
-      [
-        7,
-        7,
-        9
-      ]
-    ],
-    "id": "example-1",
-    "animation": "example-1.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAGEAAwEwBCcAAAgDEAABAwBwAFAJAYCQABBAaDAAQBdSAQADkUMABnBdtiY0",
-    "scenarioSHA256": "ec7847eb701ce64c5b84cc2c96ccec1546ab6100377ce55531e8023d7712f270",
+    "unit": "row",
+    "unitIndex": 7,
+    "scenarioSHA256": "0292b29c0560b0281a4a18d22a02fddd316328e06a810f0cbceb8162cec5ac05",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -102,29 +102,88 @@
         390,
         844
       ],
-      "harnessSHA256": "0b33bf3249e466a578117d17622f353e81376ea855a23efb9173e2222f1c2975",
-      "recordingSHA256": "6ebe9532c661e14c7635206d8536f9adbcbb0d6b8eec903d5debcee8bd7677da",
-      "traceSHA256": "8e147263705225f1e4ef5673951fadb4d76f2daf76bf4d0171bb5293225c9098"
+      "harnessSHA256": "cfcc208bb8a054ea4408ccb8b11f35728861a5e3305d499aed78615ac5f4d2ab",
+      "recordingSHA256": "d92e4f04a61450fde9cdf677209abe942bf14934894341743cfedabdc328f43c",
+      "traceSHA256": "709b20c81c63f4b84d4a01a1a1559bf784e9b23f898537aee0376903df7e59dc"
     },
-    "productionTimelineSHA256": "a702010dabc4fafb6d2f5c02ff1eb96ce77ed041143a24c8e3cae13f152a4ff9",
-    "productionRecipeSHA256": "fe9555592fb5adacc1a295dc9196c818f9b6961e6f53ea6871031d367fc35c64"
+    "productionRecipeSHA256": "8258de1bb16ef2847cd324d496368beae5eda3e416f1267b538e29ad6c66372f",
+    "productionTimelineSHA256": "2d63c085ec7465c7a69425655fc874a1ca3cc4bb75110f00b48ac0620d9f86e4"
   },
   {
-    "grid": "010405020000000050508021006020003007059247000000000200736519842080674000490832670",
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "22b634bbcf46ced3",
-    "slug": "locked-pair",
-    "unit": "column",
-    "unitIndex": 3,
+    "animation": "example-2.svg",
     "boxIndex": 4,
-    "pair": [
-      30,
-      48
+    "branches": [
+      [
+        [
+          30,
+          1
+        ],
+        [
+          48,
+          9
+        ]
+      ],
+      [
+        [
+          30,
+          9
+        ],
+        [
+          48,
+          1
+        ]
+      ]
     ],
     "digits": [
       1,
       9
     ],
+    "frames": [
+      [
+        0,
+        3,
+        9,
+        1
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "grid": "010405020000000050508021006020003007059247000000000200736519842080674000490832670",
+    "id": "example-2",
+    "labels": [
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        3,
+        3,
+        9
+      ],
+      [
+        5,
+        3,
+        1
+      ],
+      [
+        5,
+        3,
+        9
+      ]
+    ],
+    "origin": "original Sudoku Let’s Try practice puzzle",
+    "pair": [
+      30,
+      48
+    ],
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAQQFAgAAAABQUIAhAGAgADAHBZJHAAAAAAIAc2UZhCCAZ0AASQgyZwAMGFa8",
+    "slug": "locked-pair",
+    "sourceFamily": "22b634bbcf46ced3",
     "targets": [
       [
         12,
@@ -143,68 +202,9 @@
         9
       ]
     ],
-    "branches": [
-      [
-        [
-          30,
-          1
-        ],
-        [
-          48,
-          9
-        ]
-      ],
-      [
-        [
-          30,
-          9
-        ],
-        [
-          48,
-          1
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        0,
-        3,
-        9,
-        1
-      ],
-      [
-        3,
-        3,
-        3,
-        3
-      ]
-    ],
-    "labels": [
-      [
-        3,
-        3,
-        1
-      ],
-      [
-        3,
-        3,
-        9
-      ],
-      [
-        5,
-        3,
-        1
-      ],
-      [
-        5,
-        3,
-        9
-      ]
-    ],
-    "id": "example-2",
-    "animation": "example-2.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAQQFAgAAAABQUIAhAGAgADAHBZJHAAAAAAIAc2UZhCCAZ0AASQgyZwAMGFa8",
-    "scenarioSHA256": "03493c40d0bae0cc7ed10a23588dbc88da4b00566a5c3a5385f84e5d8b0d9f0b",
+    "unit": "column",
+    "unitIndex": 3,
+    "scenarioSHA256": "30c45bbaef44b26786ba569c055ecc03372443f9b19e5df9732bd5a89b678bc8",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -212,43 +212,16 @@
         390,
         844
       ],
-      "harnessSHA256": "29fb9616c899ca3e18b7c217379ccde9e75548a49bbdca0b5ca958df395b1f52",
-      "recordingSHA256": "585fc7050ee6c3d40aa5237cc8d3a83e0af1af708e0d0d892d94d7d1e1be3573",
-      "traceSHA256": "8167fca3c1bcb727fc4a32449b6cd7822d0aaa40dc70a2fb123dad72aadeae4c"
+      "harnessSHA256": "cbac9874bc4e08d69356b369072085cb382da7e25e25a9edb648ea251b759c00",
+      "recordingSHA256": "f7ba79bb3cce71013d910012088b227804e6362eb32b35cbc37be7f0657e623a",
+      "traceSHA256": "1d43614c404ee8cc38bacc16a4b6cc05fe7093cef5a96adcc76fb152023b92e5"
     },
-    "productionTimelineSHA256": "c9a46b688244064a5e2a0861ec20ffa920cc80c6ec14aceb9261d1fb5a964c89",
-    "productionRecipeSHA256": "6c8593347489f48ef782758c58284d3eee1908b78a08bca670bb4a23802d4c29"
+    "productionRecipeSHA256": "e5f26fb6b3b8d48e774c4e8108d5b7f1da5de8b56a3c9fa80adf4f8dd97a3ba9",
+    "productionTimelineSHA256": "c0f024c83849f617a75eed60160f6ae069bd229e1afc30fad62b749c5b05927b"
   },
   {
-    "grid": "310000700740010000692000001823407190156000400974001230087103000501208004009000810",
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "038ecfb78c519309",
-    "slug": "locked-pair",
-    "unit": "row",
-    "unitIndex": 4,
+    "animation": "example-3.svg",
     "boxIndex": 5,
-    "pair": [
-      43,
-      44
-    ],
-    "digits": [
-      7,
-      8
-    ],
-    "targets": [
-      [
-        39,
-        8
-      ],
-      [
-        40,
-        8
-      ],
-      [
-        53,
-        8
-      ]
-    ],
     "branches": [
       [
         [
@@ -270,6 +243,10 @@
           7
         ]
       ]
+    ],
+    "digits": [
+      7,
+      8
     ],
     "frames": [
       [
@@ -285,6 +262,8 @@
         3
       ]
     ],
+    "grid": "310000700740010000692000001823407190156000400974001230087103000501208004009000810",
+    "id": "example-3",
     "labels": [
       [
         4,
@@ -307,10 +286,31 @@
         8
       ]
     ],
-    "id": "example-3",
-    "animation": "example-3.svg",
+    "origin": "original Sudoku Let’s Try practice puzzle",
+    "pair": [
+      43,
+      44
+    ],
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABMQAAcAdAAQAAaSAAABgjQHGQFWAAQAl0ABIwCHEDAAUBIIAEAJAAgQC_DXyK",
-    "scenarioSHA256": "e833493cc43a1416ac3eccd8a2f20f767497faf3ffae8af3b0cd6d422d68f927",
+    "slug": "locked-pair",
+    "sourceFamily": "038ecfb78c519309",
+    "targets": [
+      [
+        39,
+        8
+      ],
+      [
+        40,
+        8
+      ],
+      [
+        53,
+        8
+      ]
+    ],
+    "unit": "row",
+    "unitIndex": 4,
+    "scenarioSHA256": "b314807230585ef85805c29b6e645c8174673ac97716c35cf936e412c6f67a06",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -318,11 +318,11 @@
         390,
         844
       ],
-      "harnessSHA256": "bb5c6f5e1dc4a6fc028a5c88210c04749936fffd95515908c79ceb96a0584aa2",
-      "recordingSHA256": "ca87be42596221fd362ee627755404d08e968eb947ac096505691e1346028c5e",
-      "traceSHA256": "f2044539537db682d5560f9efa0698289ce1bd46f4c554c9d8102fff114acf72"
+      "harnessSHA256": "fd68f56ca0e13df8dc4a7d9b6cd883298993e29aa3c82769ab652634e3eb5d2c",
+      "recordingSHA256": "4d8399edf93939b3d1be37f0338138dc1af98c5715014edcafa8083e56f21876",
+      "traceSHA256": "84dd588db934841dfdb3c6b57e884223e8b71bad6caeb0fbadd3564e7da8b3ec"
     },
-    "productionTimelineSHA256": "c449761c4e75996238f0af6b36f3766bc02de25a51a8b90892a9facd7946ae27",
-    "productionRecipeSHA256": "27e524e707ef6c8e472246e7770d205e047eb85b76a00fa80eada13fdb81c2cc"
+    "productionRecipeSHA256": "908251bc720f19145d5e23f164e2325089f3349fd21087b36406f07c7d8e97a3",
+    "productionTimelineSHA256": "860b59d7dfdc0af1d2250bb9d117f39c7ab4704d0bbd2c31cfb1ed5f63ddcc3c"
   }
 ]
