@@ -193,6 +193,10 @@ class LockedPairSuitabilityTests(unittest.TestCase):
    self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(r['checkedRules'],list(a.NAKED_PAIR_SIMPLER_RULES));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
 
 class NakedTripleSuitabilityTests(unittest.TestCase):
+ def test_replacements_keep_every_target_through_all_eight_simpler_methods(self):
+  for e in json.loads((HERE/'fixtures/naked_triple_suitability.json').read_bytes())['qualifiedExamples']:
+   before=copy.deepcopy(e);owner.PROOFS['naked-triple'](e);r=a.require_naked_triple_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(r['checkedRules'],list(a.NAKED_TRIPLE_SIMPLER_RULES));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
  def test_original_triples_with_even_one_pointing_shortcut_are_rejected(self):
   for row in json.loads((HERE/'fixtures/naked_triple_suitability.json').read_bytes())['originalShortcutExamples']:
    e=row['example'];w=row['pointingWitness'];owner.PROOFS['naked-triple'](e);line=w['otherUnit']
