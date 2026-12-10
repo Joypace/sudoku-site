@@ -173,6 +173,11 @@ def hidden_pair_simpler_deductions(grid,cs):
 def require_hidden_pair_suitable(example):
  return _require_suitable(example,HIDDEN_PAIR_SIMPLER_RULES,'Hidden Pair: all seven preceding course methods, including repeated deductions',hidden_pair_simpler_deductions)
 
+NAKED_TRIPLE_SIMPLER_RULES=(*HIDDEN_PAIR_SIMPLER_RULES,'hidden-pair')
+
+def require_naked_triple_suitable(example):
+ return _require_suitable(example,NAKED_TRIPLE_SIMPLER_RULES,'Naked Triple: all eight preceding single, locked-candidate and pair methods plus repeated closure',lambda grid,cs:deductions(grid,cs,5))
+
 
 X_WING_SIMPLER_RULES=tuple(name for name in SKYSCRAPER_SIMPLER_RULES if name!='x-wing')
 

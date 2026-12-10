@@ -192,4 +192,13 @@ class LockedPairSuitabilityTests(unittest.TestCase):
    before=copy.deepcopy(e);owner.PROOFS['locked-pair'](e);r=a.require_locked_pair_suitable(e)
    self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(r['checkedRules'],list(a.NAKED_PAIR_SIMPLER_RULES));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
 
+class NakedTripleSuitabilityTests(unittest.TestCase):
+ def test_original_triples_with_even_one_pointing_shortcut_are_rejected(self):
+  for row in json.loads((HERE/'fixtures/naked_triple_suitability.json').read_bytes())['originalShortcutExamples']:
+   e=row['example'];w=row['pointingWitness'];owner.PROOFS['naked-triple'](e);line=w['otherUnit']
+   owner.pointing({'grid':e['grid'],'boxIndex':w['unit']-18,'line':'row'if line<9 else'column','lineIndex':line%9,'digit':w['digits'][0],'positions':w['cells'],'targets':[i for i,d in w['eliminations']]})
+   before=copy.deepcopy(e)
+   with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_naked_triple_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(caught.exception.witness['technique'],'pointing');self.assertTrue(set(map(tuple,caught.exception.witness['matchingTargets']))&set(map(tuple,e['targets'])))
+
 if __name__=='__main__':unittest.main()
