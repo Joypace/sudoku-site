@@ -15,7 +15,7 @@ _plan_spec = importlib.util.spec_from_file_location('skyscraper_lesson_plan', Pa
 lesson = importlib.util.module_from_spec(_plan_spec)
 _plan_spec.loader.exec_module(lesson)
 
-SLUGS = frozenset({'skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair'})
+SLUGS = frozenset({'skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple'})
 ANCHORS = frozenset({'productionCapture', 'productionRecipeSHA256', 'productionTimelineSHA256'})
 MASK_EVIDENCE = 'Full state/masks/fixes per annotation frame; inline actual Core comparisons at every semantic step'
 

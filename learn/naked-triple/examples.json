@@ -1,109 +1,131 @@
 [
   {
-    "slug": "naked-triple",
-    "grid": "823050060450080032790023085519268374300715629267394518000809050030540090905100040",
-    "targets": [
-      [
-        14,
-        6
-      ]
-    ],
+    "animation": "example-1.svg",
     "branches": [
       [
         [
-          21,
-          4
+          31,
+          3
         ],
         [
-          3,
-          9
-        ],
-        [
-          12,
-          6
+          39,
+          1
         ]
       ],
       [
         [
-          21,
-          6
+          31,
+          5
         ],
         [
-          3,
-          4
+          49,
+          1
         ],
         [
-          12,
-          9
+          39,
+          3
         ]
       ]
     ],
     "frames": [
       [
-        0,
+        3,
         3,
         3,
         3
       ]
     ],
+    "grid": "209570000000000760007080300900000100052047698000000203001090530008065007005020000",
+    "id": "example-1",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
     "labels": [
       [
-        0,
         3,
-        4
+        4,
+        3
       ],
       [
-        0,
         3,
-        9
+        4,
+        5
       ],
       [
-        1,
+        4,
         3,
-        6
+        1
       ],
       [
-        1,
+        4,
         3,
-        9
+        3
       ],
       [
-        2,
-        3,
-        4
+        5,
+        4,
+        1
       ],
       [
-        2,
-        3,
-        6
+        5,
+        4,
+        5
       ]
     ],
+    "origin": "Sudoku Let’s Try practice position after forced singles",
     "pattern": {
-      "unit": "box",
-      "unitIndex": 1,
       "cells": [
-        3,
-        12,
-        21
+        31,
+        39,
+        49
       ],
       "digits": [
-        4,
-        6,
-        9
+        1,
+        3,
+        5
       ],
       "eliminations": [
         [
-          14,
-          6
+          30,
+          3
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          48,
+          1
+        ],
+        [
+          50,
+          1
         ]
-      ]
+      ],
+      "unit": "box",
+      "unitIndex": 4
     },
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "129c94c1c97f8c0d",
-    "id": "example-1",
-    "animation": "example-1.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgjBQBgRQCAAyeQAjCFUZJoN0MAcVYpJnOUUYAAgJBQAwVACQkFEABABIQSoq",
-    "scenarioSHA256": "a574a04d152394212adae34cd1f197e2ecef8a2d7e2625fd2592ee2ca26352fd",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABIJVwAAAAAAdgAHCAMAkAAAEABSBHaYAAAAIDABCQUwAIBlAHAFAgAACsELGS",
+    "slug": "naked-triple",
+    "sourceFamily": "252e19e22904c69c",
+    "targets": [
+      [
+        30,
+        3
+      ],
+      [
+        32,
+        3
+      ],
+      [
+        48,
+        1
+      ],
+      [
+        50,
+        1
+      ]
+    ],
+    "scenarioSHA256": "5d2bc40db8404a217a168f32f3780ef730fd7cf0b6b3901e0361f208cc5e9607",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -111,126 +133,133 @@
         390,
         844
       ],
-      "harnessSHA256": "f24af8abda71b7a708650f30a229f0633d5a115eaed7bccd3ee8ea3b0c6f8fa7",
-      "recordingSHA256": "47439cdb6213a4673dfa85f90d51681143f0662cd076437ca5a0412724646357",
-      "traceSHA256": "61eb86b89c04c3a7166ce3b5b54d86478c6379689279a7327b984bfb875c3bce"
+      "harnessSHA256": "60d6faec7e1e1fc087e60990a52c1fdc6867d1cd657e91022d06cf9cb0643f19",
+      "recordingSHA256": "f950418ecbb4761dab0277e5efac99ea32f407cd991b2a78278d7c4f0c42c392",
+      "traceSHA256": "4a820cfda660e8beeb48ce5795a911fb606534f8bb76938c5a6f8bdb1bd0e448"
     },
-    "productionTimelineSHA256": "ef5fa2986d44b8f8ccbf4d4a1570803e3cbd55f7001f7e8807f2a36c1baa32b3",
-    "productionRecipeSHA256": "37fbbf8b6f458678bde5caa32e40219dd685b241b71868307ac4cb49b13c5030"
+    "productionRecipeSHA256": "aadeec190d0b31d45f0e0e8bfcb1995db518a8db699660e26edc8aa35b6ab5f6",
+    "productionTimelineSHA256": "591a0286cd7af72f26e725ca0c6eae13a5f944af20f3a0b99ba4503361293985"
   },
   {
-    "slug": "naked-triple",
-    "grid": "040008610106524700807600254024050070081002465059480321003240006400060032060003547",
-    "targets": [
-      [
-        0,
-        3
-      ],
-      [
-        54,
-        7
-      ]
-    ],
+    "animation": "example-2.svg",
     "branches": [
       [
         [
-          27,
-          3
-        ],
-        [
-          36,
-          7
-        ],
-        [
-          45,
-          6
+          4,
+          1
         ]
       ],
       [
         [
-          27,
+          4,
+          4
+        ],
+        [
+          58,
           6
         ],
         [
-          36,
-          3
-        ],
-        [
-          45,
-          7
+          22,
+          1
         ]
       ]
     ],
     "frames": [
       [
         0,
-        0,
+        4,
         9,
         1
       ]
     ],
+    "grid": "073008060061279008008000007030004090000000684000006070789001500324957816010832749",
+    "id": "example-2",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
     "labels": [
       [
-        3,
         0,
-        3
+        4,
+        1
       ],
       [
-        3,
         0,
+        4,
+        4
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        4
+      ],
+      [
+        2,
+        4,
         6
       ],
       [
+        6,
         4,
-        0,
-        3
+        4
       ],
       [
+        6,
         4,
-        0,
-        7
-      ],
-      [
-        5,
-        0,
         6
-      ],
-      [
-        5,
-        0,
-        7
       ]
     ],
+    "origin": "Sudoku Let’s Try practice position after forced singles",
     "pattern": {
-      "unit": "column",
-      "unitIndex": 0,
       "cells": [
-        27,
-        36,
-        45
+        4,
+        22,
+        58
       ],
       "digits": [
-        3,
-        6,
-        7
+        1,
+        4,
+        6
       ],
       "eliminations": [
         [
-          0,
-          3
+          31,
+          1
         ],
         [
-          54,
-          7
+          40,
+          1
+        ],
+        [
+          49,
+          1
         ]
-      ]
+      ],
+      "unit": "column",
+      "unitIndex": 4
     },
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "298447d7991f38d8",
-    "id": "example-2",
-    "animation": "example-2.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBAAIYQEGUkcAgHYAJUAkBQBwCBACRlBZSAMhADJAAGQABgAyBgADVHBMw9gQ",
-    "scenarioSHA256": "7d581732c3322a69854584941976e1492558ac19fd7d2baec2d62e3b46095880",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBzAIBgBhJ5AIAIAAAHAwAECQAAAAaEAAAGBweJABUAMklXgWAQgydJC9tTD-",
+    "slug": "naked-triple",
+    "sourceFamily": "4ebb77207431c93a",
+    "targets": [
+      [
+        31,
+        1
+      ],
+      [
+        40,
+        1
+      ],
+      [
+        49,
+        1
+      ]
+    ],
+    "scenarioSHA256": "63b3d4173ae755be437511e8db42b868bf6aa2efc763e557411c4029fcaf5d62",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -238,134 +267,160 @@
         390,
         844
       ],
-      "harnessSHA256": "c6a934d3f50bfdef19a0573430f0594e99803881f505970a644d85944de540fb",
-      "recordingSHA256": "b5d4e57d938add1a13ec5bc4a158f48452e2f9ad5f4e331c4ef506ded3e7b5b4",
-      "traceSHA256": "4d094e98ca27574b717ae64e85c75a2f35406d56bc7502334f565a455bb321bf"
+      "harnessSHA256": "5ad7d41e7ea313067757dbb6b13d916ab077d449ec549861b0855991f1ce62c2",
+      "recordingSHA256": "731767e46559083158dd46cac3613bd30610a458978abb466b5f7d884e9cb44f",
+      "traceSHA256": "0ce33a9647b5934aa47f58299b7b6111113f10ae1c53d7767247f6a452309d8c"
     },
-    "productionTimelineSHA256": "060f4ce52a03727daf1245a76c12845f03cd5bc71b05ceeb24f29d87f76f3cfa",
-    "productionRecipeSHA256": "affc1f71924a38a7c63fbfc76392f64dc923a00fb5f41b8b2aba42e95fc4dbea"
+    "productionRecipeSHA256": "1ea32096f5a0a568dfd1855dfea7627631311aef56bf65508b1b9f7f12e32734",
+    "productionTimelineSHA256": "ed1c5e657b79650a0bcb17ec0b37e431549c7572bc2ae19a2c5d7f1907f98b6c"
   },
   {
-    "slug": "naked-triple",
-    "grid": "705008000100900520060000000800060000000090010200810609043080000000074203000300480",
-    "targets": [
-      [
-        14,
-        3
-      ],
-      [
-        17,
-        4
-      ],
-      [
-        17,
-        8
-      ]
-    ],
+    "animation": "example-3.svg",
     "branches": [
       [
         [
-          10,
-          3
+          37,
+          2
         ],
         [
-          13,
-          4
+          38,
+          9
         ],
         [
-          11,
-          8
+          39,
+          6
         ]
       ],
       [
         [
-          10,
-          8
+          37,
+          6
         ],
         [
-          11,
-          4
+          39,
+          9
         ],
         [
-          13,
-          3
+          38,
+          2
         ]
       ]
     ],
     "frames": [
       [
-        1,
+        4,
         0,
         1,
         9
       ]
     ],
+    "grid": "284000007176200894395400261407000080800000103500800700603702010708001000900500470",
+    "id": "example-3",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
     "labels": [
       [
-        1,
-        1,
-        3
-      ],
-      [
-        1,
-        1,
-        8
-      ],
-      [
-        1,
-        2,
-        4
-      ],
-      [
-        1,
-        2,
-        8
-      ],
-      [
-        1,
         4,
-        3
+        1,
+        2
       ],
       [
-        1,
         4,
-        4
+        1,
+        6
+      ],
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        4,
+        2,
+        9
+      ],
+      [
+        4,
+        3,
+        6
+      ],
+      [
+        4,
+        3,
+        9
       ]
     ],
+    "origin": "Sudoku Let’s Try practice position after forced singles",
     "pattern": {
-      "unit": "row",
-      "unitIndex": 1,
       "cells": [
-        10,
-        11,
-        13
+        37,
+        38,
+        39
       ],
       "digits": [
-        3,
-        4,
-        8
+        2,
+        6,
+        9
       ],
       "eliminations": [
         [
-          14,
-          3
+          40,
+          2
         ],
         [
-          17,
-          4
+          40,
+          6
         ],
         [
-          17,
-          8
+          40,
+          9
+        ],
+        [
+          41,
+          6
+        ],
+        [
+          41,
+          9
+        ],
+        [
+          43,
+          2
         ]
-      ]
+      ],
+      "unit": "row",
+      "unitIndex": 4
     },
-    "origin": "original Sudoku Let’s Try practice puzzle",
-    "sourceFamily": "afc6c3da2870b370",
-    "id": "example-3",
-    "animation": "example-3.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcFAIAAEAkAUgBgAAAAgABgAAAACQAQIAgQYJBDCAAAAAB0IDAAMASACiSIH4",
-    "scenarioSHA256": "551d363e45ba49e88c28cf19feda31d9c7706d52c65a85417be3a2dbf8728a0d",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABKEAAAHF2IAiUOVQAJhQHAACAgAAAEDUAgAcAYDcCAQcIABAAkAUARwDXjtUj",
+    "slug": "naked-triple",
+    "sourceFamily": "8a41f4f9aad5c4b0",
+    "targets": [
+      [
+        40,
+        2
+      ],
+      [
+        40,
+        6
+      ],
+      [
+        40,
+        9
+      ],
+      [
+        41,
+        6
+      ],
+      [
+        41,
+        9
+      ],
+      [
+        43,
+        2
+      ]
+    ],
+    "scenarioSHA256": "fa62f6901deb3a177786b162acd18c422325fcc5e7b49cfd96db876308730155",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -373,11 +428,11 @@
         390,
         844
       ],
-      "harnessSHA256": "97f042bd0d07a1f41326e7a5a7247f5257c8438bafa7737534f61577ab28ecec",
-      "recordingSHA256": "9841ecd5db5b49271e8b215babe4ce6a9b978bd8714d50e681828a7bcaff8211",
-      "traceSHA256": "73da9d4db706213c4c73e5e81da2f4d3f14ef9cb88de9d1da4c23197b3b4069c"
+      "harnessSHA256": "04e62e58791febdf8030afc414b3dd57106a4ccb0273ea2380f037a5c6add7b1",
+      "recordingSHA256": "88c78ce8f07ce33a08500cff311a91df5eef0b182d6d0783b964647602352fda",
+      "traceSHA256": "74eec31262a1f2fdacdadaf01a6b2b6dfcee53bf72d2a5bffabfa4542c40802b"
     },
-    "productionTimelineSHA256": "cc71c0b54b3e32c83f459279f6dbbf370219f46d34a29adbaef5d47a4e791310",
-    "productionRecipeSHA256": "579a4beaeee933371be5ba649e4dcbb37db78c103cf8ee79a3c8ea7aad539131"
+    "productionRecipeSHA256": "351394040d73efff772cf60feffa881c542507c82788a6e5c9020138bbf7b51a",
+    "productionTimelineSHA256": "15ae9cd756ff37ad0d8685b7149b7485de2725c481001cd006973c8497156485"
   }
 ]

@@ -81,4 +81,18 @@ class IntermediateLessons(unittest.TestCase):
   with self.assertRaises(ValueError):lesson.validate_pacing(overlap,timeline['durationMs'],source['handDeparture'],scene)
   late=copy.deepcopy(source['handDeparture']);late['hiddenUs']=timeline['durationMs']*1000+1
   with self.assertRaises(ValueError):lesson.validate_pacing(timeline['actions'],timeline['durationMs'],late,scene)
+ def test_current_naked_triple_keeps_focus_cases_named_forced_moves_and_all_targets(self):
+  fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())['nakedTriple'];packet=json.loads(fixture['source']['lessonExperience']['recipeText']);plan=packet['lessonPlan'];cert=packet['theoremCertificate'];base=json.loads(fixture['sceneText']);lesson=rules._lesson_experience_v5.lesson
+  rules.PROOFS['naked-triple'](cert);lesson.validate_scenario(base,plan,cert)
+  for operation in ['copy','focus','forced','overlay','strike','extra-fill','expectation','highlight']:
+   changed=copy.deepcopy(base)
+   if operation=='copy':next(v for v in changed['steps']if v['op']=='copy')['source']=1
+   if operation=='focus':next(v for v in changed['steps']if v['op']=='place')['choice'][1]=2
+   if operation=='forced':changed['steps'].remove(next(v for v in changed['steps']if v['op']=='forced'))
+   if operation=='overlay':next(v for v in changed['steps']if v['op']=='overlay')['target']=1
+   if operation=='strike':next(v for v in changed['steps']if v['op']=='strike')['slot']=1
+   if operation=='extra-fill':changed['steps'].insert(-1,{'op':'forced','slot':1,'choice':[0,1]})
+   if operation=='expectation':changed['expected']['notes'].pop()
+   if operation=='highlight':changed['highlight']['labels'].pop()
+   with self.subTest(operation=operation),self.assertRaises(ValueError):lesson.validate_scenario(changed,plan,cert)
 if __name__=='__main__':unittest.main()
