@@ -213,4 +213,9 @@ class LockedTripleSuitabilityTests(unittest.TestCase):
    with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_locked_triple_suitable(e)
    self.assertEqual(e,before);self.assertEqual(caught.exception.witness['technique'],method);self.assertTrue(set(map(tuple,caught.exception.witness['matchingTargets']))&a.targets_for(e))
 
+ def test_replacements_preserve_all_dual_house_targets_through_simpler_closure(self):
+  for e in json.loads((HERE/'fixtures/locked_triple_suitability.json').read_bytes())['qualifiedExamples']:
+   before=copy.deepcopy(e);owner.PROOFS['locked-triple'](e);r=a.require_locked_triple_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming']);self.assertEqual(r['checkedRules'],list(a.NAKED_TRIPLE_SIMPLER_RULES))
+
 if __name__=='__main__':unittest.main()

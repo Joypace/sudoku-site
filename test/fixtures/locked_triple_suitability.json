@@ -464,5 +464,473 @@
     "hidden-pair",
     "pointing",
     "pointing"
+  ],
+  "qualifiedExamples": [
+    {
+      "slug": "locked-triple",
+      "grid": "100009003040500900000080040000010000061000200007003105000070300000002070570000482",
+      "pattern": {
+        "unit": "column",
+        "unitIndex": 7,
+        "boxIndex": 5,
+        "cells": [
+          34,
+          43,
+          52
+        ],
+        "digits": [
+          3,
+          6,
+          9
+        ]
+      },
+      "targets": [
+        [
+          7,
+          6
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          33,
+          6
+        ],
+        [
+          35,
+          6
+        ],
+        [
+          35,
+          9
+        ],
+        [
+          44,
+          9
+        ],
+        [
+          61,
+          6
+        ],
+        [
+          61,
+          9
+        ]
+      ],
+      "branches": [
+        [
+          [
+            34,
+            9
+          ],
+          [
+            43,
+            3
+          ],
+          [
+            52,
+            6
+          ]
+        ],
+        [
+          [
+            43,
+            9
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            52,
+            6
+          ]
+        ],
+        [
+          [
+            52,
+            9
+          ],
+          [
+            43,
+            3
+          ],
+          [
+            34,
+            6
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          7,
+          9,
+          1
+        ],
+        [
+          3,
+          6,
+          3,
+          3
+        ]
+      ],
+      "labels": [
+        [
+          3,
+          7,
+          3
+        ],
+        [
+          3,
+          7,
+          6
+        ],
+        [
+          3,
+          7,
+          9
+        ],
+        [
+          4,
+          7,
+          3
+        ],
+        [
+          4,
+          7,
+          9
+        ],
+        [
+          5,
+          7,
+          6
+        ],
+        [
+          5,
+          7,
+          9
+        ]
+      ],
+      "branchCoverage": {
+        "kind": "reserved-triple-focus-placements",
+        "digit": 9,
+        "positions": [
+          34,
+          43,
+          52
+        ]
+      },
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEAAJADBAUAkAAACABAAAAQAABhAAIAAHADEFAABwMAAAACBwVwAASCCNEyCo",
+      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
+      "sourceFamily": "eab2e430bc7c3472",
+      "initialStatus": "dilemma",
+      "initialSingles": 0
+    },
+    {
+      "slug": "locked-triple",
+      "grid": "504000090000008020002013005240705019059000270701092500120000950095000047407009102",
+      "pattern": {
+        "unit": "row",
+        "unitIndex": 0,
+        "boxIndex": 1,
+        "cells": [
+          3,
+          4,
+          5
+        ],
+        "digits": [
+          2,
+          6,
+          7
+        ]
+      },
+      "targets": [
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          21,
+          6
+        ]
+      ],
+      "branches": [
+        [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        [
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        [
+          [
+            5,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          1,
+          9
+        ],
+        [
+          0,
+          3,
+          3,
+          3
+        ]
+      ],
+      "labels": [
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          3,
+          6
+        ],
+        [
+          0,
+          4,
+          2
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          0,
+          5,
+          6
+        ],
+        [
+          0,
+          5,
+          7
+        ]
+      ],
+      "branchCoverage": {
+        "kind": "reserved-triple-focus-placements",
+        "digit": 6,
+        "positions": [
+          3,
+          4,
+          5
+        ]
+      },
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUEAACQAAAIAgACATAFJAcFAZBZAAJwcBCSUAEgAAlQCVAABHQHAJECBIgYU-",
+      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
+      "sourceFamily": "e0ec7fd2354c2e0d",
+      "initialStatus": "dilemma",
+      "initialSingles": 0
+    },
+    {
+      "slug": "locked-triple",
+      "grid": "000630007030080000000240000010060030360090200700324000080050002005010900600070054",
+      "pattern": {
+        "unit": "column",
+        "unitIndex": 3,
+        "boxIndex": 7,
+        "cells": [
+          57,
+          66,
+          75
+        ],
+        "digits": [
+          4,
+          8,
+          9
+        ]
+      },
+      "targets": [
+        [
+          12,
+          9
+        ],
+        [
+          30,
+          8
+        ],
+        [
+          39,
+          8
+        ],
+        [
+          59,
+          9
+        ],
+        [
+          68,
+          8
+        ],
+        [
+          77,
+          8
+        ],
+        [
+          77,
+          9
+        ]
+      ],
+      "branches": [
+        [
+          [
+            66,
+            8
+          ],
+          [
+            57,
+            4
+          ],
+          [
+            75,
+            9
+          ]
+        ],
+        [
+          [
+            75,
+            8
+          ],
+          [
+            66,
+            4
+          ],
+          [
+            57,
+            9
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          3,
+          9,
+          1
+        ],
+        [
+          6,
+          3,
+          3,
+          3
+        ]
+      ],
+      "labels": [
+        [
+          6,
+          3,
+          4
+        ],
+        [
+          6,
+          3,
+          9
+        ],
+        [
+          7,
+          3,
+          4
+        ],
+        [
+          7,
+          3,
+          8
+        ],
+        [
+          8,
+          3,
+          8
+        ],
+        [
+          8,
+          3,
+          9
+        ]
+      ],
+      "branchCoverage": {
+        "kind": "reserved-triple-focus-placements",
+        "digit": 8,
+        "positions": [
+          66,
+          75
+        ]
+      },
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAYwAHAwCAAAAAJAAAAQBgAwNgCQIAcAMkAACABQACAFAQkAYABwBUDEeN0f",
+      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
+      "sourceFamily": "88eac68d7b095659",
+      "initialStatus": "dilemma",
+      "initialSingles": 0
+    }
   ]
 }
