@@ -164,5 +164,25 @@ class SwordfishUnitCoverage(unittest.TestCase):
         e=json.loads((Path(__file__).resolve().parents[1]/'learn/skyscraper/examples.json').read_bytes())[0];e['branchCoverage']={}
         with self.assertRaisesRegex(ValueError,'scoped to Swordfish'):p.validate_pattern('skyscraper',e)
 
+class HiddenTripleFocusCoverage(unittest.TestCase):
+    def examples(self):
+        return json.loads((Path(__file__).parent/'fixtures/hidden_triple_suitability.json').read_bytes())['qualifiedExamples']
+    def test_all_reserved_focus_places_with_forced_only_tails(self):
+        self.assertEqual([len(e['branches'])for e in self.examples()],[3,3,2])
+        for e in self.examples():
+            before=copy.deepcopy(e);p.validate_pattern('hidden-triple',e);self.assertEqual(e,before)
+    def test_missing_case_wrong_digit_second_guess_and_trimmed_targets_reject(self):
+        for e in self.examples():
+            for change in ['case','first','second','target','position-type','coverage-type','extra-fill']:
+                bad=copy.deepcopy(e)
+                if change=='case':bad['branches'].pop()
+                if change=='first':bad['branches'][0][0][1]=next(d for d in e['pattern']['digits']if d!=e['branchCoverage']['digit'])
+                if change=='second':bad['branches'][0][1]=bad['branches'][1][0]
+                if change=='target':bad['targets'].pop()
+                if change=='position-type':bad['branchCoverage']['positions'][0]=float(bad['branchCoverage']['positions'][0])
+                if change=='coverage-type':bad['branchCoverage']['digit']=True
+                if change=='extra-fill':bad['branches'][0].append([0,1])
+                with self.subTest(change=change),self.assertRaises(ValueError):p.validate_pattern('hidden-triple',bad)
+
 if __name__ == '__main__':
     unittest.main()

@@ -128,6 +128,39 @@ def _branches(e, grid, cs, targets):
 
 
 
+def _hidden_triple_focus_branches(e, grid, cs, targets):
+    p = e['pattern']; cells = _cells(p['cells'], 3); digits = _digits(p['digits'], 3)
+    cover = e['branchCoverage']
+    _require(type(cover) is dict and set(cover) == {'kind', 'digit', 'positions'},
+             'Exact hidden triple focus cover required')
+    digit = _integer(cover['digit'], 10, 'focus digit', 1)
+    places = sorted(_live(cs, _unit(p), digit))
+    _require(cover['kind'] == 'hidden-triple-unit-focus-placements' and digit in digits
+             and 2 <= len(places) <= 3 and set(places) <= set(cells)
+             and type(cover['positions']) is list
+             and all(type(i) is int for i in cover['positions'])
+             and cover['positions'] == places, 'Every original hidden focus place required')
+    branches = e['branches']
+    _require(type(branches) is list and len(branches) == len(places)
+             and all(type(b) is list and 1 <= len(b) <= 3 for b in branches),
+             'Every hidden focus place needs one bounded branch')
+    _require([_choice(b[0]) for b in branches] == [(i, digit) for i in places],
+             'Every copy must FIRST fill the reserved focus digit')
+    for branch in branches:
+        state = grid.copy(); current = cs; filled = set()
+        for n, raw in enumerate(branch):
+            i, d = _choice(raw)
+            _require(i in cells and d in digits and i not in filled
+                     and d in current.get(i, ()), 'Available named hidden triple fill required')
+            if n:
+                _require((i, d) in _forced(state, current), 'Only first hidden fill may be a guess')
+                _require(not all(state[j] != v and v not in current.get(j, ())
+                                 for j, v in targets), 'No post-goal hidden fill allowed')
+            filled.add(i); state[i] = d; current = _candidates(state); _consistent(state, current)
+        _require(all(state[i] != d and d not in current.get(i, ()) for i, d in targets),
+                 'Every hidden triple target must be excluded in every focus case')
+
+
 def _fish_unit_branches(e,grid,cs,targets):
     """Explicit new Swordfish cover: every focus position in one named base."""
     p=e['pattern'];cover=e['branchCoverage']
@@ -392,8 +425,10 @@ def validate_pattern(slug, e):
         _appearance(e['frames'], frames, 4, 'Reveal frames')
         _appearance(e['labels'], labels, 3, 'Reveal labels')
         if 'branchCoverage'in e:
-            _require(slug=='swordfish','Explicit fish coverage is scoped to Swordfish')
-            _fish_unit_branches(e,grid,cs,targets)
+            if slug=='hidden-triple':_hidden_triple_focus_branches(e,grid,cs,targets)
+            else:
+                _require(slug=='swordfish','Explicit fish coverage is scoped to Swordfish')
+                _fish_unit_branches(e,grid,cs,targets)
         else:_branches(e, grid, cs, targets)
     except (KeyError, TypeError, IndexError, AttributeError) as error:
         raise ValueError('Malformed intermediate pattern fixture') from error

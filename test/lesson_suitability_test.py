@@ -218,4 +218,16 @@ class LockedTripleSuitabilityTests(unittest.TestCase):
    before=copy.deepcopy(e);owner.PROOFS['locked-triple'](e);r=a.require_locked_triple_suitable(e)
    self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming']);self.assertEqual(r['checkedRules'],list(a.NAKED_TRIPLE_SIMPLER_RULES))
 
+class HiddenTripleSuitabilityTests(unittest.TestCase):
+ def test_old_examples_with_simpler_target_exclusions_are_rejected(self):
+  f=json.loads((HERE/'fixtures/hidden_triple_suitability.json').read_bytes())
+  for e,method in zip(f['legacyExamples'],f['expectedShortcutMethods']):
+   owner.PROOFS['hidden-triple'](e);before=copy.deepcopy(e)
+   with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_hidden_triple_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(caught.exception.witness['technique'],method);self.assertTrue(set(map(tuple,caught.exception.witness['matchingTargets']))&a.targets_for(e))
+ def test_all_new_hidden_targets_survive_eight_method_closure(self):
+  for e in json.loads((HERE/'fixtures/hidden_triple_suitability.json').read_bytes())['qualifiedExamples']:
+   before=copy.deepcopy(e);owner.PROOFS['hidden-triple'](e);r=a.require_hidden_triple_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
+
 if __name__=='__main__':unittest.main()
