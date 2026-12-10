@@ -44,4 +44,18 @@ class LockedTriple(unittest.TestCase):
     if change=='alias-position':bad['branchCoverage']['positions'][0]=float(bad['branchCoverage']['positions'][0])
     if change=='coverage-digit':bad['branchCoverage']['digit']=True
     with self.subTest(change=change),self.assertRaises(ValueError):p.PROOFS['locked-triple'](bad)
+ def test_current_locked_triple_keeps_focus_cases_named_forced_moves_and_all_targets(self):
+  fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())['lockedTriple'];packet=json.loads(fixture['source']['lessonExperience']['recipeText']);plan=packet['lessonPlan'];cert=packet['theoremCertificate'];base=json.loads(fixture['sceneText']);lesson=p._lesson_experience_v5.lesson
+  p.PROOFS['locked-triple'](cert);lesson.validate_scenario(base,plan,cert)
+  for operation in ['copy','focus','forced','overlay','strike','extra-fill','expectation','highlight']:
+   changed=copy.deepcopy(base)
+   if operation=='copy':next(v for v in changed['steps']if v['op']=='copy')['source']=1
+   if operation=='focus':next(v for v in changed['steps']if v['op']=='place')['choice'][1]=2
+   if operation=='forced':changed['steps'].remove(next(v for v in changed['steps']if v['op']=='forced'))
+   if operation=='overlay':next(v for v in changed['steps']if v['op']=='overlay')['target']=1
+   if operation=='strike':next(v for v in changed['steps']if v['op']=='strike')['slot']=1
+   if operation=='extra-fill':changed['steps'].insert(-1,{'op':'forced','slot':1,'choice':[0,1]})
+   if operation=='expectation':changed['expected']['notes'].pop()
+   if operation=='highlight':changed['highlight']['labels'].pop()
+   with self.subTest(operation=operation),self.assertRaises(ValueError):lesson.validate_scenario(changed,plan,cert)
 if __name__=='__main__':unittest.main()

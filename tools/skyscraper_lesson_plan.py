@@ -176,9 +176,34 @@ def _validate_naked_triple(example,plan,cs):
     return highlight
 
 
+def _validate_locked_triple(example,plan,cs):
+    require(type(plan)is dict and set(plan)=={'schema','profile','focusDigit','highlight','demonstrationBranches','coverage'},'Exact lessonPlan schema required')
+    integer(plan['schema'],1,1);require(plan['profile']=='locked-triple','Trusted profile differs')
+    p=example['pattern'];cells=sorted(p['cells']);digits=sorted(p['digits']);focus=plan['focusDigit'];integer(focus,1,9)
+    require(focus in digits and any(d==focus for i,d in example['targets']),'Conclusion focus digit required')
+    highlight={'frames':example['frames'],'labels':sorted([[i//9,i%9,d]for i in cells for d in cs[i]])}
+    require(same(plan['highlight'],highlight),'Exact complete triple unit and note highlight required')
+    positions=[i for i in cells if focus in cs[i]]
+    cover={'kind':'reserved-triple-focus-placements','unit':p['unit'],'unitIndex':p['unitIndex'],'boxIndex':p['boxIndex'],'cells':cells,'digits':digits,'focusDigit':focus,'positions':positions}
+    require(same(plan['coverage'],cover),'Complete reserved focus-placement cover required')
+    branches=plan['demonstrationBranches'];require(type(branches)is list and len(branches)==len(positions),'Every focus placement required')
+    required={d for i,d in example['targets']}
+    for start,b in zip(positions,branches):
+        require(type(b)is list and 1<=len(b)<=3,'One focus and at most two named forced moves required')
+        filled=set();used=set()
+        for n,q in enumerate(b):
+            require(type(q)is list and len(q)==2,'Typed triple choice required');i,d=q;integer(i,0,80);integer(d,1,9)
+            require(i in cells and d in digits and i not in filled and d not in used,'Distinct subset cells/digits required')
+            require(not required<=used,'No post-goal fill allowed')
+            if n==0:require(same(q,[start,focus]),'Actual FIRST fill must be focus placement')
+            filled.add(i);used.add(d)
+        require(required<=used,'All original target digits must be excluded')
+    return highlight
+
+
 def validate_plan(example, plan, *, proof, position):
     # Only explicitly implemented lesson profiles are admitted.
-    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple'), 'Unsupported technique profile')
+    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple','locked-triple'), 'Unsupported technique profile')
     proof(profile, example)
     grid, units, cs = position(example)
     require(type(plan) is dict and set(plan) == {
@@ -192,6 +217,7 @@ def validate_plan(example, plan, *, proof, position):
     if profile=='naked-pair': return _validate_naked_pair(example,plan,cs)
     if profile=='locked-pair': return _validate_locked_pair(example,plan,cs)
     if profile=='naked-triple': return _validate_naked_triple(example,plan,cs)
+    if profile=='locked-triple': return _validate_locked_triple(example,plan,cs)
     if profile=='x-wing': return _validate_x_wing(example,plan,cs)
     p = example['pattern']; d = p['digit']; integer(d, 1, 9)
     require(type(plan['focusDigit']) is int and plan['focusDigit'] == d, 'Technique conclusion digit required')
@@ -247,7 +273,7 @@ def validate_lesson_document(document, certificate_bytes, *, proof, position, sh
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v5' and
-            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple'), 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple','locked-triple'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL']:

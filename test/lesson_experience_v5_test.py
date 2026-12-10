@@ -399,4 +399,33 @@ class NakedTripleActualV5Tests(unittest.TestCase):
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='naked-triple')
 
 
+class LockedTriplePlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_three_cell_reservation_and_all_focus_positions_keep_full_targets(self):
+        for row,length in zip(fixture()['lockedTriplePlans'],[3,3,3]):
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan']
+            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['highlight']['frames'],e['frames']);self.assertEqual(p['highlight']['labels'],e['labels']);self.assertEqual([b[0][0]for b in p['demonstrationBranches']],p['coverage']['positions']);self.assertTrue(all(len(b)==length and b[0][1]==p['focusDigit']for b in p['demonstrationBranches']))
+    def test_missing_case_target_or_note_and_post_goal_fill_reject(self):
+        for row in fixture()['lockedTriplePlans']:
+            outside=next(d for d in range(1,10)if d not in row['example']['pattern']['digits'])
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['positions'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+        row=copy.deepcopy(fixture()['lockedTriplePlans'][0]);row['plan']['demonstrationBranches'][0].append([0,1])
+        with self.assertRaises(ValueError):self.admit(row)
+
+
+class LockedTripleActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_dual_house_triple_has_three_focus_first_copies(self):
+        f=fixture()['lockedTriple'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='locked-triple');self.assertEqual(f,before)
+        self.assertEqual(packet['lessonPlan']['coverage']['boxIndex'],5);self.assertEqual(len(packet['lessonPlan']['demonstrationBranches']),3);self.assertTrue(all(b[0][1]==9 for b in packet['lessonPlan']['demonstrationBranches']))
+
+    def test_actual_triple_cannot_drop_a_focus_case_after_reanchoring(self):
+        f=fixture()['lockedTriple'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop();packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='locked-triple')
+
+
 if __name__ == '__main__': unittest.main()
