@@ -179,6 +179,12 @@ def require_naked_triple_suitable(example):
  return _require_suitable(example,NAKED_TRIPLE_SIMPLER_RULES,'Naked Triple: all eight preceding single, locked-candidate and pair methods plus repeated closure',lambda grid,cs:deductions(grid,cs,5))
 
 
+def require_locked_triple_suitable(example):
+ # A Locked Triple combines the same three-cell subset across its line and box.
+ # House-specific Naked Triples are the same technique, not a lower-level rule.
+ return _require_suitable(example,NAKED_TRIPLE_SIMPLER_RULES,'Locked Triple: all eight preceding single, locked-candidate and pair methods in both houses plus repeated closure',lambda grid,cs:deductions(grid,cs,5))
+
+
 X_WING_SIMPLER_RULES=tuple(name for name in SKYSCRAPER_SIMPLER_RULES if name!='x-wing')
 
 def require_x_wing_suitable(example):

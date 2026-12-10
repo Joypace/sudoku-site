@@ -205,4 +205,12 @@ class NakedTripleSuitabilityTests(unittest.TestCase):
    with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_naked_triple_suitable(e)
    self.assertEqual(e,before);self.assertEqual(caught.exception.witness['technique'],'pointing');self.assertTrue(set(map(tuple,caught.exception.witness['matchingTargets']))&set(map(tuple,e['targets'])))
 
+class LockedTripleSuitabilityTests(unittest.TestCase):
+ def test_complete_old_examples_reject_even_one_simpler_same_target(self):
+  f=json.loads((HERE/'fixtures/locked_triple_suitability.json').read_bytes())
+  for e,method in zip(f['legacyExamples'],f['expectedShortcutMethods']):
+   before=copy.deepcopy(e);owner.PROOFS['locked-triple'](e)
+   with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_locked_triple_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(caught.exception.witness['technique'],method);self.assertTrue(set(map(tuple,caught.exception.witness['matchingTargets']))&a.targets_for(e))
+
 if __name__=='__main__':unittest.main()
