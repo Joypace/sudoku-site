@@ -1,109 +1,168 @@
 [
   {
-    "slug": "hidden-triple",
-    "grid": "158697432247135060936004050580906070473002010690070500824060095769008000315009080",
-    "targets": [
-      [
-        48,
-        8
+    "branchCoverage": {
+      "digit": 8,
+      "kind": "hidden-triple-unit-focus-placements",
+      "positions": [
+        27,
+        28,
+        37
       ]
-    ],
+    },
     "branches": [
       [
         [
-          50,
-          1
+          27,
+          8
         ],
         [
-          31,
+          28,
+          7
+        ],
+        [
+          37,
           4
-        ],
-        [
-          48,
-          3
         ]
       ],
       [
         [
-          50,
-          3
+          28,
+          8
         ],
         [
-          31,
-          1
+          27,
+          7
         ],
         [
-          48,
+          37,
           4
+        ]
+      ],
+      [
+        [
+          37,
+          8
+        ],
+        [
+          28,
+          4
+        ],
+        [
+          27,
+          7
         ]
       ]
     ],
     "frames": [
       [
         3,
-        3,
+        0,
         3,
         3
       ]
     ],
+    "grid": "090835426028700015050100000003509260900000070000470080034000000009048100000000042",
+    "id": "example-1",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
     "labels": [
       [
         3,
-        4,
-        1
-      ],
-      [
-        3,
-        4,
+        0,
         4
       ],
       [
-        5,
         3,
-        3
+        0,
+        7
       ],
       [
-        5,
         3,
+        0,
+        8
+      ],
+      [
+        3,
+        1,
         4
       ],
       [
-        5,
-        5,
-        1
+        3,
+        1,
+        7
       ],
       [
-        5,
-        5,
-        3
+        3,
+        1,
+        8
+      ],
+      [
+        4,
+        1,
+        4
+      ],
+      [
+        4,
+        1,
+        8
       ]
     ],
+    "origin": "Sudoku Let’s Try practice position after forced singles",
     "pattern": {
-      "unit": "box",
-      "unitIndex": 4,
       "cells": [
-        31,
-        48,
-        50
+        27,
+        28,
+        37
       ],
       "digits": [
-        1,
-        3,
-        4
+        4,
+        7,
+        8
       ],
       "eliminations": [
         [
-          48,
-          8
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          37,
+          6
         ]
-      ]
+      ],
+      "unit": "box",
+      "unitIndex": 3
     },
-    "origin": "original generated unique Dilemma practice puzzle",
-    "sourceFamily": "cdb39890355d567f",
-    "id": "example-1",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABCQg1QmAocAAVBQEAAAADUJJgkAAABwAARwCAA0AAAAAJBIEAAAAABCAZunAB",
+    "slug": "hidden-triple",
+    "sourceFamily": "231de5e504e76c67",
+    "targets": [
+      [
+        27,
+        1
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        37,
+        1
+      ],
+      [
+        37,
+        6
+      ]
+    ],
     "animation": "example-1.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABFYaXQyJHE1Bgk2AEBQWAkGBwRzACAQaQBwUAgkBgCVdpAIAAMVAJCADW2YHe",
-    "scenarioSHA256": "ac4cfda30b7b58b0016750827ee9bd8dfbe7232a53fcd8f9d099de71d375e878",
+    "scenarioSHA256": "0284b0796bfcc77c1d54d75db95d4a25e8d3808f5ffc7e6d46af7c4935cd5e4b",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -111,253 +170,325 @@
         390,
         844
       ],
-      "harnessSHA256": "303c9b2fec5592caf4a76ba7ecedb515b21be3f2251b17e42f70c606bdf98afd",
-      "recordingSHA256": "c11834bf9f75114428b1c3eb3cc8439f25b2e07dd948eb0353c7c777fd94cb36",
-      "traceSHA256": "793be1b5acb9a3ec6acd4245dd330b484ec65f7e747593576324cbd21afe0efb"
+      "harnessSHA256": "d0c2222fd366cd09069e95ea3142d3cadad2ecd5f2622f4c8e25ba9aaad46b1b",
+      "recordingSHA256": "6480f0a1752dfd2941c3952a7f41c8661e4ce317ea72c873fa46403e2a90668c",
+      "traceSHA256": "2dfbfb46138f655f9724a9e3d79dc3c39fd2004794204d7fa276d20e21404633"
     },
-    "productionTimelineSHA256": "cf02001257a499b45d5abe71c5f2553cd3c6e4535358179018b77c8f48adbfba",
-    "productionRecipeSHA256": "992101d3058f53f1513c7255becfd377ab1100f38481ca91d602597ce86b2bd2"
+    "productionRecipeSHA256": "eb9e40ebd9e3c77ac5060a2522828688f05665275c630a5ad567c4bc77b41814",
+    "productionTimelineSHA256": "7c2234675e24385c83ad379d03b0748af8e2542184beefae5685214539d1003a"
   },
   {
+    "branchCoverage": {
+      "digit": 9,
+      "kind": "hidden-triple-unit-focus-placements",
+      "positions": [
+        72,
+        75,
+        77
+      ]
+    },
+    "branches": [
+      [
+        [
+          72,
+          9
+        ],
+        [
+          75,
+          7
+        ],
+        [
+          77,
+          8
+        ]
+      ],
+      [
+        [
+          75,
+          9
+        ],
+        [
+          72,
+          7
+        ],
+        [
+          77,
+          8
+        ]
+      ],
+      [
+        [
+          77,
+          9
+        ],
+        [
+          72,
+          8
+        ],
+        [
+          75,
+          7
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        8,
+        0,
+        1,
+        9
+      ]
+    ],
+    "grid": "000890003000042089589317426003270004070004001090050072620000097000060208001020005",
+    "id": "example-2",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
+    "labels": [
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        9
+      ],
+      [
+        8,
+        3,
+        7
+      ],
+      [
+        8,
+        3,
+        9
+      ],
+      [
+        8,
+        5,
+        8
+      ],
+      [
+        8,
+        5,
+        9
+      ]
+    ],
+    "origin": "Sudoku Let’s Try practice position after forced singles",
+    "pattern": {
+      "cells": [
+        72,
+        75,
+        77
+      ],
+      "digits": [
+        7,
+        8,
+        9
+      ],
+      "eliminations": [
+        [
+          72,
+          3
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          75,
+          4
+        ],
+        [
+          77,
+          3
+        ]
+      ],
+      "unit": "row",
+      "unitIndex": 8
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAiQADAABCCJWJMXQmADJwAEBwAEABCQBQByYgAACXAABgIIABAgAFAGnFYG",
     "slug": "hidden-triple",
-    "grid": "090004600060980230000000900005109002000700009902008040710806425804000796020407003",
+    "sourceFamily": "a40a95909fd7af33",
     "targets": [
+      [
+        72,
+        3
+      ],
+      [
+        72,
+        4
+      ],
+      [
+        75,
+        4
+      ],
+      [
+        77,
+        3
+      ]
+    ],
+    "animation": "example-2.svg",
+    "scenarioSHA256": "f7f606e566eff3f3f1fe14d9c075f2db217680ef1babb4994399be812ad70166",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "7863a89c9a8e42491fdb000c3003e150c71b8086195f44ce87edd69c953c8b37",
+      "recordingSHA256": "5b8261fa88cac6aa7ace383a2493ea2defdb4a1e78976c48ebebd90def168e7e",
+      "traceSHA256": "712522b2c2269c998ec15de46862aba03870b80b4d86e6bac89d1ac8a504967b"
+    },
+    "productionRecipeSHA256": "8061990de0d569c6f946f7bcec8a932ed93bf45b480ebc400c4cffb368aa4a01",
+    "productionTimelineSHA256": "5cf942b6e5d2d2f1562715ad1e51253248b2cfef33b47afaff0ddc64eb0df7de"
+  },
+  {
+    "branchCoverage": {
+      "digit": 4,
+      "kind": "hidden-triple-unit-focus-placements",
+      "positions": [
+        4,
+        76
+      ]
+    },
+    "branches": [
+      [
+        [
+          4,
+          4
+        ],
+        [
+          22,
+          8
+        ],
+        [
+          76,
+          7
+        ]
+      ],
+      [
+        [
+          76,
+          4
+        ],
+        [
+          22,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        9,
+        1
+      ]
+    ],
+    "grid": "907000036060039700432600000216854379000700400004000050640300007000068520020900000",
+    "id": "example-3",
+    "initialSingles": 0,
+    "initialStatus": "dilemma",
+    "labels": [
+      [
+        0,
+        4,
+        4
+      ],
+      [
+        0,
+        4,
+        8
+      ],
+      [
+        2,
+        4,
+        7
+      ],
+      [
+        2,
+        4,
+        8
+      ],
+      [
+        8,
+        4,
+        4
+      ],
+      [
+        8,
+        4,
+        7
+      ]
+    ],
+    "origin": "Sudoku Let’s Try practice position after forced singles",
+    "pattern": {
+      "cells": [
+        4,
+        22,
+        76
+      ],
+      "digits": [
+        4,
+        7,
+        8
+      ],
+      "eliminations": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          76,
+          1
+        ]
+      ],
+      "unit": "column",
+      "unitIndex": 4
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABkHAAA2BgA5cAQyYAAAIWhUN5AAcAQAAEAABQZAMAAHAABoUgAgkAAADsOhTH",
+    "slug": "hidden-triple",
+    "sourceFamily": "dca8a1952dd1e8ee",
+    "targets": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        22,
+        1
+      ],
       [
         76,
         1
       ]
     ],
-    "branches": [
-      [
-        [
-          74,
-          6
-        ],
-        [
-          72,
-          5
-        ],
-        [
-          76,
-          9
-        ]
-      ],
-      [
-        [
-          74,
-          9
-        ],
-        [
-          72,
-          6
-        ],
-        [
-          76,
-          5
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        8,
-        0,
-        1,
-        9
-      ]
-    ],
-    "labels": [
-      [
-        8,
-        0,
-        5
-      ],
-      [
-        8,
-        0,
-        6
-      ],
-      [
-        8,
-        2,
-        6
-      ],
-      [
-        8,
-        2,
-        9
-      ],
-      [
-        8,
-        4,
-        5
-      ],
-      [
-        8,
-        4,
-        9
-      ]
-    ],
-    "pattern": {
-      "unit": "row",
-      "unitIndex": 8,
-      "cells": [
-        72,
-        74,
-        76
-      ],
-      "digits": [
-        5,
-        6,
-        9
-      ],
-      "eliminations": [
-        [
-          76,
-          1
-        ]
-      ]
-    },
-    "origin": "original generated unique Dilemma practice puzzle",
-    "sourceFamily": "9ec6be69169ddd02",
-    "id": "example-2",
-    "animation": "example-2.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABCQAEYABgmAIwAAAAkAAFEJACAAcAAJkCAIBAcQgGQlgEAAeWAgQHADA8Xy4z",
-    "scenarioSHA256": "240cca1573a03200871ff180b965f4dc8cd4a5189fe5546a6e7b8e2b7f6fd62c",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "131ba0f05bab16e2c327ac3a91ff38884542eacf9b57fac8e17fcba7787241c5",
-      "recordingSHA256": "ad30d0d2745c9236f91017c482577419917f06f59107d456eef17cde14439ab9",
-      "traceSHA256": "61de3052578b1cceebe7f78f1b6b5f1031f00d0dd8a95208938f72370bb640de"
-    },
-    "productionTimelineSHA256": "540921764f59db95e77d7d9118bc83c038bc6eb6c8f4673ba30520ff989aa03b",
-    "productionRecipeSHA256": "1233fa8ec6d45d5a5e15fa38b018ea51d79c0993c56bb5928f2508ce4dc134dc"
-  },
-  {
-    "slug": "hidden-triple",
-    "grid": "000013092019806543300049017830954001000007005005002904000435128540000009003090456",
-    "targets": [
-      [
-        33,
-        6
-      ],
-      [
-        42,
-        6
-      ],
-      [
-        42,
-        8
-      ]
-    ],
-    "branches": [
-      [
-        [
-          69,
-          3
-        ],
-        [
-          33,
-          7
-        ],
-        [
-          42,
-          2
-        ]
-      ],
-      [
-        [
-          69,
-          7
-        ],
-        [
-          42,
-          3
-        ],
-        [
-          33,
-          2
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        0,
-        6,
-        9,
-        1
-      ]
-    ],
-    "labels": [
-      [
-        3,
-        6,
-        2
-      ],
-      [
-        3,
-        6,
-        7
-      ],
-      [
-        4,
-        6,
-        2
-      ],
-      [
-        4,
-        6,
-        3
-      ],
-      [
-        7,
-        6,
-        3
-      ],
-      [
-        7,
-        6,
-        7
-      ]
-    ],
-    "pattern": {
-      "unit": "column",
-      "unitIndex": 6,
-      "cells": [
-        33,
-        42,
-        69
-      ],
-      "digits": [
-        2,
-        3,
-        7
-      ],
-      "eliminations": [
-        [
-          33,
-          6
-        ],
-        [
-          42,
-          6
-        ],
-        [
-          42,
-          8
-        ]
-      ]
-    },
-    "origin": "original generated unique Dilemma practice puzzle",
-    "sourceFamily": "e28811213406f6af",
-    "id": "example-3",
     "animation": "example-3.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAATCSAZgGVDMABJAXgwlUABAAAHAFAFACkEAAQ1EoVAAAAJADCQRWB6wzD2",
-    "scenarioSHA256": "a56b99645419eaec874b70aff84625bf7bedddd0c0cf262dc2564a806989421f",
+    "scenarioSHA256": "b32a1c19fa8c20e0e96bd18249937081394cdcff7506b7874bc89d4b1ad301c9",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -365,11 +496,11 @@
         390,
         844
       ],
-      "harnessSHA256": "dcd1265fdee5183e8e47d14d7459b1b5d67b06413ea2c0af0e3ceebb8d362229",
-      "recordingSHA256": "0d3c3337f732531a64b535df63862ce0fa08b2b55e68ab71e3877905418e152e",
-      "traceSHA256": "ee3e84fb0fb9632db0c5e55e909d588d4dad208f0dc059d5e2b9c7a34c0e7fa8"
+      "harnessSHA256": "3f19e497902ddc32ffbdd7f0c237cdb99b559452c3d50b969a84af1b33065cfd",
+      "recordingSHA256": "f540d2c9e16d2b5a603619e9bd95403cb51af65a35cd55981ef012cf812b7246",
+      "traceSHA256": "619145314d42ffbc47f7a5fff7ae06466a655a42a1d374ee282453d691d002dd"
     },
-    "productionTimelineSHA256": "3e6d9c20c8f2423cd6ce90f4b867214e5f443196c72361473edf4a1ce668282f",
-    "productionRecipeSHA256": "e98373a1a023d8ae2e5ace2b591b4b00cb1729a03827bbd3f76c88e2cd5df1b4"
+    "productionRecipeSHA256": "c0d58278fbd28be722e16bb5755957895197162e42f8f9c1f9daabce2eb4e817",
+    "productionTimelineSHA256": "0f7e5022c67547a62dce240f51bba353cb8eea60186fe57f93735f27140120ba"
   }
 ]

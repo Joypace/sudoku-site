@@ -206,6 +206,7 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='two-string-kite':_lesson_suitability.require_kite_suitable(example)
   if example.get('slug')=='naked-pair':_lesson_suitability.require_naked_pair_suitable(example)
   if example.get('slug')=='hidden-pair':_lesson_suitability.require_hidden_pair_suitable(example)
+  if example.get('slug')=='hidden-triple':_lesson_suitability.require_hidden_triple_suitable(example)
   if example.get('slug')=='locked-triple':_lesson_suitability.require_locked_triple_suitable(example)
   if example.get('slug')=='naked-triple':_lesson_suitability.require_naked_triple_suitable(example)
   if example.get('slug')=='locked-pair':_lesson_suitability.require_locked_pair_suitable(example)

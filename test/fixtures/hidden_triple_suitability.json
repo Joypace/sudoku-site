@@ -381,108 +381,15 @@
   ],
   "qualifiedExamples": [
     {
-      "slug": "hidden-triple",
-      "grid": "090835426028700015050100000003509260900000070000470080034000000009048100000000042",
-      "pattern": {
-        "unit": "box",
-        "unitIndex": 3,
-        "cells": [
+      "branchCoverage": {
+        "digit": 8,
+        "kind": "hidden-triple-unit-focus-placements",
+        "positions": [
           27,
           28,
           37
-        ],
-        "digits": [
-          4,
-          7,
-          8
-        ],
-        "eliminations": [
-          [
-            27,
-            1
-          ],
-          [
-            28,
-            1
-          ],
-          [
-            37,
-            1
-          ],
-          [
-            37,
-            6
-          ]
         ]
       },
-      "targets": [
-        [
-          27,
-          1
-        ],
-        [
-          28,
-          1
-        ],
-        [
-          37,
-          1
-        ],
-        [
-          37,
-          6
-        ]
-      ],
-      "frames": [
-        [
-          3,
-          0,
-          3,
-          3
-        ]
-      ],
-      "labels": [
-        [
-          3,
-          0,
-          4
-        ],
-        [
-          3,
-          0,
-          7
-        ],
-        [
-          3,
-          0,
-          8
-        ],
-        [
-          3,
-          1,
-          4
-        ],
-        [
-          3,
-          1,
-          7
-        ],
-        [
-          3,
-          1,
-          8
-        ],
-        [
-          4,
-          1,
-          4
-        ],
-        [
-          4,
-          1,
-          8
-        ]
-      ],
       "branches": [
         [
           [
@@ -527,192 +434,358 @@
           ]
         ]
       ],
-      "branchCoverage": {
-        "kind": "hidden-triple-unit-focus-placements",
-        "digit": 8,
-        "positions": [
+      "frames": [
+        [
+          3,
+          0,
+          3,
+          3
+        ]
+      ],
+      "grid": "090835426028700015050100000003509260900000070000470080034000000009048100000000042",
+      "id": "example-1",
+      "initialSingles": 0,
+      "initialStatus": "dilemma",
+      "labels": [
+        [
+          3,
+          0,
+          4
+        ],
+        [
+          3,
+          0,
+          7
+        ],
+        [
+          3,
+          0,
+          8
+        ],
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          1,
+          7
+        ],
+        [
+          3,
+          1,
+          8
+        ],
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          4,
+          1,
+          8
+        ]
+      ],
+      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
+      "pattern": {
+        "cells": [
           27,
           28,
           37
-        ]
+        ],
+        "digits": [
+          4,
+          7,
+          8
+        ],
+        "eliminations": [
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            37,
+            6
+          ]
+        ],
+        "unit": "box",
+        "unitIndex": 3
       },
       "shareURL": "https://sudoku.joypace.com/share/?p=U1ABCQg1QmAocAAVBQEAAAADUJJgkAAABwAARwCAA0AAAAAJBIEAAAAABCAZunAB",
-      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
-      "sourceFamily": "231de5e504e76c67",
-      "initialStatus": "dilemma",
-      "initialSingles": 0
-    },
-    {
       "slug": "hidden-triple",
-      "grid": "192748000367200841854163279781000000039000018005081000008004136503816092016000580",
-      "pattern": {
-        "unit": "row",
-        "unitIndex": 5,
-        "cells": [
-          48,
-          51,
-          53
-        ],
-        "digits": [
-          3,
-          7,
-          9
-        ],
-        "eliminations": [
-          [
-            48,
-            4
-          ],
-          [
-            48,
-            6
-          ],
-          [
-            51,
-            4
-          ],
-          [
-            51,
-            6
-          ],
-          [
-            53,
-            4
-          ]
-        ]
-      },
+      "sourceFamily": "231de5e504e76c67",
       "targets": [
         [
-          48,
-          4
+          27,
+          1
         ],
         [
-          48,
+          28,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          37,
           6
+        ]
+      ]
+    },
+    {
+      "branchCoverage": {
+        "digit": 9,
+        "kind": "hidden-triple-unit-focus-placements",
+        "positions": [
+          72,
+          75,
+          77
+        ]
+      },
+      "branches": [
+        [
+          [
+            72,
+            9
+          ],
+          [
+            75,
+            7
+          ],
+          [
+            77,
+            8
+          ]
         ],
         [
-          51,
-          4
+          [
+            75,
+            9
+          ],
+          [
+            72,
+            7
+          ],
+          [
+            77,
+            8
+          ]
         ],
         [
-          51,
-          6
-        ],
-        [
-          53,
-          4
+          [
+            77,
+            9
+          ],
+          [
+            72,
+            8
+          ],
+          [
+            75,
+            7
+          ]
         ]
       ],
       "frames": [
         [
-          5,
+          8,
           0,
           1,
           9
         ]
       ],
+      "grid": "000890003000042089589317426003270004070004001090050072620000097000060208001020005",
+      "id": "example-2",
+      "initialSingles": 0,
+      "initialStatus": "dilemma",
       "labels": [
         [
-          5,
-          3,
-          3
+          8,
+          0,
+          7
         ],
         [
-          5,
+          8,
+          0,
+          8
+        ],
+        [
+          8,
+          0,
+          9
+        ],
+        [
+          8,
+          3,
+          7
+        ],
+        [
+          8,
           3,
           9
         ],
         [
+          8,
           5,
-          6,
-          3
+          8
         ],
         [
+          8,
           5,
-          6,
-          7
-        ],
-        [
-          5,
-          6,
           9
-        ],
-        [
-          5,
-          8,
-          3
-        ],
-        [
-          5,
-          8,
-          7
         ]
       ],
+      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
+      "pattern": {
+        "cells": [
+          72,
+          75,
+          77
+        ],
+        "digits": [
+          7,
+          8,
+          9
+        ],
+        "eliminations": [
+          [
+            72,
+            3
+          ],
+          [
+            72,
+            4
+          ],
+          [
+            75,
+            4
+          ],
+          [
+            77,
+            3
+          ]
+        ],
+        "unit": "row",
+        "unitIndex": 8
+      },
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAiQADAABCCJWJMXQmADJwAEBwAEABCQBQByYgAACXAABgIIABAgAFAGnFYG",
+      "slug": "hidden-triple",
+      "sourceFamily": "a40a95909fd7af33",
+      "targets": [
+        [
+          72,
+          3
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          75,
+          4
+        ],
+        [
+          77,
+          3
+        ]
+      ]
+    },
+    {
+      "branchCoverage": {
+        "digit": 4,
+        "kind": "hidden-triple-unit-focus-placements",
+        "positions": [
+          4,
+          76
+        ]
+      },
       "branches": [
         [
           [
-            48,
-            3
+            4,
+            4
           ],
           [
-            51,
-            9
+            22,
+            8
           ],
           [
-            53,
+            76,
             7
           ]
         ],
         [
           [
-            51,
-            3
+            76,
+            4
           ],
           [
-            48,
-            9
-          ],
-          [
-            53,
-            7
-          ]
-        ],
-        [
-          [
-            53,
-            3
-          ],
-          [
-            51,
+            22,
             7
           ],
           [
-            48,
-            9
+            4,
+            8
           ]
         ]
       ],
-      "branchCoverage": {
-        "kind": "hidden-triple-unit-focus-placements",
-        "digit": 3,
-        "positions": [
-          48,
-          51,
-          53
+      "frames": [
+        [
+          0,
+          4,
+          9,
+          1
         ]
-      },
-      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABGSdIAANnIAhBhUFjJ5eBAAAAA5AAAYAFCBAAAIAEE2UDgWCSAWAAWAC703qC",
-      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
-      "sourceFamily": "ffeede8985905caa",
-      "initialStatus": "dilemma",
-      "initialSingles": 0
-    },
-    {
-      "slug": "hidden-triple",
+      ],
       "grid": "907000036060039700432600000216854379000700400004000050640300007000068520020900000",
+      "id": "example-3",
+      "initialSingles": 0,
+      "initialStatus": "dilemma",
+      "labels": [
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          7
+        ],
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          8,
+          4,
+          4
+        ],
+        [
+          8,
+          4,
+          7
+        ]
+      ],
+      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
       "pattern": {
-        "unit": "column",
-        "unitIndex": 4,
         "cells": [
           4,
           22,
@@ -740,8 +813,13 @@
             76,
             1
           ]
-        ]
+        ],
+        "unit": "column",
+        "unitIndex": 4
       },
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABkHAAA2BgA5cAQyYAAAIWhUN5AAcAQAAEAABQZAMAAHAABoUgAgkAAADsOhTH",
+      "slug": "hidden-triple",
+      "sourceFamily": "dca8a1952dd1e8ee",
       "targets": [
         [
           4,
@@ -759,90 +837,7 @@
           76,
           1
         ]
-      ],
-      "frames": [
-        [
-          0,
-          4,
-          9,
-          1
-        ]
-      ],
-      "labels": [
-        [
-          0,
-          4,
-          4
-        ],
-        [
-          0,
-          4,
-          8
-        ],
-        [
-          2,
-          4,
-          7
-        ],
-        [
-          2,
-          4,
-          8
-        ],
-        [
-          8,
-          4,
-          4
-        ],
-        [
-          8,
-          4,
-          7
-        ]
-      ],
-      "branches": [
-        [
-          [
-            4,
-            4
-          ],
-          [
-            22,
-            8
-          ],
-          [
-            76,
-            7
-          ]
-        ],
-        [
-          [
-            76,
-            4
-          ],
-          [
-            22,
-            7
-          ],
-          [
-            4,
-            8
-          ]
-        ]
-      ],
-      "branchCoverage": {
-        "kind": "hidden-triple-unit-focus-placements",
-        "digit": 4,
-        "positions": [
-          4,
-          76
-        ]
-      },
-      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABkHAAA2BgA5cAQyYAAAIWhUN5AAcAQAAEAABQZAMAAHAABoUgAgkAAADsOhTH",
-      "origin": "Sudoku Let\u2019s Try practice position after forced singles",
-      "sourceFamily": "dca8a1952dd1e8ee",
-      "initialStatus": "dilemma",
-      "initialSingles": 0
+      ]
     }
   ]
 }
