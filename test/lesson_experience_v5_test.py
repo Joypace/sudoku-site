@@ -457,4 +457,29 @@ class HiddenTripleActualV5Tests(unittest.TestCase):
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='hidden-triple')
 
 
+class XYZWingPlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_pivot_and_both_wings_are_direct_nonexclusive_focus_cases(self):
+        for row in fixture()['xyzWingPlans']:
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before)
+            p=row['plan'];pattern=row['example']['pattern'];d=pattern['digit']
+            self.assertEqual(p['demonstrationBranches'],[[[i,d]]for i in [pattern['pivot'],*sorted(pattern['wings'])]])
+            self.assertIs(p['coverage']['exclusive'],False);self.assertEqual(p['targets'],row['example']['targets'])
+    def test_missing_pivot_wrong_digit_extra_fill_or_exclusivity_reject(self):
+        for row in fixture()['xyzWingPlans']:
+            for mutate in [lambda p:p['demonstrationBranches'].pop(0),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,1 if p['focusDigit']!=1 else 2),lambda p:p['demonstrationBranches'][0].append([80,p['focusDigit']]),lambda p:p['coverage'].__setitem__('exclusive',True),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop()]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+
+class XYZWingActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_xyz_has_three_direct_focus_copies_and_common_peer_targets(self):
+        f=fixture()['xyzWing'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='xyz-wing');self.assertEqual(f,before)
+        self.assertEqual(packet['lessonPlan']['demonstrationBranches'],[[[20,9]],[[1,9]],[[24,9]]]);self.assertIs(packet['lessonPlan']['coverage']['exclusive'],False);self.assertEqual(packet['lessonPlan']['targets'],[[18,9]])
+    def test_dropping_the_pivot_case_after_reanchoring_is_rejected(self):
+        f=fixture()['xyzWing'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop(0);packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='xyz-wing')
+
 if __name__ == '__main__': unittest.main()

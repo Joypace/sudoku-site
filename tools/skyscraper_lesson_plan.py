@@ -226,9 +226,23 @@ def _validate_hidden_triple(example,plan,cs):
     return highlight
 
 
+def _validate_xyz_wing(example,plan,cs):
+    require(type(plan)is dict and set(plan)=={'schema','profile','focusDigit','highlight','demonstrationBranches','coverage'},'Exact lessonPlan schema required')
+    integer(plan['schema'],1,1);require(plan['profile']=='xyz-wing','Trusted profile differs')
+    p=example['pattern'];d=p['digit'];integer(d,1,9)
+    require(type(plan['focusDigit'])is int and plan['focusDigit']==d,'Technique conclusion digit required')
+    pivot=p['pivot'];wings=sorted(p['wings']);cells=sorted([pivot,*wings])
+    highlight={'frames':[[i//9,i%9,1,1]for i in cells], 'labels':sorted([[i//9,i%9,v]for i in cells for v in cs[i]])}
+    require(same(plan['highlight'],highlight),'Exact proved highlight required')
+    cover={'kind':'at-least-one-pattern-digit','digit':d,'pivot':pivot,'wings':wings,'exclusive':False}
+    require(same(plan['coverage'],cover),'XYZ-Wing cover needs all three focus placements; exclusivity is not assumed')
+    require(same(plan['demonstrationBranches'],[[[i,d]]for i in [pivot,*wings]]),'FIRST fill must be focus-digit wing placement; no other-digit/padded moves')
+    return highlight
+
+
 def validate_plan(example, plan, *, proof, position):
     # Only explicitly implemented lesson profiles are admitted.
-    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple','locked-triple','hidden-triple'), 'Unsupported technique profile')
+    profile=plan['profile']; require(profile in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple','locked-triple','hidden-triple','xyz-wing'), 'Unsupported technique profile')
     proof(profile, example)
     grid, units, cs = position(example)
     require(type(plan) is dict and set(plan) == {
@@ -249,6 +263,7 @@ def validate_plan(example, plan, *, proof, position):
     require(type(plan['focusDigit']) is int and plan['focusDigit'] == d, 'Technique conclusion digit required')
     if profile=='swordfish': return _validate_swordfish(example,plan,cs)
     if profile=='xy-wing': return _validate_xy_wing(example,plan,cs)
+    if profile=='xyz-wing': return _validate_xyz_wing(example,plan,cs)
     links = p['links']; kite=profile=='two-string-kite'
     if kite:
         require(links[0][0]//9==links[0][1]//9 and links[1][0]%9==links[1][1]%9,
@@ -299,7 +314,7 @@ def validate_lesson_document(document, certificate_bytes, *, proof, position, sh
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v5' and
-            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple','locked-triple','hidden-triple'), 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple','locked-triple','hidden-triple','xyz-wing'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL']:

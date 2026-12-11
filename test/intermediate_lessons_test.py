@@ -8,6 +8,7 @@ class IntermediateLessons(unittest.TestCase):
  def setUpClass(cls):
   cls.examples={slug:json.loads((ROOT/'learn'/slug/'examples.json').read_text()) for slug in rules.INTERMEDIATE}
   cls.legacy_xy=json.loads((ROOT/'test/fixtures/legacy_xy_story.json').read_text())
+  cls.legacy_xyz=cls.legacy_xy['xyz']
  def test_every_original_example_has_a_complete_named_proof_and_bound_native_story(self):
   for slug,cases in self.examples.items():
    self.assertEqual(len(cases),3)
@@ -32,8 +33,8 @@ class IntermediateLessons(unittest.TestCase):
  def test_native_moves_cannot_skip_copies_forced_double_taps_or_overlays(self):
   for slug in ['xy-wing','xyz-wing']:
    # Preserve the exact legacy parser assertions against its published format.
-   e=self.legacy_xy['example']if slug=='xy-wing'else self.examples[slug][0]
-   base=self.legacy_xy['scenario']if slug=='xy-wing'else json.loads((ROOT/'learn'/slug/'example-1.json').read_text())
+   e=self.legacy_xy['example']if slug=='xy-wing'else self.legacy_xyz['example']
+   base=self.legacy_xy['scenario']if slug=='xy-wing'else self.legacy_xyz['scenario']
    for key,value in [('initialStatus','definite'),('boards',1),('validSlots',[]),('slotFills',[]),('overlays',[]),('notes',[]),('fills',[]),('revealFrameCount',0),('revealLabelCount',0)]:
     with self.subTest(slug=slug,key=key):
      changed=copy.deepcopy(base);changed['expected'][key]=value
@@ -62,18 +63,19 @@ class IntermediateLessons(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Finish each movement'):rules._stories.validate_story(overlap,e)
   shortened=copy.deepcopy(base);shortened['presentation']['duration']=shortened['frames'][-1]['time']-1
   with self.assertRaisesRegex(ValueError,'finish its last action'):rules._stories.validate_story(shortened,e)
- def test_current_xy_sequence_rejects_wrong_copy_fill_overlay_strike_and_extra_single(self):
-  fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())['xyWing'];packet=json.loads(fixture['source']['lessonExperience']['recipeText']);plan=packet['lessonPlan'];certificate=packet['theoremCertificate'];base=json.loads(fixture['sceneText']);lesson=rules._lesson_experience_v5.lesson
-  rules.PROOFS['xy-wing'](certificate);lesson.validate_scenario(base,plan,certificate)
-  for operation in ['copy','wheel','overlay','strike','extra-single','wrong-expectation']:
-   changed=copy.deepcopy(base)
-   if operation=='copy':next(v for v in changed['steps']if v['op']=='copy')['source']=1
-   if operation=='wheel':next(v for v in changed['steps']if v['op']=='place')['choice'][1]=0
-   if operation=='overlay':next(v for v in changed['steps']if v['op']=='overlay')['target']=1
-   if operation=='strike':next(v for v in changed['steps']if v['op']=='strike')['slot']=1
-   if operation=='extra-single':changed['steps'].insert(3,{'op':'forced','slot':1,'choice':[14,1]})
-   if operation=='wrong-expectation':changed['expected']['notes'].pop()
-   with self.subTest(operation=operation),self.assertRaises(ValueError):lesson.validate_scenario(changed,plan,certificate)
+ def test_current_wing_sequences_reject_wrong_copy_fill_overlay_strike_and_extra_single(self):
+  for slug,key in [('xy-wing','xyWing'),('xyz-wing','xyzWing')]:
+   fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())[key];packet=json.loads(fixture['source']['lessonExperience']['recipeText']);plan=packet['lessonPlan'];certificate=packet['theoremCertificate'];base=json.loads(fixture['sceneText']);lesson=rules._lesson_experience_v5.lesson
+   rules.PROOFS[slug](certificate);lesson.validate_scenario(base,plan,certificate)
+   for operation in ['copy','wheel','overlay','strike','extra-single','wrong-expectation']:
+    changed=copy.deepcopy(base)
+    if operation=='copy':next(v for v in changed['steps']if v['op']=='copy')['source']=1
+    if operation=='wheel':next(v for v in changed['steps']if v['op']=='place')['choice'][1]=0
+    if operation=='overlay':next(v for v in changed['steps']if v['op']=='overlay')['target']=1
+    if operation=='strike':next(v for v in changed['steps']if v['op']=='strike')['slot']=1
+    if operation=='extra-single':changed['steps'].insert(3,{'op':'forced','slot':1,'choice':[14,1]})
+    if operation=='wrong-expectation':changed['expected']['notes'].pop()
+    with self.subTest(slug=slug,operation=operation),self.assertRaises(ValueError):lesson.validate_scenario(changed,plan,certificate)
  def test_current_xy_actual_pacing_rejects_overlap_and_release_after_video(self):
   fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())['xyWing'];source=fixture['source'];timeline=source['productionTimeline'];scene=json.loads(fixture['sceneText']);lesson=rules._lesson_experience_v5.lesson
   lesson.validate_pacing(timeline['actions'],timeline['durationMs'],source['handDeparture'],scene)
