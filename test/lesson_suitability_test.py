@@ -230,4 +230,24 @@ class HiddenTripleSuitabilityTests(unittest.TestCase):
    before=copy.deepcopy(e);owner.PROOFS['hidden-triple'](e);r=a.require_hidden_triple_suitable(e)
    self.assertEqual(e,before);self.assertEqual(r['targetCount'],len(e['targets']));self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming'])
 
+class XYZWingSuitabilityTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):cls.data=json.loads((HERE/'fixtures/xyz_wing_suitability.json').read_bytes())
+ def test_legacy_single_and_pair_shortcuts_reject_whole_examples(self):
+  for e,method in zip(self.data['legacyExamples'][:2],['naked-single','naked-pair']):
+   before=copy.deepcopy(e)
+   with self.subTest(example=e['id']),self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_xyz_wing_suitable(e)
+   self.assertEqual(caught.exception.witness['technique'],method);self.assertEqual(e,before)
+   self.assertTrue(a.targets_for(e)&set(map(tuple,caught.exception.witness['matchingTargets'])))
+ def test_swordfish_is_checked_beyond_the_previous_prerequisite_scope(self):
+  e=self.data['earlierSwordfish'];owner.PROOFS['swordfish'](e)
+  self.assertTrue(a.require_swordfish_suitable(e)['fixedPoint'])
+  with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_xyz_wing_suitable(e)
+  self.assertEqual(caught.exception.witness['technique'],'swordfish')
+ def test_complete_xyz_targets_survive_eighteen_method_closure(self):
+  for e in self.data['qualifiedExamples']:
+   with self.subTest(example=e['id']):
+    before=copy.deepcopy(e);owner.PROOFS['xyz-wing'](e);r=a.require_xyz_wing_suitable(e)
+    self.assertEqual(len(r['checkedRules']),18);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming']);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(e,before)
+
 if __name__=='__main__':unittest.main()

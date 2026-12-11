@@ -282,6 +282,15 @@ def swordfish_simpler_deductions(grid,cs):
 def require_swordfish_suitable(example):
  return _require_suitable(example,SWORDFISH_SIMPLER_RULES,'Swordfish: earlier basic/fish/link/XY-Wing methods plus all local quadruples, and their repeated deductions',swordfish_simpler_deductions)
 
+XYZ_WING_SIMPLER_RULES=SWORDFISH_SIMPLER_RULES+('swordfish',)
+
+def xyz_wing_simpler_deductions(grid,cs):
+ yield from swordfish_simpler_deductions(grid,cs)
+ yield from (w for w in deductions(grid,cs,9)if w['technique']=='swordfish')
+
+def require_xyz_wing_suitable(example):
+ return _require_suitable(example,XYZ_WING_SIMPLER_RULES,'XYZ-Wing: preceding basic, fish, link and XY-Wing methods plus local quadruples and their repeated deductions',xyz_wing_simpler_deductions)
+
 
 def require_pointing_suitable(example):
  digit=example.get('digit');cells=example.get('targets')
