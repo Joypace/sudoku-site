@@ -64,7 +64,7 @@ class IntermediateLessons(unittest.TestCase):
   shortened=copy.deepcopy(base);shortened['presentation']['duration']=shortened['frames'][-1]['time']-1
   with self.assertRaisesRegex(ValueError,'finish its last action'):rules._stories.validate_story(shortened,e)
  def test_current_wing_sequences_reject_wrong_copy_fill_overlay_strike_and_extra_single(self):
-  for slug,key in [('xy-wing','xyWing'),('xyz-wing','xyzWing')]:
+  for slug,key in [('xy-wing','xyWing'),('xyz-wing','xyzWing'),('w-wing','wWing')]:
    fixture=json.loads((ROOT/'test/fixtures/accepted_sky1_public.json').read_text())[key];packet=json.loads(fixture['source']['lessonExperience']['recipeText']);plan=packet['lessonPlan'];certificate=packet['theoremCertificate'];base=json.loads(fixture['sceneText']);lesson=rules._lesson_experience_v5.lesson
    rules.PROOFS[slug](certificate);lesson.validate_scenario(base,plan,certificate)
    for operation in ['copy','wheel','overlay','strike','extra-single','wrong-expectation']:

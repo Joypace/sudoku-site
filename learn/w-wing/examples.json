@@ -1,13 +1,6 @@
 [
   {
-    "slug": "w-wing",
-    "grid": "604135070005809104019200000096010050050098216100506000060903041900601000501000693",
-    "targets": [
-      [
-        64,
-        8
-      ]
-    ],
+    "animation": "example-1.svg",
     "branches": [
       [
         [
@@ -38,18 +31,20 @@
         1
       ],
       [
-        7,
-        7,
-        1,
-        1
-      ],
-      [
         0,
         6,
         3,
         3
+      ],
+      [
+        7,
+        7,
+        1,
+        1
       ]
     ],
+    "grid": "604135070005809104019200000096010050050098216100506000060903041900601000501000693",
+    "id": "example-1",
     "labels": [
       [
         0,
@@ -82,6 +77,7 @@
         8
       ]
     ],
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "pattern": {
       "cells": [
         1,
@@ -91,248 +87,299 @@
         2,
         8
       ],
-      "link": [
-        8,
-        16
-      ],
-      "unit": "box",
-      "unitIndex": 2,
       "eliminations": [
         [
           64,
           8
         ]
-      ]
+      ],
+      "link": [
+        8,
+        16
+      ],
+      "unit": "box",
+      "unitIndex": 2
     },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "9803288fc57613c2",
-    "id": "example-1",
-    "animation": "example-1.svg",
+    "scenarioSHA256": "6657284585333b32fc8c385e3bd9e1f08e0a361cda96f40cd8b8b8b7e3bf4707",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABYEE1BwAFgJEEAZIAAACWAQBQBQCYIWEAUGAABgkDBBkAYBAAUBAAaTBA56M1",
-    "scenarioSHA256": "5b1dc7682c6fdc33457f5327eefa7bb080325a9e7955f12bff1e6ac7dc35a20a"
-  },
-  {
     "slug": "w-wing",
-    "grid": "370408625604570893800006174200783541003604087748050036480000752000847309937005408",
+    "sourceFamily": "9803288fc57613c2",
     "targets": [
       [
-        21,
-        2
+        64,
+        8
       ]
     ],
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "56473497888afba9ac71e98729d20bd2df3719a1b65437144157f3e92a8b7399",
+      "recordingSHA256": "a61f8755c4aea0344b5456bafddd2effadfc465b62fe78474e10b0fc3657230e",
+      "traceSHA256": "2d0c2edb4097007c833c2a09a8a2d91d0868d400f2041ff7f68a850717dee366"
+    },
+    "productionRecipeSHA256": "e3ccea333bb10b0a703031cb3846030e441d1e6306d1efa992c07639c1f56e8e",
+    "productionTimelineSHA256": "82ae8988779875f8858a7d932cc1bd5687a5e6ffceeb29dd9191693a77ae9633"
+  },
+  {
+    "animation": "example-2.svg",
     "branches": [
       [
         [
-          75,
+          10,
           1
         ],
         [
-          50,
+          31,
           1
         ],
         [
-          14,
-          2
+          39,
+          6
         ]
       ],
       [
         [
-          75,
-          2
+          10,
+          6
         ]
       ]
     ],
     "frames": [
       [
+        0,
+        4,
+        9,
+        1
+      ],
+      [
         1,
-        5,
+        1,
         1,
         1
       ],
       [
-        8,
+        4,
         3,
         1,
         1
-      ],
-      [
-        5,
-        0,
-        1,
-        9
       ]
     ],
+    "grid": "389050000502009003704030950023005009498020305057390200875942136241763598936581427",
+    "id": "example-2",
     "labels": [
       [
         1,
-        5,
+        1,
         1
       ],
       [
         1,
-        5,
-        2
+        1,
+        6
       ],
       [
-        5,
+        1,
+        4,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        4,
         3,
         1
       ],
       [
-        5,
-        5,
-        1
-      ],
-      [
-        8,
+        4,
         3,
-        1
-      ],
-      [
-        8,
-        3,
-        2
+        6
       ]
     ],
+    "origin": "Sudoku Let’s Try practice position",
     "pattern": {
       "cells": [
-        14,
-        75
+        10,
+        39
       ],
       "digits": [
         1,
-        2
+        6
       ],
-      "link": [
-        50,
-        48
-      ],
-      "unit": "row",
-      "unitIndex": 5,
       "eliminations": [
         [
-          21,
-          2
+          12,
+          6
         ]
-      ]
-    },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "6f2c066a52669971",
-    "id": "example-2",
-    "animation": "example-2.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABNwQIYlYEVwiTgAAGF0IAeDVBADYECHdIBQA2SAAAdSAAhHMJk3AFQICCjbKC",
-    "scenarioSHA256": "db9ae911f0fbcea4e2713f50169c83080daa4b50d39a59732325a460da7f1044"
-  },
-  {
-    "slug": "w-wing",
-    "grid": "948617005357800416261354080820060090796030000130900060619003000573100642482006000",
-    "targets": [
-      [
-        78,
-        7
-      ]
-    ],
-    "branches": [
-      [
-        [
-          24,
-          7
-        ]
-      ],
-      [
-        [
-          24,
-          9
-        ],
-        [
-          80,
-          9
-        ],
-        [
-          76,
-          7
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        2,
-        6,
-        1,
-        1
-      ],
-      [
-        8,
-        4,
-        1,
-        1
-      ],
-      [
-        0,
-        8,
-        9,
-        1
-      ]
-    ],
-    "labels": [
-      [
-        2,
-        6,
-        7
-      ],
-      [
-        2,
-        6,
-        9
-      ],
-      [
-        2,
-        8,
-        9
-      ],
-      [
-        8,
-        4,
-        7
-      ],
-      [
-        8,
-        4,
-        9
-      ],
-      [
-        8,
-        8,
-        9
-      ]
-    ],
-    "pattern": {
-      "cells": [
-        24,
-        76
-      ],
-      "digits": [
-        9,
-        7
       ],
       "link": [
-        26,
-        80
+        13,
+        31
       ],
       "unit": "column",
-      "unitIndex": 8,
-      "eliminations": [
+      "unitIndex": 4
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABOJBQAAUCAJADcEAwlQAjAFAJSYAgMFBXOQIAh1lCE2JBdjWYk2WBQnCSbnpo",
+    "slug": "w-wing",
+    "sourceFamily": "320fcba78b877ebc",
+    "targets": [
+      [
+        12,
+        6
+      ]
+    ],
+    "scenarioSHA256": "3074e6eba3a5a54a3efd3712e0b1adef273cd83abd06de6552f44c8dae852570",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "91a6991c7681039c2bf607e9dfccca1ee54622f3e2601d8786dabe9f158f3c3d",
+      "recordingSHA256": "de2f3fe250b1bf7fea590ec838fa3db29c551a4c2947808ab6a62261791560ce",
+      "traceSHA256": "2548a1798257a8896920893cf3e4070b2fd1695088572a9394145f341f838470"
+    },
+    "productionRecipeSHA256": "531fa28c08a3d63857b414b558c42b7eb8e661d20d298eafce25d50949e201da",
+    "productionTimelineSHA256": "02502d1b9d3b8074c7cdf857dbee46111a6b38d678266a229a2d3ed845b6d162"
+  },
+  {
+    "animation": "example-3.svg",
+    "branches": [
+      [
+        [
+          39,
+          4
+        ]
+      ],
+      [
+        [
+          39,
+          9
+        ],
         [
           78,
-          7
+          9
+        ],
+        [
+          51,
+          4
         ]
       ]
-    },
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "eebce007dc588348",
+    ],
+    "frames": [
+      [
+        4,
+        3,
+        1,
+        1
+      ],
+      [
+        5,
+        6,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1,
+        9
+      ]
+    ],
+    "grid": "700300006800106037603027009900003621256001308300602005189264753562730104437015062",
     "id": "example-3",
-    "animation": "example-3.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABlIYXAFNXgAQWJhNUCAggBgCQeWAwAAEwkABgYZADAAVzEAZCSCAGAACVC6CW",
-    "scenarioSHA256": "f77b835245b1f7cd42e960b857d11498b8bc44f5fddea6d854bebfc08ab5faa7"
+    "labels": [
+      [
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        3,
+        9
+      ],
+      [
+        5,
+        6,
+        4
+      ],
+      [
+        5,
+        6,
+        9
+      ],
+      [
+        8,
+        3,
+        9
+      ],
+      [
+        8,
+        6,
+        9
+      ]
+    ],
+    "origin": "Sudoku Let’s Try practice position",
+    "pattern": {
+      "cells": [
+        39,
+        51
+      ],
+      "digits": [
+        9,
+        4
+      ],
+      "eliminations": [
+        [
+          43,
+          4
+        ],
+        [
+          49,
+          4
+        ]
+      ],
+      "link": [
+        75,
+        78
+      ],
+      "unit": "row",
+      "unitIndex": 8
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcAMAAGgAEGA3YDAnAJkAADYhJWABMIMAYCAFGJJkdTVicwEEQ3AVBiCdbUiT",
+    "slug": "w-wing",
+    "sourceFamily": "8f18c6d9279e2c7e",
+    "targets": [
+      [
+        43,
+        4
+      ],
+      [
+        49,
+        4
+      ]
+    ],
+    "scenarioSHA256": "b73f7573728a66fa2e3e80986c1377656640a0ce998c20dbeda813e343365ec5",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "46c16cad31bf2b251ccbef9cf727646075359d7337b0cbd2254ca39ecc6b9bac",
+      "recordingSHA256": "d5ffb5fb50d823acc26e7bef495b1a52f72aa793f3286df157e8dad27559b290",
+      "traceSHA256": "67f7ffcd51c8d7d7e28b6d6f41cb848418dcc3caaf1b9db007914a10a93648f0"
+    },
+    "productionRecipeSHA256": "943ff92306ba63b65e84d420d4f14afe65ea2ae7baf0524eccec5a746b1d05b8",
+    "productionTimelineSHA256": "8c63bbd00f8beed88934ca66a275e74c55c8b833d23ada8b4a2ab65dc76ef868"
   }
 ]

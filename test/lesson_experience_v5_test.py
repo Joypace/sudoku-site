@@ -482,4 +482,28 @@ class XYZWingActualV5Tests(unittest.TestCase):
         f=fixture()['xyzWing'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop(0);packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='xyz-wing')
 
+class WWingPlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_paired_cells_directly_fill_ordered_target_digit_with_complete_link(self):
+        for row in fixture()['wWingPlans']:
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);p=row['plan'];pattern=row['example']['pattern'];x,y=pattern['digits']
+            self.assertEqual(p['focusDigit'],y);self.assertEqual(p['demonstrationBranches'],[[[i,y]]for i in pattern['cells']]);self.assertEqual(p['coverage']['link'],pattern['link']);self.assertIs(p['coverage']['exclusive'],False);self.assertEqual(p['targets'],row['example']['targets'])
+        self.assertEqual(fixture()['wWingPlans'][2]['example']['pattern']['digits'],[9,4]);self.assertEqual(fixture()['wWingPlans'][2]['plan']['focusDigit'],4)
+    def test_wrong_link_focus_missing_case_extra_fill_or_exclusivity_reject(self):
+        for row in fixture()['wWingPlans']:
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,p['coverage']['digits'][0]),lambda p:p['demonstrationBranches'][0].append([80,p['focusDigit']]),lambda p:p['coverage']['link'].reverse(),lambda p:p['coverage'].__setitem__('unitIndex',9),lambda p:p['coverage'].__setitem__('exclusive',True),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop()]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+
+class WWingActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_w_has_two_direct_target_digit_cases_and_exact_conjugate_link(self):
+        f=fixture()['wWing'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='w-wing');self.assertEqual(f,before)
+        self.assertEqual(packet['lessonPlan']['demonstrationBranches'],[[[1,8]],[[70,8]]]);self.assertEqual(packet['lessonPlan']['coverage']['link'],[8,16]);self.assertEqual(packet['lessonPlan']['coverage']['digits'],[2,8]);self.assertIs(packet['lessonPlan']['coverage']['exclusive'],False);self.assertEqual(packet['lessonPlan']['targets'],[[64,8]])
+    def test_dropping_a_direct_pair_case_after_reanchoring_is_rejected(self):
+        f=fixture()['wWing'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop();packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='w-wing')
+
 if __name__ == '__main__': unittest.main()
