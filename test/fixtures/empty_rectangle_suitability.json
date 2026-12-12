@@ -1,0 +1,729 @@
+{
+  "legacyExamples": [
+    {
+      "slug": "empty-rectangle",
+      "grid": "107350000300760000080000000400000051000201609001000803840029007000600002012000004",
+      "targets": [
+        [
+          24,
+          2
+        ]
+      ],
+      "branches": [
+        [
+          [
+            33,
+            2
+          ]
+        ],
+        [
+          [
+            33,
+            7
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            18,
+            2
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          3,
+          0,
+          1,
+          9
+        ]
+      ],
+      "labels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          6,
+          2
+        ]
+      ],
+      "pattern": {
+        "boxIndex": 0,
+        "row": 2,
+        "col": 1,
+        "link": [
+          28,
+          33
+        ],
+        "unit": "row",
+        "unitIndex": 3,
+        "digit": 2,
+        "eliminations": [
+          [
+            24,
+            2
+          ]
+        ]
+      },
+      "origin": "original Sudoku Let\u2019s Try practice puzzle",
+      "sourceFamily": "a652c15d015657c1",
+      "id": "example-1",
+      "animation": "example-1.svg",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEHNQAAMAdgAACAAAAAQAAABRAAIBYJABAAgDhAApAHAAYAACASAAAEDCDn13",
+      "scenarioSHA256": "f939f5ec961b6af7b2f45f17deac046e2bcb085bc72e76309d20280d657e754f"
+    },
+    {
+      "slug": "empty-rectangle",
+      "grid": "506000192004009006010605430040007013021534009300900040400000900093000700150096384",
+      "targets": [
+        [
+          18,
+          7
+        ]
+      ],
+      "branches": [
+        [
+          [
+            26,
+            7
+          ]
+        ],
+        [
+          [
+            26,
+            8
+          ],
+          [
+            53,
+            7
+          ],
+          [
+            36,
+            7
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          3,
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          8,
+          9,
+          1
+        ]
+      ],
+      "labels": [
+        [
+          2,
+          8,
+          7
+        ],
+        [
+          4,
+          0,
+          7
+        ],
+        [
+          5,
+          1,
+          7
+        ],
+        [
+          5,
+          2,
+          7
+        ],
+        [
+          5,
+          8,
+          7
+        ]
+      ],
+      "pattern": {
+        "boxIndex": 3,
+        "row": 5,
+        "col": 0,
+        "link": [
+          53,
+          26
+        ],
+        "unit": "column",
+        "unitIndex": 8,
+        "digit": 7,
+        "eliminations": [
+          [
+            18,
+            7
+          ]
+        ]
+      },
+      "origin": "original Sudoku Let\u2019s Try practice puzzle",
+      "sourceFamily": "eb751d236d2a5d65",
+      "id": "example-2",
+      "animation": "example-2.svg",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUGAAGSAEAJAGAQYFQwBAAHATAhU0AJMAkABAQAAAkACTAAcAFQCWOEDQVEwt",
+      "scenarioSHA256": "a154ee4b0cdbeae2dae716043d4a7882a4364b6b0cd094cb310d0e849805b94b"
+    },
+    {
+      "slug": "empty-rectangle",
+      "grid": "290056300000902065568037902782364591000705620605029030156298473873641259020573186",
+      "targets": [
+        [
+          10,
+          1
+        ]
+      ],
+      "branches": [
+        [
+          [
+            46,
+            1
+          ]
+        ],
+        [
+          [
+            46,
+            4
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          3,
+          3,
+          3
+        ],
+        [
+          5,
+          0,
+          1,
+          9
+        ]
+      ],
+      "labels": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          5,
+          3,
+          1
+        ]
+      ],
+      "pattern": {
+        "boxIndex": 1,
+        "row": 1,
+        "col": 3,
+        "link": [
+          48,
+          46
+        ],
+        "unit": "row",
+        "unitIndex": 5,
+        "digit": 1,
+        "eliminations": [
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "origin": "original Sudoku Let\u2019s Try practice puzzle",
+      "sourceFamily": "1c0bb037b7345ef1",
+      "id": "example-3",
+      "animation": "example-3.svg",
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABKQBWMAAAkCBlVoA3kCeCNkWRAAcFYgYFApAwFWKYRzhzZBJZAgVzGGCrDPRE",
+      "scenarioSHA256": "ae2ef2a896d55bb85034dc900e8651b1866ba378e737c2e2cf016d016722afce"
+    }
+  ],
+  "qualifiedExamples": [
+    {
+      "slug": "empty-rectangle",
+      "grid": "000900005058701600000060070400000302007000400000800761820000546005600000610000800",
+      "pattern": {
+        "boxIndex": 6,
+        "row": 7,
+        "col": 2,
+        "link": [
+          69,
+          24
+        ],
+        "unit": "column",
+        "unitIndex": 6,
+        "digit": 9,
+        "eliminations": [
+          [
+            20,
+            9
+          ]
+        ]
+      },
+      "targets": [
+        [
+          20,
+          9
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          6,
+          9,
+          1
+        ],
+        [
+          6,
+          0,
+          3,
+          3
+        ]
+      ],
+      "labels": [
+        [
+          2,
+          6,
+          9
+        ],
+        [
+          6,
+          2,
+          9
+        ],
+        [
+          7,
+          0,
+          9
+        ],
+        [
+          7,
+          1,
+          9
+        ],
+        [
+          7,
+          6,
+          9
+        ],
+        [
+          8,
+          2,
+          9
+        ]
+      ],
+      "branchCoverage": {
+        "kind": "empty-rectangle-pattern-digit-cover",
+        "digit": 9,
+        "positions": [
+          24,
+          56,
+          74
+        ]
+      },
+      "branches": [
+        [
+          [
+            24,
+            9
+          ]
+        ],
+        [
+          [
+            56,
+            9
+          ]
+        ],
+        [
+          [
+            74,
+            9
+          ]
+        ]
+      ],
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAkAAFBYcBYAAABgBwQAAAMCAHAAQAAAgAdhggAAVGAFYAAAYQAAgAAHupXF",
+      "origin": "Sudoku Let\u2019s Try practice position",
+      "sourceFamily": "ffa077b6164a2858",
+      "id": "example-1",
+      "animation": "example-1.svg"
+    },
+    {
+      "slug": "empty-rectangle",
+      "grid": "150306072600000030037000006760903215000657300305000067506809023200030650003265001",
+      "pattern": {
+        "boxIndex": 7,
+        "row": 7,
+        "col": 4,
+        "link": [
+          31,
+          29
+        ],
+        "unit": "row",
+        "unitIndex": 3,
+        "digit": 4,
+        "eliminations": [
+          [
+            65,
+            4
+          ]
+        ]
+      },
+      "targets": [
+        [
+          65,
+          4
+        ]
+      ],
+      "frames": [
+        [
+          3,
+          0,
+          1,
+          9
+        ],
+        [
+          6,
+          3,
+          3,
+          3
+        ]
+      ],
+      "labels": [
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          6,
+          4,
+          4
+        ],
+        [
+          7,
+          3,
+          4
+        ],
+        [
+          7,
+          5,
+          4
+        ]
+      ],
+      "branchCoverage": {
+        "kind": "empty-rectangle-pattern-digit-cover",
+        "digit": 4,
+        "positions": [
+          29,
+          66,
+          68
+        ]
+      },
+      "branches": [
+        [
+          [
+            29,
+            4
+          ]
+        ],
+        [
+          [
+            66,
+            4
+          ]
+        ],
+        [
+          [
+            68,
+            4
+          ]
+        ]
+      ],
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABFQMGByYAAAAwA3AAAGdgkDIVAAZXMAMFAABnUGgJAjIAAwZQADJlABDYeRbM",
+      "origin": "Sudoku Let\u2019s Try practice position",
+      "sourceFamily": "f28da135cd663d7e",
+      "id": "example-2",
+      "animation": "example-2.svg"
+    },
+    {
+      "slug": "empty-rectangle",
+      "grid": "000820903130904802928300050090106328203080600000239005002503780070008201000002500",
+      "pattern": {
+        "boxIndex": 4,
+        "row": 4,
+        "col": 4,
+        "link": [
+          44,
+          26
+        ],
+        "unit": "column",
+        "unitIndex": 8,
+        "digit": 7,
+        "eliminations": [
+          [
+            22,
+            7
+          ]
+        ]
+      },
+      "targets": [
+        [
+          22,
+          7
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          8,
+          9,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "labels": [
+        [
+          2,
+          8,
+          7
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          4,
+          3,
+          7
+        ],
+        [
+          4,
+          5,
+          7
+        ],
+        [
+          4,
+          8,
+          7
+        ]
+      ],
+      "branchCoverage": {
+        "kind": "empty-rectangle-pattern-digit-cover",
+        "digit": 7,
+        "positions": [
+          26,
+          31
+        ]
+      },
+      "branches": [
+        [
+          [
+            26,
+            7
+          ]
+        ],
+        [
+          [
+            31,
+            7
+          ]
+        ]
+      ],
+      "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAggkDEwkEgCkoMABQCQEGMoIDCAYAAAI5AFACUDeABwAIIBAAACUACwj3P7",
+      "origin": "Sudoku Let\u2019s Try practice position",
+      "sourceFamily": "aca347319c0299d7",
+      "id": "example-3",
+      "animation": "example-3.svg"
+    }
+  ],
+  "earlierW": {
+    "animation": "example-1.svg",
+    "branches": [
+      [
+        [
+          70,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      [
+        [
+          70,
+          8
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        6,
+        3,
+        3
+      ],
+      [
+        7,
+        7,
+        1,
+        1
+      ]
+    ],
+    "grid": "604135070005809104019200000096010050050098216100506000060903041900601000501000693",
+    "id": "example-1",
+    "labels": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        8
+      ],
+      [
+        0,
+        8,
+        2
+      ],
+      [
+        1,
+        7,
+        2
+      ],
+      [
+        7,
+        7,
+        2
+      ],
+      [
+        7,
+        7,
+        8
+      ]
+    ],
+    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "pattern": {
+      "cells": [
+        1,
+        70
+      ],
+      "digits": [
+        2,
+        8
+      ],
+      "eliminations": [
+        [
+          64,
+          8
+        ]
+      ],
+      "link": [
+        8,
+        16
+      ],
+      "unit": "box",
+      "unitIndex": 2
+    },
+    "scenarioSHA256": "6657284585333b32fc8c385e3bd9e1f08e0a361cda96f40cd8b8b8b7e3bf4707",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABYEE1BwAFgJEEAZIAAACWAQBQBQCYIWEAUGAABgkDBBkAYBAAUBAAaTBA56M1",
+    "slug": "w-wing",
+    "sourceFamily": "9803288fc57613c2",
+    "targets": [
+      [
+        64,
+        8
+      ]
+    ],
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "56473497888afba9ac71e98729d20bd2df3719a1b65437144157f3e92a8b7399",
+      "recordingSHA256": "a61f8755c4aea0344b5456bafddd2effadfc465b62fe78474e10b0fc3657230e",
+      "traceSHA256": "2d0c2edb4097007c833c2a09a8a2d91d0868d400f2041ff7f68a850717dee366"
+    },
+    "productionRecipeSHA256": "e3ccea333bb10b0a703031cb3846030e441d1e6306d1efa992c07639c1f56e8e",
+    "productionTimelineSHA256": "82ae8988779875f8858a7d932cc1bd5687a5e6ffceeb29dd9191693a77ae9633"
+  }
+}

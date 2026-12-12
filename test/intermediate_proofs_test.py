@@ -184,5 +184,23 @@ class HiddenTripleFocusCoverage(unittest.TestCase):
                 if change=='extra-fill':bad['branches'][0].append([0,1])
                 with self.subTest(change=change),self.assertRaises(ValueError):p.validate_pattern('hidden-triple',bad)
 
+class EmptyRectangleFocusCoverageTests(unittest.TestCase):
+    def examples(self):return json.loads((Path(__file__).parent/'fixtures/empty_rectangle_suitability.json').read_bytes())['qualifiedExamples']
+    def test_every_outer_or_surviving_arm_case_fills_the_technique_digit_once(self):
+        self.assertEqual([len(e['branches'])for e in self.examples()],[3,3,2])
+        for e in self.examples():
+            before=copy.deepcopy(e);p.validate_pattern('empty-rectangle',e);self.assertEqual(e,before)
+    def test_missing_arm_off_digit_extra_move_target_and_type_mutations_reject(self):
+        for e in self.examples():
+            for change in ['case','first','extra','target','position','digit-type']:
+                bad=copy.deepcopy(e)
+                if change=='case':bad['branches'].pop()
+                if change=='first':bad['branches'][0][0][1]=1 if e['pattern']['digit']!=1 else 2
+                if change=='extra':bad['branches'][0].append([80,e['pattern']['digit']])
+                if change=='target':bad['targets'].pop()
+                if change=='position':bad['branchCoverage']['positions'][0]=float(bad['branchCoverage']['positions'][0])
+                if change=='digit-type':bad['branchCoverage']['digit']=True
+                with self.subTest(change=change),self.assertRaises(ValueError):p.validate_pattern('empty-rectangle',bad)
+
 if __name__ == '__main__':
     unittest.main()

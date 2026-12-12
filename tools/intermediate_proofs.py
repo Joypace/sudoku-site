@@ -373,6 +373,24 @@ def _empty_rectangle(p, cs):
     frames = {_frame('box', box), _frame(kind, p['unitIndex'])}
     return targets, frames, _labels(cs, live | {a, b}, {d})
 
+def _empty_rectangle_focus_branches(e,grid,cs,targets):
+    """The outer link end or a surviving box-arm position contains the digit."""
+    p=e['pattern'];d=p['digit'];box=UNITS[18+p['boxIndex']]
+    live=_live(cs,box,d)
+    remaining=sorted(i for i in live if (i%9==p['col'] if p['unit']=='column' else i//9==p['row']))
+    places=[p['link'][1],*remaining];cover=e['branchCoverage']
+    _require(type(cover)is dict and set(cover)=={'kind','digit','positions'},'Exact ER focus coverage required')
+    _require(cover['kind']=='empty-rectangle-pattern-digit-cover' and type(cover['digit'])is int and cover['digit']==d
+             and type(cover['positions'])is list and all(type(i)is int for i in cover['positions'])
+             and cover['positions']==places,'ER cover must include outer link end and every surviving arm place')
+    branches=e['branches']
+    _require(type(branches)is list and len(branches)==len(places) and all(type(b)is list and len(b)==1 for b in branches),'One direct digit fill per ER case required')
+    _require([_choice(b[0])for b in branches]==[(i,d)for i in places],'Exact technique-digit ER first fills required')
+    for i in places:
+        _require(d in cs.get(i,()),'Available ER focus position required')
+        state=grid.copy();state[i]=d;current=_candidates(state);_consistent(state,current)
+        _require(all(state[j]!=v and v not in current.get(j,())for j,v in targets),'Every complete ER target must be excluded in every case')
+
 
 def _appearance(raw, expected, width, name):
     _require(type(raw) is list, f'Missing {name}')
@@ -426,6 +444,7 @@ def validate_pattern(slug, e):
         _appearance(e['labels'], labels, 3, 'Reveal labels')
         if 'branchCoverage'in e:
             if slug=='hidden-triple':_hidden_triple_focus_branches(e,grid,cs,targets)
+            elif slug=='empty-rectangle':_empty_rectangle_focus_branches(e,grid,cs,targets)
             else:
                 _require(slug=='swordfish','Explicit fish coverage is scoped to Swordfish')
                 _fish_unit_branches(e,grid,cs,targets)

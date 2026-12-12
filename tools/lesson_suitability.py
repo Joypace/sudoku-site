@@ -312,6 +312,32 @@ def w_wing_simpler_deductions(grid,cs):
 def require_w_wing_suitable(example):
  return _require_suitable(example,W_WING_SIMPLER_RULES,'W-Wing: all nineteen preceding basic, fish, link and wing methods plus local quadruples and their repeated deductions',w_wing_simpler_deductions)
 
+def w_wing_deductions(grid,cs):
+ pairs={}
+ for i in sorted(cs):
+  if len(cs[i])==2:pairs.setdefault(tuple(sorted(cs[i])),[]).append(i)
+ for digits,cells in pairs.items():
+  for a,b in combinations(cells,2):
+   if b in PEERS[a]:continue
+   for x,y in [digits,digits[::-1]]:
+    for u,unit in enumerate(UNITS):
+     link=sorted(i for i in unit if x in cs.get(i,()))
+     if len(link)!=2 or set(link)&{a,b}:continue
+     for ends in [link,link[::-1]]:
+      if ends[0]not in PEERS[a]or ends[1]not in PEERS[b]:continue
+      p={'cells':[a,b],'digits':[x,y],'link':ends,'unit':['row','column','box'][u//9],'unitIndex':u%9}
+      targets,_,_=_basis._w_wing(p,cs)
+      if targets:yield witness('w-wing',u,[a,b,*ends],[x,y],targets,pattern=p)
+
+EMPTY_RECTANGLE_SIMPLER_RULES=W_WING_SIMPLER_RULES+('w-wing',)
+
+def empty_rectangle_simpler_deductions(grid,cs):
+ yield from w_wing_simpler_deductions(grid,cs)
+ yield from w_wing_deductions(grid,cs)
+
+def require_empty_rectangle_suitable(example):
+ return _require_suitable(example,EMPTY_RECTANGLE_SIMPLER_RULES,'Empty Rectangle: all twenty earlier methods and their repeated deductions',empty_rectangle_simpler_deductions)
+
 
 def require_pointing_suitable(example):
  digit=example.get('digit');cells=example.get('targets')
