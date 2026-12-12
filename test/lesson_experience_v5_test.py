@@ -506,4 +506,27 @@ class WWingActualV5Tests(unittest.TestCase):
         f=fixture()['wWing'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop();packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='w-wing')
 
+class EmptyRectanglePlanTests(unittest.TestCase):
+    def admit(self,row):return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_every_outer_or_surviving_arm_place_is_a_direct_technique_case(self):
+        self.assertEqual([len(r['plan']['demonstrationBranches'])for r in fixture()['emptyRectanglePlans']],[3,3,2])
+        for row in fixture()['emptyRectanglePlans']:
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan'];d=e['pattern']['digit']
+            self.assertEqual(p['demonstrationBranches'],[[[i,d]]for i in e['branchCoverage']['positions']]);self.assertIs(p['coverage']['exclusive'],False);self.assertEqual(p['targets'],e['targets'])
+    def test_wrong_arm_missing_case_off_digit_extra_fill_or_exclusivity_reject(self):
+        for row in fixture()['emptyRectanglePlans']:
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['coverage']['positions'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,1 if p['focusDigit']!=1 else 2),lambda p:p['demonstrationBranches'][0].append([80,p['focusDigit']]),lambda p:p['coverage'].__setitem__('exclusive',True),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop()]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+
+class EmptyRectangleActualV5Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_er_covers_outer_and_both_surviving_places_directly(self):
+        f=fixture()['emptyRectangle'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='empty-rectangle');self.assertEqual(f,before)
+        self.assertEqual(packet['lessonPlan']['demonstrationBranches'],[[[24,9]],[[56,9]],[[74,9]]]);self.assertEqual(packet['lessonPlan']['targets'],[[20,9]]);self.assertIs(packet['lessonPlan']['coverage']['exclusive'],False)
+    def test_missing_surviving_arm_case_after_reanchoring_is_rejected(self):
+        f=fixture()['emptyRectangle'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop();packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+        with self.assertRaises(ValueError):self.validate(f,trusted_slug='empty-rectangle')
+
 if __name__ == '__main__': unittest.main()
