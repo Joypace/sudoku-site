@@ -250,4 +250,29 @@ class XYZWingSuitabilityTests(unittest.TestCase):
     before=copy.deepcopy(e);owner.PROOFS['xyz-wing'](e);r=a.require_xyz_wing_suitable(e)
     self.assertEqual(len(r['checkedRules']),18);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming']);self.assertEqual(r['targetCount'],len(e['targets']));self.assertEqual(e,before)
 
+class WWingSuitabilityTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):cls.data=json.loads((HERE/'fixtures/w_wing_suitability.json').read_bytes())
+ def test_two_unsuitable_legacy_examples_are_rejected_without_target_trimming(self):
+  for e,method in zip(self.data['legacyExamples'][1:],['full-house','claiming']):
+   before=copy.deepcopy(e)
+   with self.subTest(example=e['id']),self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_w_wing_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(caught.exception.witness['technique'],method);self.assertTrue(a.targets_for(e)&set(map(tuple,caught.exception.witness['matchingTargets'])))
+ def test_xyz_wing_is_an_additional_same_target_guard(self):
+  e=self.data['earlierXYZ'];owner.PROOFS['xyz-wing'](e);self.assertTrue(a.require_xyz_wing_suitable(e)['fixedPoint'])
+  with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_w_wing_suitable(e)
+  self.assertEqual(caught.exception.witness['technique'],'xyz-wing');self.assertTrue(a.targets_for(e)&set(map(tuple,caught.exception.witness['matchingTargets'])))
+ def test_xyz_enumeration_is_complete_under_transposition(self):
+  e=self.data['earlierXYZ'];g=list(map(int,e['grid']));turn=lambda i:i%9*9+i//9
+  raw=list(a.xyz_wing_deductions(g,a._candidates(g)));self.assertTrue(raw)
+  gt=[g[turn(i)]for i in range(81)];actual=list(a.xyz_wing_deductions(gt,a._candidates(gt)))
+  key=lambda w:(w['pattern']['digit'],w['pattern']['pivot'],tuple(w['pattern']['wings']),tuple(sorted(map(tuple,w['eliminations']))))
+  expected={(w['pattern']['digit'],turn(w['pattern']['pivot']),tuple(sorted(turn(i)for i in w['pattern']['wings'])),tuple(sorted((turn(i),d)for i,d in w['eliminations'])))for w in raw}
+  self.assertEqual(expected,{key(w)for w in actual})
+ def test_complete_w_targets_survive_nineteen_method_closure(self):
+  self.assertEqual(len(self.data['qualifiedExamples']),3)
+  for e in self.data['qualifiedExamples']:
+   with self.subTest(example=e['id']):
+    before=copy.deepcopy(e);owner.PROOFS['w-wing'](e);r=a.require_w_wing_suitable(e);self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),19);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming']);self.assertEqual(r['targetCount'],len(e['targets']))
+
 if __name__=='__main__':unittest.main()

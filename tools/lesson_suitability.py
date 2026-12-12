@@ -291,6 +291,27 @@ def xyz_wing_simpler_deductions(grid,cs):
 def require_xyz_wing_suitable(example):
  return _require_suitable(example,XYZ_WING_SIMPLER_RULES,'XYZ-Wing: preceding basic, fish, link and XY-Wing methods plus local quadruples and their repeated deductions',xyz_wing_simpler_deductions)
 
+def xyz_wing_deductions(grid,cs):
+ """Every complete three-note pivot and corresponding two bivalue wings."""
+ for pivot in sorted(cs):
+  if len(cs[pivot])!=3:continue
+  wings=sorted(i for i in PEERS[pivot]if len(cs.get(i,()))==2 and cs[i]<cs[pivot])
+  for a,b in combinations(wings,2):
+   common=cs[a]&cs[b]
+   if len(common)!=1 or cs[a]|cs[b]!=cs[pivot]:continue
+   digit=next(iter(common));pattern={'pivot':pivot,'wings':[a,b],'digits':sorted(cs[pivot]),'digit':digit}
+   targets,_,_=_basis._wings('xyz-wing',pattern,cs)
+   if targets:yield witness('xyz-wing',None,[pivot,a,b],cs[pivot],targets,pattern=pattern)
+
+W_WING_SIMPLER_RULES=XYZ_WING_SIMPLER_RULES+('xyz-wing',)
+
+def w_wing_simpler_deductions(grid,cs):
+ yield from xyz_wing_simpler_deductions(grid,cs)
+ yield from xyz_wing_deductions(grid,cs)
+
+def require_w_wing_suitable(example):
+ return _require_suitable(example,W_WING_SIMPLER_RULES,'W-Wing: all nineteen preceding basic, fish, link and wing methods plus local quadruples and their repeated deductions',w_wing_simpler_deductions)
+
 
 def require_pointing_suitable(example):
  digit=example.get('digit');cells=example.get('targets')
