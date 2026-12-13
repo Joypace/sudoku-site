@@ -2,11 +2,15 @@
 
 Cells and unit indices are zero-based; digits are 1–9. Targets are
 ``[cell, digit]`` pairs. Branches are lists of those pairs: one exhaustive
-founding-cell choice followed exclusively by naked or hidden singles.
+founding-cell or complete unit-digit choice followed exclusively by naked or hidden singles.
 Uniqueness and native Core/UI behavior remain separate admission gates.
 """
 
 import re
+import importlib.util
+from pathlib import Path
+_choice_spec=importlib.util.spec_from_file_location("ordinary_complete_choice_sets",Path(__file__).with_name("lesson_choice_sets.py"))
+_choice_sets=importlib.util.module_from_spec(_choice_spec);_choice_spec.loader.exec_module(_choice_sets)
 
 
 UNITS = (
@@ -392,7 +396,23 @@ def _empty_rectangle_focus_branches(e,grid,cs,targets):
         _require(all(state[j]!=v and v not in current.get(j,())for j,v in targets),'Every complete ER target must be excluded in every case')
 
 
+def _constraint_choice_branches(e,grid,cs,targets):
+    cover=e['branchCoverage'];_require(type(cover)is dict and set(cover)=={'kind','constraint'}and cover['kind']=='constraint-choice-set','Explicit complete constraint required')
+    branches=e['branches'];_require(type(branches)is list and all(type(b)is list and b for b in branches),'Nonempty constraint branches required')
+    starts=[list(_choice(b[0]))for b in branches];_choice_sets.validate(starts,cover['constraint'],cs)
+    for branch in branches:
+        state=grid.copy();current=cs
+        for n,raw in enumerate(branch):
+            i,d=_choice(raw);_require(d in current.get(i,()),'Constraint trial fill must be available')
+            if n:_require((i,d)in _forced(state,current),'After the founding choice, only actual singles are allowed')
+            state[i]=d;current=_candidates(state);_consistent(state,current)
+            reached=all(state[j]!=v and v not in current.get(j,())for j,v in targets)
+            _require(not reached or n==len(branch)-1,'Stop once every advertised target is excluded')
+        _require(all(state[j]!=v and v not in current.get(j,())for j,v in targets),'Every complete target must be excluded in every constraint case')
+
+
 def _turbot_focus_branches(e,grid,cs,targets):
+ if e['branchCoverage'].get('kind')=='constraint-choice-set':return _constraint_choice_branches(e,grid,cs,targets)
  p=e['pattern'];d=p['digit'];places=[p['links'][0][1],p['links'][1][1]];cover=e['branchCoverage']
  _require(type(cover)is dict and set(cover)=={'kind','digit','positions'},'Exact Turbot focus coverage required')
  _require(cover['kind']=='turbot-outer-digit-cover'and type(cover['digit'])is int and cover['digit']==d and type(cover['positions'])is list and all(type(i)is int for i in cover['positions'])and cover['positions']==places,'Both outer conjugate ends required, in pattern order')

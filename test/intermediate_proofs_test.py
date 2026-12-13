@@ -222,5 +222,29 @@ class TurbotFocusCoverageTests(unittest.TestCase):
                 if change=='incomplete-link':bad['pattern']['links'][0][0]=80
                 with self.subTest(change=change),self.assertRaises(ValueError):p.validate_pattern('turbot-fish',bad)
 
+
+class CompleteConstraintTurbotTrials(unittest.TestCase):
+    def examples(self):
+        raw=json.loads((Path(__file__).parent/'fixtures/turbot_suitability.json').read_bytes())['qualifiedExamples'];out=[]
+        for original in raw:
+            e=copy.deepcopy(original);pattern=e['pattern'];a,b=pattern['links'][0];f=pattern['links'][1][1];d=pattern['digit'];unit=pattern['units'][0];starts=sorted([a,b]);group={'kind':'unit-digit',**unit,'digit':d,'choices':[[i,d]for i in starts]}
+            e['branchCoverage']={'kind':'constraint-choice-set','constraint':group};e['branches']=[[[i,d]]if i==b else[[i,d],[f,d]]for i in starts];out.append(e)
+        return out
+    def test_user_column_four_choice_then_forced_box_seven_digit(self):
+        rows=self.examples();self.assertEqual(rows[0]['branches'],[[[21,4]],[[75,4],[64,4]]])
+        for e in rows:
+            before=copy.deepcopy(e);p.validate_pattern('turbot-fish',e);self.assertEqual(e,before)
+    def test_incomplete_set_wrong_first_choice_nonforced_tail_and_padding_reject(self):
+        for original in self.examples():
+            for change in ['missing-case','nonexclusive-start','wrong-tail','extra-fill','trim-target','wrong-constraint']:
+                e=copy.deepcopy(original)
+                if change=='missing-case':e['branches'].pop()
+                if change=='nonexclusive-start':e['branches'][1]=[e['branches'][1][-1]]
+                if change=='wrong-tail':e['branches'][1][-1]=e['branches'][0][0]
+                if change=='extra-fill':e['branches'][0].append([80,e['pattern']['digit']])
+                if change=='trim-target':e['targets'].pop()
+                if change=='wrong-constraint':e['branchCoverage']['constraint']['unitIndex']=(e['branchCoverage']['constraint']['unitIndex']+1)%9
+                with self.subTest(change=change),self.assertRaises(ValueError):p.validate_pattern('turbot-fish',e)
+
 if __name__ == '__main__':
     unittest.main()
