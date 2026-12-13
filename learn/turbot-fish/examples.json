@@ -1,323 +1,362 @@
 [
   {
-    "grid": "000000200810300900000009005000503090034000001000087003300000150056030009009025340",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "7decffdabb9e45dd",
-    "slug": "turbot-fish",
+    "branchCoverage": {
+      "digit": 4,
+      "kind": "turbot-outer-digit-cover",
+      "positions": [
+        21,
+        64
+      ]
+    },
+    "branches": [
+      [
+        [
+          21,
+          4
+        ]
+      ],
+      [
+        [
+          64,
+          4
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        0,
+        3,
+        9,
+        1
+      ],
+      [
+        6,
+        0,
+        3,
+        3
+      ],
+      [
+        8,
+        0,
+        1,
+        9
+      ]
+    ],
+    "grid": "000900005058701600000060070400000302007000400000800761820000546005600000610000800",
+    "id": "example-1",
+    "labels": [
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        7,
+        1,
+        4
+      ],
+      [
+        8,
+        2,
+        4
+      ],
+      [
+        8,
+        3,
+        4
+      ]
+    ],
+    "origin": "Sudoku Let’s Try practice position",
     "pattern": {
-      "digit": 1,
+      "bridge": {
+        "unit": "row",
+        "unitIndex": 8
+      },
+      "digit": 4,
+      "links": [
+        [
+          75,
+          21
+        ],
+        [
+          74,
+          64
+        ]
+      ],
       "units": [
         {
-          "unit": "row",
+          "unit": "column",
+          "unitIndex": 3
+        },
+        {
+          "unit": "box",
+          "unitIndex": 6
+        }
+      ]
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAkAAFBYcBYAAABgBwQAAAMCAHAAQAAAgAdhggAAVGAFYAAAYQAAgAAHupXF",
+    "slug": "turbot-fish",
+    "sourceFamily": "ffa077b6164a2858",
+    "targets": [
+      [
+        19,
+        4
+      ]
+    ],
+    "animation": "example-1.svg",
+    "scenarioSHA256": "1c3c8216607936e1c15dcc37ff68e2609bf90006dec906371e76f755e279c75d",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "64ab461d007cb71a7c1693b2027d356e6d25d3030b84e7465aca2c21ae032c28",
+      "recordingSHA256": "72cf1780f309a1b8bf2190ae7d242e2be7e1913730b0059c7e06a55b03cf5abd",
+      "traceSHA256": "8032a583d8e1e09b27c02f5290cff52ab2b958420cc3ba464a233eab9c1df32c"
+    },
+    "productionRecipeSHA256": "1795a124e1779cee99c0a08003271b2cd0f4eadc9d248f945f4a965519db2236",
+    "productionTimelineSHA256": "b02eaa7636b745bd7a0c78523d6849fb57fdbdb62bb1a33ca1a2fd37e2384650"
+  },
+  {
+    "branchCoverage": {
+      "digit": 1,
+      "kind": "turbot-outer-digit-cover",
+      "positions": [
+        23,
+        38
+      ]
+    },
+    "branches": [
+      [
+        [
+          23,
+          1
+        ]
+      ],
+      [
+        [
+          38,
+          1
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        0,
+        5,
+        9,
+        1
+      ],
+      [
+        3,
+        0,
+        1,
+        9
+      ],
+      [
+        3,
+        0,
+        3,
+        3
+      ]
+    ],
+    "grid": "000400010500003900000020006007200000050008700009000001005009800180600000930000104",
+    "id": "example-2",
+    "labels": [
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ]
+    ],
+    "origin": "Sudoku Let’s Try practice position",
+    "pattern": {
+      "bridge": {
+        "unit": "row",
+        "unitIndex": 3
+      },
+      "digit": 1,
+      "links": [
+        [
+          32,
+          23
+        ],
+        [
+          28,
+          38
+        ]
+      ],
+      "units": [
+        {
+          "unit": "column",
+          "unitIndex": 5
+        },
+        {
+          "unit": "box",
+          "unitIndex": 3
+        }
+      ]
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAQAAQUAADkAAAAgAGAHIAAABQAIcAAJAAABAFAJgAGAYAAAkwAAEEC3UsdA",
+    "slug": "turbot-fish",
+    "sourceFamily": "86d897139e050a10",
+    "targets": [
+      [
+        20,
+        1
+      ]
+    ],
+    "animation": "example-2.svg",
+    "scenarioSHA256": "fccf3b70bfb3fa0695a3d2ddc8a1651a0f17cdbf5f0d741c4eeba5423becff1c",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "a4e0efb1bbc026612ae9d446df2d82ad6dd4dadbf3c92ba8d37022eff475b5f1",
+      "recordingSHA256": "08dba753a33e5404bc03acab165ea310fc5885a3ed4e5f8c51d40f7e68d9a7a9",
+      "traceSHA256": "58dd469066b072c9d5624d8060a1dff20cb2252466d757718d12e3a529666ee0"
+    },
+    "productionRecipeSHA256": "f2b6867dcae19616f70acf1babe101ee71be7a27e4327eca81079ca90f290a7c",
+    "productionTimelineSHA256": "da07588f7e8d7a45185f5d3e288bc53eed652a4a882fd993d49bd32b29cafa41"
+  },
+  {
+    "branchCoverage": {
+      "digit": 7,
+      "kind": "turbot-outer-digit-cover",
+      "positions": [
+        17,
+        48
+      ]
+    },
+    "branches": [
+      [
+        [
+          17,
+          7
+        ]
+      ],
+      [
+        [
+          48,
+          7
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        0,
+        8,
+        9,
+        1
+      ],
+      [
+        3,
+        0,
+        1,
+        9
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "grid": "700003250001000030000080001400900000070800600008005003607400000090070000005008002",
+    "id": "example-3",
+    "labels": [
+      [
+        1,
+        8,
+        7
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        3,
+        8,
+        7
+      ],
+      [
+        5,
+        3,
+        7
+      ]
+    ],
+    "origin": "Sudoku Let’s Try practice position",
+    "pattern": {
+      "bridge": {
+        "unit": "row",
+        "unitIndex": 3
+      },
+      "digit": 7,
+      "links": [
+        [
+          35,
+          17
+        ],
+        [
+          32,
+          48
+        ]
+      ],
+      "units": [
+        {
+          "unit": "column",
           "unitIndex": 8
         },
         {
           "unit": "box",
           "unitIndex": 4
         }
-      ],
-      "links": [
-        [
-          75,
-          72
-        ],
-        [
-          48,
-          31
-        ]
-      ],
-      "bridge": {
-        "unit": "column",
-        "unitIndex": 3
-      }
+      ]
     },
-    "targets": [
-      [
-        27,
-        1
-      ]
-    ],
-    "branches": [
-      [
-        [
-          72,
-          1
-        ]
-      ],
-      [
-        [
-          72,
-          7
-        ],
-        [
-          75,
-          1
-        ],
-        [
-          31,
-          1
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        8,
-        0,
-        1,
-        9
-      ],
-      [
-        3,
-        3,
-        3,
-        3
-      ],
-      [
-        0,
-        3,
-        9,
-        1
-      ]
-    ],
-    "labels": [
-      [
-        3,
-        4,
-        1
-      ],
-      [
-        5,
-        3,
-        1
-      ],
-      [
-        8,
-        0,
-        1
-      ],
-      [
-        8,
-        3,
-        1
-      ]
-    ],
-    "id": "example-1",
-    "animation": "example-1.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAAAIAgQMAkAAAAJAFAAUDCQA0AAABAACHADMAAAFQBWAwAJAJAlNABVwmus",
-    "scenarioSHA256": "a7a78ef088820f2e4798073f70336bd859816e2be8439970ef178784157e2678"
-  },
-  {
-    "grid": "000010609690004801080096734000009106068001390000063240000135460006902513315640900",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "e7b86de1cd0d5782",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcAADJQABAAAwAACAABQAkAAABwgAYAAIAFADYHQAAACQBwAAAFAIACCK0LFz",
     "slug": "turbot-fish",
-    "pattern": {
-      "digit": 7,
-      "units": [
-        {
-          "unit": "column",
-          "unitIndex": 7
-        },
-        {
-          "unit": "box",
-          "unitIndex": 7
-        }
-      ],
-      "links": [
-        [
-          79,
-          34
-        ],
-        [
-          77,
-          67
-        ]
-      ],
-      "bridge": {
-        "unit": "row",
-        "unitIndex": 8
-      }
-    },
+    "sourceFamily": "972b0d984c38d359",
     "targets": [
       [
-        31,
+        12,
         7
       ]
     ],
-    "branches": [
-      [
-        [
-          67,
-          7
-        ]
-      ],
-      [
-        [
-          67,
-          8
-        ],
-        [
-          77,
-          7
-        ],
-        [
-          34,
-          7
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        0,
-        7,
-        9,
-        1
-      ],
-      [
-        6,
-        3,
-        3,
-        3
-      ],
-      [
-        8,
-        0,
-        1,
-        9
-      ]
-    ],
-    "labels": [
-      [
-        3,
-        7,
-        7
-      ],
-      [
-        7,
-        4,
-        7
-      ],
-      [
-        8,
-        5,
-        7
-      ],
-      [
-        8,
-        7,
-        7
-      ]
-    ],
-    "id": "example-2",
-    "animation": "example-2.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAAQYJaQAEgBCACWc0AAAJEGBoABOQAABjJAAAE1RgAGkCUTMVZAkAC_6QdT",
-    "scenarioSHA256": "40e06e8bd4c6379e39e358304745d320b751ab1e8d3d1e9f1b445ea18b64a105"
-  },
-  {
-    "grid": "300000000200095700500130000109028000860000002752010008000400200015200004420001697",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
-    "sourceFamily": "2854e41a042d76ec",
-    "slug": "turbot-fish",
-    "pattern": {
-      "digit": 3,
-      "units": [
-        {
-          "unit": "row",
-          "unitIndex": 8
-        },
-        {
-          "unit": "box",
-          "unitIndex": 3
-        }
-      ],
-      "links": [
-        [
-          74,
-          75
-        ],
-        [
-          38,
-          28
-        ]
-      ],
-      "bridge": {
-        "unit": "column",
-        "unitIndex": 2
-      }
-    },
-    "targets": [
-      [
-        30,
-        3
-      ]
-    ],
-    "branches": [
-      [
-        [
-          28,
-          3
-        ]
-      ],
-      [
-        [
-          28,
-          4
-        ],
-        [
-          38,
-          3
-        ],
-        [
-          75,
-          3
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        8,
-        0,
-        1,
-        9
-      ],
-      [
-        3,
-        0,
-        3,
-        3
-      ],
-      [
-        0,
-        2,
-        9,
-        1
-      ]
-    ],
-    "labels": [
-      [
-        3,
-        1,
-        3
-      ],
-      [
-        4,
-        2,
-        3
-      ],
-      [
-        8,
-        2,
-        3
-      ],
-      [
-        8,
-        3,
-        3
-      ]
-    ],
-    "id": "example-3",
     "animation": "example-3.svg",
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABMAAAAAIACVcAUAEwAAEJAoAAhgAAACdSAQAIAAQAIAAVIAAEQgABaXC-2VO6",
-    "scenarioSHA256": "ea95c2bf0948a611ba0eb75f3dccf57da73154fb00b6bcc0f46507704efe053e"
+    "scenarioSHA256": "6194df558d3d8e25cda53be252f2658aed4e862599162a22c558b5ec406c47d6",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "acd2c9a551d05ba5b57eedfc8fb8d0f318474c5d48d2f07e5eecdb53a692c419",
+      "recordingSHA256": "bddc924d33fc1cc26e8fe79449198b43a0a7b54630e55be8552f434c938dd7f4",
+      "traceSHA256": "3b0347458980bee6c899a1c128c6bd8a0848b937207ebb27e1744f96f7623d05"
+    },
+    "productionRecipeSHA256": "ce0b160d7d7aebcf95f709d1853abf26ca72d97a59f02025b278717192bc86e0",
+    "productionTimelineSHA256": "c114fdf8153bc6e08a689a64eb54dee0fdc4d0f4baacff2fd5b52f234bda3400"
   }
 ]
