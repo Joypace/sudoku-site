@@ -392,6 +392,18 @@ def _empty_rectangle_focus_branches(e,grid,cs,targets):
         _require(all(state[j]!=v and v not in current.get(j,())for j,v in targets),'Every complete ER target must be excluded in every case')
 
 
+def _turbot_focus_branches(e,grid,cs,targets):
+ p=e['pattern'];d=p['digit'];places=[p['links'][0][1],p['links'][1][1]];cover=e['branchCoverage']
+ _require(type(cover)is dict and set(cover)=={'kind','digit','positions'},'Exact Turbot focus coverage required')
+ _require(cover['kind']=='turbot-outer-digit-cover'and type(cover['digit'])is int and cover['digit']==d and type(cover['positions'])is list and all(type(i)is int for i in cover['positions'])and cover['positions']==places,'Both outer conjugate ends required, in pattern order')
+ branches=e['branches'];_require(type(branches)is list and len(branches)==2 and all(type(b)is list and len(b)==1 for b in branches),'One direct technique-digit fill per Turbot case')
+ _require([_choice(b[0])for b in branches]==[(i,d)for i in places],'Exact technique-digit Turbot first fills required')
+ for i in places:
+  _require(d in cs.get(i,()),'Available Turbot focus position required')
+  state=grid.copy();state[i]=d;current=_candidates(state);_consistent(state,current)
+  _require(all(state[j]!=v and v not in current.get(j,())for j,v in targets),'Every complete Turbot target must be opposed in every case')
+
+
 def _appearance(raw, expected, width, name):
     _require(type(raw) is list, f'Missing {name}')
     for item in raw:
@@ -445,6 +457,7 @@ def validate_pattern(slug, e):
         if 'branchCoverage'in e:
             if slug=='hidden-triple':_hidden_triple_focus_branches(e,grid,cs,targets)
             elif slug=='empty-rectangle':_empty_rectangle_focus_branches(e,grid,cs,targets)
+            elif slug=='turbot-fish':_turbot_focus_branches(e,grid,cs,targets)
             else:
                 _require(slug=='swordfish','Explicit fish coverage is scoped to Swordfish')
                 _fish_unit_branches(e,grid,cs,targets)

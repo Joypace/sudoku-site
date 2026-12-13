@@ -297,4 +297,26 @@ class EmptyRectangleSuitabilityTests(unittest.TestCase):
   for e in self.data['qualifiedExamples']:
    before=copy.deepcopy(e);owner.PROOFS['empty-rectangle'](e);r=a.require_empty_rectangle_suitable(e);self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),20);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming']);self.assertEqual(r['targetCount'],len(e['targets']))
 
+
+class TurbotSuitabilityTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):cls.data=json.loads((HERE/'fixtures/turbot_suitability.json').read_bytes())
+ def test_old_turbot_examples_have_simpler_same_target_deductions(self):
+  for e,method in zip(self.data['legacyExamples'],['pointing','naked-single','two-string-kite']):
+   before=copy.deepcopy(e)
+   with self.subTest(example=e['id']),self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_turbot_suitable(e)
+   self.assertEqual(e,before);self.assertEqual(caught.exception.witness['technique'],method);self.assertTrue(a.targets_for(e)&set(map(tuple,caught.exception.witness['matchingTargets'])))
+ def test_empty_rectangle_is_an_additional_same_target_guard(self):
+  e=self.data['earlierER'];owner.PROOFS['empty-rectangle'](e);self.assertTrue(a.require_empty_rectangle_suitable(e)['fixedPoint'])
+  with self.assertRaises(a.SimplerTechniqueFound)as caught:a.require_turbot_suitable(e)
+  self.assertEqual(caught.exception.witness['technique'],'empty-rectangle')
+ def test_empty_rectangle_enumeration_preserves_row_column_roles_under_transposition(self):
+  e=self.data['earlierER'];g=list(map(int,e['grid']));turn=lambda i:i%9*9+i//9
+  raw=list(a.empty_rectangle_deductions(g,a._candidates(g)));self.assertTrue(raw);gt=[g[turn(i)]for i in range(81)];actual=list(a.empty_rectangle_deductions(gt,a._candidates(gt)))
+  expected={(w['pattern']['digit'],tuple(sorted((turn(i),d)for i,d in w['eliminations'])))for w in raw};found={(w['pattern']['digit'],tuple(sorted(map(tuple,w['eliminations']))))for w in actual};self.assertEqual(expected,found)
+ def test_all_complete_turbot_targets_survive_twenty_one_method_closure(self):
+  self.assertEqual(len(self.data['qualifiedExamples']),3)
+  for e in self.data['qualifiedExamples']:
+   before=copy.deepcopy(e);owner.PROOFS['turbot-fish'](e);r=a.require_turbot_suitable(e);self.assertEqual(e,before);self.assertEqual(len(r['checkedRules']),21);self.assertTrue(r['fixedPoint']);self.assertTrue(r['noTargetTrimming']);self.assertEqual(r['targetCount'],len(e['targets']))
+
 if __name__=='__main__':unittest.main()

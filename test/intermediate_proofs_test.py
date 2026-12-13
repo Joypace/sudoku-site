@@ -202,5 +202,25 @@ class EmptyRectangleFocusCoverageTests(unittest.TestCase):
                 if change=='digit-type':bad['branchCoverage']['digit']=True
                 with self.subTest(change=change),self.assertRaises(ValueError):p.validate_pattern('empty-rectangle',bad)
 
+
+class TurbotFocusCoverageTests(unittest.TestCase):
+    def examples(self):return json.loads((Path(__file__).parent/'fixtures/turbot_suitability.json').read_bytes())['qualifiedExamples']
+    def test_both_outer_end_cases_fill_the_technique_digit_once(self):
+        for e in self.examples():
+            before=copy.deepcopy(e);p.validate_pattern('turbot-fish',e);self.assertEqual(e,before);self.assertEqual(len(e['branches']),2)
+    def test_missing_case_off_digit_padding_target_and_type_mutations_reject(self):
+        for e in self.examples():
+            for change in ['case','first','extra','target','position','digit-type','wrong-end','incomplete-link']:
+                bad=copy.deepcopy(e)
+                if change=='case':bad['branches'].pop()
+                if change=='first':bad['branches'][0][0][1]=1 if e['pattern']['digit']!=1 else 2
+                if change=='extra':bad['branches'][0].append([80,e['pattern']['digit']])
+                if change=='target':bad['targets'].pop()
+                if change=='position':bad['branchCoverage']['positions'][0]=float(bad['branchCoverage']['positions'][0])
+                if change=='digit-type':bad['branchCoverage']['digit']=True
+                if change=='wrong-end':bad['branchCoverage']['positions'][0]=bad['pattern']['links'][0][0]
+                if change=='incomplete-link':bad['pattern']['links'][0][0]=80
+                with self.subTest(change=change),self.assertRaises(ValueError):p.validate_pattern('turbot-fish',bad)
+
 if __name__ == '__main__':
     unittest.main()

@@ -350,3 +350,34 @@ def require_claiming_suitable(example):
  if type(digit)is not int or not 1<=digit<=9:raise ValueError('Typed Claiming digit required')
  if type(cells)is not list or any(type(i)is not int or not 0<=i<81 for i in cells):raise ValueError('Typed Claiming target cells required')
  return _require_suitable({**example,'targets':[[i,digit]for i in cells]},('full-house','naked-single','hidden-single'),'Claiming: strictly simpler singles and repeated closure',lambda grid,cs:deductions(grid,cs,3))
+
+
+def empty_rectangle_deductions(grid,cs):
+ for box in range(9):
+  unit=UNITS[18+box]
+  for digit in range(1,10):
+   live={i for i in unit if digit in cs.get(i,())}
+   if not 3<=len(live)<=4:continue
+   for r in range(box//3*3,box//3*3+3):
+    for c in range(box%3*3,box%3*3+3):
+     if r*9+c in live:continue
+     ra={i for i in live if i//9==r};ca={i for i in live if i%9==c}
+     if not ra or not ca or ra|ca!=live:continue
+     for kind in ['row','column']:
+      for n in range(9):
+       a=n*9+c if kind=='row'else r*9+n
+       if a in unit or digit not in cs.get(a,()):continue
+       link=sorted(i for i in UNITS[n+(9 if kind=='column'else 0)]if digit in cs.get(i,()))
+       if len(link)!=2 or a not in link:continue
+       b=next(i for i in link if i!=a)
+       if b in unit:continue
+       p={'boxIndex':box,'row':r,'col':c,'link':[a,b],'unit':kind,'unitIndex':n,'digit':digit}
+       targets,_,_=_basis._empty_rectangle(p,cs)
+       if targets:yield witness('empty-rectangle',18+box,[*live,a,b],[digit],targets,pattern=p)
+
+TURBOT_SIMPLER_RULES=EMPTY_RECTANGLE_SIMPLER_RULES+('empty-rectangle',)
+def turbot_simpler_deductions(grid,cs):
+ yield from empty_rectangle_simpler_deductions(grid,cs)
+ yield from empty_rectangle_deductions(grid,cs)
+def require_turbot_suitable(example):
+ return _require_suitable(example,TURBOT_SIMPLER_RULES,'Turbot Fish: all twenty-one preceding methods and repeated closure',turbot_simpler_deductions)
