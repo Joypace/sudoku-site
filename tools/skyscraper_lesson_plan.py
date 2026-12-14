@@ -7,6 +7,10 @@ qualification. This proposal does not infer those facts from a valid old tree.
 import json
 import hashlib
 import copy
+import importlib.util
+from pathlib import Path
+_choice_spec=importlib.util.spec_from_file_location('public_complete_choice_sets',Path(__file__).with_name('lesson_choice_sets.py'))
+_choice_sets=importlib.util.module_from_spec(_choice_spec);_choice_spec.loader.exec_module(_choice_sets)
 
 
 def require(ok, message):
@@ -271,9 +275,10 @@ def _validate_turbot(example,plan,cs):
     p=example['pattern'];d=p['digit'];integer(d,1,9)
     require(type(plan['focusDigit'])is int and plan['focusDigit']==d,'Technique digit required')
     highlight={k:example[k]for k in ['frames','labels']};require(same(plan['highlight'],highlight),'Exact proved strong and weak link highlight required')
-    cover={'kind':'turbot-outer-digit-cover',**p,'positions':example['branchCoverage']['positions'],'exclusive':False}
-    require(same(plan['coverage'],cover),'Complete outer-end digit cover required')
-    require(same(plan['demonstrationBranches'],example['branches']),'Every Turbot copy directly fills its technique digit, without padding')
+    expected={'kind':'unit-digit',**p['units'][0],'digit':d,'choices':[[i,d]for i in sorted(p['links'][0])]}
+    require(same(plan['coverage'],expected)and same(example['branchCoverage'],{'kind':'constraint-choice-set','constraint':expected}),'One complete declared conjugate constraint required')
+    _choice_sets.validate([b[0]for b in plan['demonstrationBranches']],expected,cs)
+    require(same(plan['demonstrationBranches'],example['branches']),'Complete constraint choices and actual SINGLE consequences differ')
     return highlight
 
 
@@ -353,7 +358,7 @@ def validate_lesson_document(document, certificate_bytes, *, proof, position, sh
     e = json.loads(certificate_bytes)
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
-    require(document['protocol'] == 'lesson-experience-v5' and
+    require(document['protocol'] == ('lesson-experience-v6'if document.get('profile')=='turbot-fish'else'lesson-experience-v5') and
             document['slug'] == document['profile'] and document['profile'] in ('skyscraper','two-string-kite','xy-wing','swordfish','x-wing','naked-pair','hidden-pair','pointing','claiming','locked-pair','naked-triple','locked-triple','hidden-triple','xyz-wing','w-wing','empty-rectangle','turbot-fish'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
@@ -485,7 +490,7 @@ def validate_scenario(scene, plan, certificate):
         'setup', 'highlight', 'steps', 'expected', 'minimumDurationMs',
         'finalProofHoldMs', 'copyText'}, 'Exact new demonstration scenario required')
     integer(scene['schema'], 1, 1)
-    require(scene['protocol'] == 'lesson-experience-v5' and scene['style'] == 'chill',
+    require(scene['protocol'] == ('lesson-experience-v6'if plan.get('profile')=='turbot-fish'else'lesson-experience-v5') and scene['style'] == 'chill',
             'New v5 Chill scenario required')
     require(scene['grid'] == plan['grid'] == certificate['grid'] and
             same(scene['setup'], []), 'Original givens only; no setup')

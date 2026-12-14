@@ -1,12 +1,24 @@
 [
   {
+    "animation": "example-1.svg",
     "branchCoverage": {
-      "digit": 4,
-      "kind": "turbot-outer-digit-cover",
-      "positions": [
-        21,
-        64
-      ]
+      "constraint": {
+        "choices": [
+          [
+            21,
+            4
+          ],
+          [
+            75,
+            4
+          ]
+        ],
+        "digit": 4,
+        "kind": "unit-digit",
+        "unit": "column",
+        "unitIndex": 3
+      },
+      "kind": "constraint-choice-set"
     },
     "branches": [
       [
@@ -16,6 +28,10 @@
         ]
       ],
       [
+        [
+          75,
+          4
+        ],
         [
           64,
           4
@@ -94,6 +110,20 @@
         }
       ]
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "80e6b67d1de9992521c1e42ce2f9d6c6035390fff8fcd40bcc7a34c38e0bb14c",
+      "recordingSHA256": "874b720f74c0f2e9ea69a487d562066c1130536e37dcfd7ef99f24703ae87d15",
+      "traceSHA256": "ba0bd1fe627df8f8027ee214682e1ae3d3bda7fbbe460bc53340256142af7245"
+    },
+    "productionRecipeSHA256": "3c5a42b71e9e057807d6b54e47abf6ab519b195ddd86ea3cf6bff2db30aa4428",
+    "productionTimelineSHA256": "c1181dc481222dc589ed14b0af0fcb8857969e8a95aed6a506f35721f7e78653",
+    "scenarioSHA256": "73b4fad360b701d8d0f1e2b783d046e961cf8f0be0025a2e53cf947d9ea666f2",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAkAAFBYcBYAAABgBwQAAAMCAHAAQAAAgAdhggAAVGAFYAAAYQAAgAAHupXF",
     "slug": "turbot-fish",
     "sourceFamily": "ffa077b6164a2858",
@@ -102,31 +132,28 @@
         19,
         4
       ]
-    ],
-    "animation": "example-1.svg",
-    "scenarioSHA256": "1c3c8216607936e1c15dcc37ff68e2609bf90006dec906371e76f755e279c75d",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "64ab461d007cb71a7c1693b2027d356e6d25d3030b84e7465aca2c21ae032c28",
-      "recordingSHA256": "72cf1780f309a1b8bf2190ae7d242e2be7e1913730b0059c7e06a55b03cf5abd",
-      "traceSHA256": "8032a583d8e1e09b27c02f5290cff52ab2b958420cc3ba464a233eab9c1df32c"
-    },
-    "productionRecipeSHA256": "1795a124e1779cee99c0a08003271b2cd0f4eadc9d248f945f4a965519db2236",
-    "productionTimelineSHA256": "b02eaa7636b745bd7a0c78523d6849fb57fdbdb62bb1a33ca1a2fd37e2384650"
+    ]
   },
   {
+    "animation": "example-2.svg",
     "branchCoverage": {
-      "digit": 1,
-      "kind": "turbot-outer-digit-cover",
-      "positions": [
-        23,
-        38
-      ]
+      "constraint": {
+        "choices": [
+          [
+            23,
+            1
+          ],
+          [
+            32,
+            1
+          ]
+        ],
+        "digit": 1,
+        "kind": "unit-digit",
+        "unit": "column",
+        "unitIndex": 5
+      },
+      "kind": "constraint-choice-set"
     },
     "branches": [
       [
@@ -136,6 +163,10 @@
         ]
       ],
       [
+        [
+          32,
+          1
+        ],
         [
           38,
           1
@@ -214,6 +245,20 @@
         }
       ]
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "4d6eb8ee8c2f33bf654bd8baf7fbd8c92337a2bdf372b3d5e5d43c074ce1972f",
+      "recordingSHA256": "4cb1fc8f2c03dc0a0102ca0869a6d262b4412c7558ee255880cd4d6b6e1e20e4",
+      "traceSHA256": "e5c69cacbd57a99dcda01c4e899a9fe6c362a54262e84cd8efe5bbd921f2dc26"
+    },
+    "productionRecipeSHA256": "58ad230c4fe73ec83131f15a6c22cea025edc0cb606ad69d498b3383170aaedf",
+    "productionTimelineSHA256": "5f8c1f6d6c95380b568a84d2a9f23defc0033700701d90893a5d273811d120a0",
+    "scenarioSHA256": "a0da424b2941ea83b9c7175737934e03636b3386aad231ccc821e2757f1bf658",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAQAAQUAADkAAAAgAGAHIAAABQAIcAAJAAABAFAJgAGAYAAAkwAAEEC3UsdA",
     "slug": "turbot-fish",
     "sourceFamily": "86d897139e050a10",
@@ -222,31 +267,28 @@
         20,
         1
       ]
-    ],
-    "animation": "example-2.svg",
-    "scenarioSHA256": "fccf3b70bfb3fa0695a3d2ddc8a1651a0f17cdbf5f0d741c4eeba5423becff1c",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "a4e0efb1bbc026612ae9d446df2d82ad6dd4dadbf3c92ba8d37022eff475b5f1",
-      "recordingSHA256": "08dba753a33e5404bc03acab165ea310fc5885a3ed4e5f8c51d40f7e68d9a7a9",
-      "traceSHA256": "58dd469066b072c9d5624d8060a1dff20cb2252466d757718d12e3a529666ee0"
-    },
-    "productionRecipeSHA256": "f2b6867dcae19616f70acf1babe101ee71be7a27e4327eca81079ca90f290a7c",
-    "productionTimelineSHA256": "da07588f7e8d7a45185f5d3e288bc53eed652a4a882fd993d49bd32b29cafa41"
+    ]
   },
   {
+    "animation": "example-3.svg",
     "branchCoverage": {
-      "digit": 7,
-      "kind": "turbot-outer-digit-cover",
-      "positions": [
-        17,
-        48
-      ]
+      "constraint": {
+        "choices": [
+          [
+            17,
+            7
+          ],
+          [
+            35,
+            7
+          ]
+        ],
+        "digit": 7,
+        "kind": "unit-digit",
+        "unit": "column",
+        "unitIndex": 8
+      },
+      "kind": "constraint-choice-set"
     },
     "branches": [
       [
@@ -256,6 +298,10 @@
         ]
       ],
       [
+        [
+          35,
+          7
+        ],
         [
           48,
           7
@@ -334,6 +380,20 @@
         }
       ]
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "cff072550440e9cb448cec4d2fc5517729f4b506d8b2bfa43b24736493c79cac",
+      "recordingSHA256": "7aee9658ddc9bebaacbf6eb5ceb2ddcace2c4889a427085f015f767c97b236da",
+      "traceSHA256": "9adcfbdc65cd3dc6cbfec311e6f393d8ac6aab62bd845bc2fdaf183c5579ff9b"
+    },
+    "productionRecipeSHA256": "1508f75294e1dfd9e59923bb4a50215a59295ec40ba5ccd26f7490599d7af959",
+    "productionTimelineSHA256": "9e5ccd8c6e925aef3147c2697c72276656238d98639153faaae55aa82b71cf8d",
+    "scenarioSHA256": "a164905b4910f7cf49fd1a52444a2eb01eeef27eee17320ca9b2cd1b15d9e0ac",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcAADJQABAAAwAACAABQAkAAABwgAYAAIAFADYHQAAACQBwAAAFAIACCK0LFz",
     "slug": "turbot-fish",
     "sourceFamily": "972b0d984c38d359",
@@ -342,21 +402,6 @@
         12,
         7
       ]
-    ],
-    "animation": "example-3.svg",
-    "scenarioSHA256": "6194df558d3d8e25cda53be252f2658aed4e862599162a22c558b5ec406c47d6",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "acd2c9a551d05ba5b57eedfc8fb8d0f318474c5d48d2f07e5eecdb53a692c419",
-      "recordingSHA256": "bddc924d33fc1cc26e8fe79449198b43a0a7b54630e55be8552f434c938dd7f4",
-      "traceSHA256": "3b0347458980bee6c899a1c128c6bd8a0848b937207ebb27e1744f96f7623d05"
-    },
-    "productionRecipeSHA256": "ce0b160d7d7aebcf95f709d1853abf26ca72d97a59f02025b278717192bc86e0",
-    "productionTimelineSHA256": "c114fdf8153bc6e08a689a64eb54dee0fdc4d0f4baacff2fd5b52f234bda3400"
+    ]
   }
 ]
