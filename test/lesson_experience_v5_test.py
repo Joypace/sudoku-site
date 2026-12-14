@@ -235,25 +235,25 @@ class XWingPlanTests(unittest.TestCase):
 class NakedPairPlanTests(unittest.TestCase):
     def admit(self,row):
         return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
-    def test_both_original_assignments_preserved_with_same_first_reserved_digit(self):
+    def test_both_original_assignments_preserved_from_the_same_complete_cell(self):
         for row in fixture()['nakedPairPlans']:
             before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before)
-            self.assertEqual({frozenset(map(tuple,b))for b in row['plan']['demonstrationBranches']},{frozenset(map(tuple,b))for b in row['example']['branches']});self.assertTrue(all(b[0][1]==row['plan']['focusDigit']for b in row['plan']['demonstrationBranches']))
-    def test_pair_permutation_cover_and_first_focus_are_not_optional(self):
+            self.assertEqual({frozenset(map(tuple,b))for b in row['plan']['demonstrationBranches']},{frozenset(map(tuple,b))for b in row['example']['branches']});self.assertEqual([b[0]for b in row['plan']['demonstrationBranches']],row['plan']['coverage']['choices']);self.assertEqual(row['plan']['coverage']['kind'],'cell')
+    def test_complete_cell_choices_forced_partner_and_all_targets_are_required(self):
         for row in fixture()['nakedPairPlans']:
-            for mutate in [lambda p:p['coverage']['pair'].pop(),lambda p:p['demonstrationBranches'].pop(),lambda p:p['demonstrationBranches'][1].reverse(),lambda p:p['highlight']['labels'].pop(),lambda p:p['targets'].pop()]:
+            for mutate in [lambda p:p['coverage']['choices'].pop(),lambda p:p['demonstrationBranches'].pop(),lambda p:p['demonstrationBranches'][1].reverse(),lambda p:p['highlight']['labels'].pop(),lambda p:p['targets'].pop()]:
                 bad=copy.deepcopy(row);mutate(bad['plan'])
                 with self.assertRaises(ValueError):self.admit(bad)
 
 
-class NakedPairActualV5Tests(unittest.TestCase):
+class NakedPairCompleteCellActualTests(unittest.TestCase):
     validate=PublicV5Tests.validate
     reanchor_packet=PublicV5Tests.reanchor_packet
     def test_actual_pair_permutations_keep_all_targets_and_root_states(self):
         f=fixture()['nakedPair'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='naked-pair')
-        self.assertEqual(f,before);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[65,1],[70,9]],[[70,1],[65,9]]]);self.assertEqual(p['lessonPlan']['targets'],[[68,9],[71,1]])
-        self.assertEqual(f['acceptedReviewSHA256'],'a6e0f26bb0a9c724627cd433f675d5b636c5e030addeb4c27843f78b09ef0be8')
-    def test_second_copy_cannot_revert_to_an_off_focus_founder(self):
+        self.assertEqual(f,before);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[65,1],[70,9]],[[65,9],[70,1]]]);self.assertEqual(p['lessonPlan']['targets'],[[68,9],[71,1]])
+        self.assertEqual(f['acceptedReviewSHA256'],'1275d47f0accb356e2aea566a160e6ba884747c5a4f37a0ba98eaa76eae3b93c')
+    def test_second_copy_cannot_start_in_the_other_pair_cell(self):
         f=fixture()['nakedPair'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'][1].reverse();p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='naked-pair')
 
@@ -556,5 +556,10 @@ class RetiredNonexclusiveTurbotRejected(unittest.TestCase):
     validate=PublicV5Tests.validate
     def test_retired_real_capture_cannot_claim_complete_constraint_qualification(self):
         with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['turbotNonexclusiveLegacy'],trusted_slug='turbot-fish')
+
+class RetiredNakedPairNonexclusiveRejected(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    def test_old_two_position_capture_is_not_complete_cell_qualification(self):
+        with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['nakedPairNonexclusiveLegacy'],trusted_slug='naked-pair')
 
 if __name__ == '__main__': unittest.main()
