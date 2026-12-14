@@ -631,4 +631,3 @@ def _naked_pair_document(document, certificate_bytes, *, proof, position, share_
     plan['highlight'] = {k: h[k] for k in ['frames', 'labels']}
     # Original owning theorem already ran above, before presentation checks.
     return validate_plan(e, plan, proof=lambda slug, original: None, position=position)
-
