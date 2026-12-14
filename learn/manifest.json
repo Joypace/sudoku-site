@@ -89,7 +89,7 @@
     {
       "slug": "pointing",
       "title": "Pointing Pairs and Triples: a box reserves a line",
-      "description": "Explore pointing pairs and triples with three Dilemma puzzles, real App trial boards, overlay animations and links to play each exact starting grid.",
+      "description": "A box can force a digit onto one row or column.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -106,7 +106,7 @@
     {
       "slug": "claiming",
       "title": "Claiming: a line reserves a digit in a box",
-      "description": "Understand Claiming in rows and columns with three Dilemma examples, real copied boards, overlay animations and exact puzzle links.",
+      "description": "A row or column can reserve a digit’s place inside one box.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -123,7 +123,7 @@
     {
       "slug": "hidden-pair",
       "title": "Hidden Pair: two digits have only two places",
-      "description": "See Hidden Pairs in a row, column and box through three original Dilemma puzzles, native App trials and overlays, and playable starting-grid links.",
+      "description": "Two digits confined to the same two cells clear other notes from those cells.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -174,7 +174,7 @@
     {
       "slug": "hidden-triple",
       "title": "Hidden Triple: three digits reserve three cells",
-      "description": "Learn Hidden Triple with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Three digits confined to the same three cells clear their other notes.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -191,7 +191,7 @@
     {
       "slug": "x-wing",
       "title": "X-Wing: two choices, one conclusion",
-      "description": "Learn X-Wing with three real Sudoku examples, replayable app animations, copied-board overlays and links to play each starting position.",
+      "description": "Two rows using the same two columns can remove a shared note elsewhere.",
       "published": "2026-11-24",
       "examples": [
         {
@@ -208,7 +208,7 @@
     {
       "slug": "skyscraper",
       "title": "Skyscraper: compare the two roofs",
-      "description": "Learn Skyscraper with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Try a complete two-place choice and follow the linked pair.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -225,7 +225,7 @@
     {
       "slug": "two-string-kite",
       "title": "Two-String Kite: a row and column tied in one box",
-      "description": "Learn Two-String Kite with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A row pair and a column pair connect through a box.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -259,7 +259,7 @@
     {
       "slug": "swordfish",
       "title": "Swordfish: three lines, three crossing lines",
-      "description": "Learn Swordfish with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Three rows reserving three columns clear a digit from the other rows.",
       "published": "2026-11-25",
       "examples": [
         {
