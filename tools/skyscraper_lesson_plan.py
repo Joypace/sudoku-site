@@ -196,14 +196,14 @@ def _validate_naked_triple(example,plan,cs):
     return highlight
 
 
-CELL_CHOICE_V6=frozenset({'locked-triple','w-wing','xy-wing','xyz-wing'})
+CELL_CHOICE_V6=frozenset({'empty-rectangle','locked-triple','w-wing','xy-wing','xyz-wing'})
 
 
 def _validate_cell_choice(example,plan,cs,profile):
     """Wing lessons: every candidate of ONE pattern cell, then only actual SINGLE fills, stopping at the full goal."""
     require(type(plan)is dict and set(plan)=={'schema','profile','techniqueDigits','highlight','demonstrationBranches','coverage'},'Exact cell-choice plan required')
     integer(plan['schema'],1,1);require(plan['profile']==profile,'Trusted route required')
-    p=example['pattern'];cells=[p['pivot'],*p['wings']]if 'pivot' in p else list(p['cells'])if 'cells' in p else list(p['link'])
+    p=example['pattern'];cells=[p['pivot'],*p['wings']]if 'pivot' in p else list(p['cells'])if 'cells' in p else list(p['link'])if 'cells' in p else list(p['link'])
     require(same(plan['techniqueDigits'],sorted({*p.get('digits',[]),*([p['digit']]if 'digit' in p else[])})),'Technique digits required')
     if 'pivot' in p:highlight={'frames':[[i//9,i%9,1,1]for i in sorted(cells)],'labels':sorted([[i//9,i%9,v]for i in cells for v in cs[i]])}
     else:highlight={k:example[k]for k in ['frames','labels']}

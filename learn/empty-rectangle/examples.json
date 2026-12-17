@@ -1,229 +1,105 @@
 [
   {
-    "animation": "example-1.svg",
     "branchCoverage": {
-      "digit": 9,
+      "digit": 4,
       "kind": "empty-rectangle-pattern-digit-cover",
       "positions": [
-        24,
-        56,
-        74
+        31,
+        63,
+        65
       ]
     },
     "branches": [
       [
         [
-          24,
-          9
-        ]
-      ],
-      [
-        [
-          56,
-          9
-        ]
-      ],
-      [
-        [
-          74,
-          9
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        0,
-        6,
-        9,
-        1
-      ],
-      [
-        6,
-        0,
-        3,
-        3
-      ]
-    ],
-    "grid": "000900005058701600000060070400000302007000400000800761820000546005600000610000800",
-    "id": "example-1",
-    "labels": [
-      [
-        2,
-        6,
-        9
-      ],
-      [
-        6,
-        2,
-        9
-      ],
-      [
-        7,
-        0,
-        9
-      ],
-      [
-        7,
-        1,
-        9
-      ],
-      [
-        7,
-        6,
-        9
-      ],
-      [
-        8,
-        2,
-        9
-      ]
-    ],
-    "origin": "Sudoku Let’s Try practice position",
-    "pattern": {
-      "boxIndex": 6,
-      "col": 2,
-      "digit": 9,
-      "eliminations": [
-        [
-          20,
-          9
-        ]
-      ],
-      "link": [
-        69,
-        24
-      ],
-      "row": 7,
-      "unit": "column",
-      "unitIndex": 6
-    },
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAkAAFBYcBYAAABgBwQAAAMCAHAAQAAAgAdhggAAVGAFYAAAYQAAgAAHupXF",
-    "slug": "empty-rectangle",
-    "sourceFamily": "ffa077b6164a2858",
-    "targets": [
-      [
-        20,
-        9
-      ]
-    ],
-    "scenarioSHA256": "1932eee45f5cb7df89a7b14794b680c2bb16a645192149bcb7a393d7d7b5b641",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "d0a4cebb8b2baa00bc9700d71c6500258ff9ecf193e7fa112e7c6d382d427497",
-      "recordingSHA256": "cf07054172c250971cc41ad0fe8f5dd61dd8caa5ec0286dab9cae3f62ac9f0ee",
-      "traceSHA256": "522f582e08ed62136386a80063296d57030691c853109481c1437fcca4cd18b1"
-    },
-    "productionRecipeSHA256": "b39df3b8cfb9f78047a9153e2214c52fdd39fc563b6d94b8a0d1e6b1cb39a644",
-    "productionTimelineSHA256": "155d9bd72a1e6640b1b1c18a77354a0f22a961849e07be9977446cc780202415"
-  },
-  {
-    "animation": "example-2.svg",
-    "branchCoverage": {
-      "digit": 4,
-      "kind": "empty-rectangle-pattern-digit-cover",
-      "positions": [
-        29,
-        66,
-        68
-      ]
-    },
-    "branches": [
-      [
-        [
-          29,
+          31,
           4
         ]
       ],
       [
         [
-          66,
+          63,
           4
         ]
       ],
       [
-        [
-          68,
-          4
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        3,
-        0,
-        1,
-        9
-      ],
-      [
-        6,
-        3,
-        3,
-        3
-      ]
-    ],
-    "grid": "150306072600000030037000006760903215000657300305000067506809023200030650003265001",
-    "id": "example-2",
-    "labels": [
-      [
-        3,
-        2,
-        4
-      ],
-      [
-        3,
-        4,
-        4
-      ],
-      [
-        6,
-        4,
-        4
-      ],
-      [
-        7,
-        3,
-        4
-      ],
-      [
-        7,
-        5,
-        4
-      ]
-    ],
-    "origin": "Sudoku Let’s Try practice position",
-    "pattern": {
-      "boxIndex": 7,
-      "col": 4,
-      "digit": 4,
-      "eliminations": [
         [
           65,
           4
         ]
+      ]
+    ],
+    "frames": [
+      [
+        3,
+        0,
+        1,
+        9
+      ],
+      [
+        6,
+        0,
+        3,
+        3
+      ]
+    ],
+    "grid": "600200005520063000009054620201306597006905082005002000000520040050000208702000050",
+    "id": "example-1",
+    "labels": [
+      [
+        3,
+        1,
+        4
+      ],
+      [
+        3,
+        4,
+        4
+      ],
+      [
+        7,
+        0,
+        4
+      ],
+      [
+        7,
+        2,
+        4
+      ],
+      [
+        8,
+        1,
+        4
+      ]
+    ],
+    "pattern": {
+      "boxIndex": 6,
+      "col": 1,
+      "digit": 4,
+      "eliminations": [
+        [
+          67,
+          4
+        ]
       ],
       "link": [
-        31,
-        29
+        28,
+        31
       ],
       "row": 7,
       "unit": "row",
       "unitIndex": 3
     },
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABFQMGByYAAAAwA3AAAGdgkDIVAAZXMAMFAABnUGgJAjIAAwZQADJlABDYeRbM",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABYAIAAFUgBjAAAJBUYgIBMGWXAGkFCCAFACAAAAUgBABQAAIIcCAABQAymODW",
     "slug": "empty-rectangle",
-    "sourceFamily": "f28da135cd663d7e",
     "targets": [
       [
-        65,
+        67,
         4
       ]
     ],
-    "scenarioSHA256": "340931c557e90969c2c007f92caa0b77d130fdadf2d9d700cd526fb938dc9b42",
+    "animation": "example-1.svg",
+    "scenarioSHA256": "f63f917b71ca4ca38c886e110b9cafc6cf6ab2133f93c1a8522114537b767d59",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -231,109 +107,107 @@
         390,
         844
       ],
-      "harnessSHA256": "c77b12c179ce69876b74b35fd53ebfad6e99e81a8d3cfa35f78b0920825aa3bf",
-      "recordingSHA256": "c5ffb6eff547482cfc72b9912db2e4f551a7cbe0b741bcffc0649a9164dcbf73",
-      "traceSHA256": "8ac24c68f586666aa5ad8e75e3a5ed7152c6c4b586a69a643bbb70fe45e5f908"
+      "harnessSHA256": "5e4c2ba8f6519abb29762ed92225a16847e7b0853827f6da77f088e817dcc2bd",
+      "recordingSHA256": "d320792fad961f695449815a6cceec70901860a6728f9ffa255f1ccd91f7ba42",
+      "traceSHA256": "3555dd348d87da2610a522003b08df222976adfb433f38a2392404a3b6aca1c5"
     },
-    "productionRecipeSHA256": "a31142289bcb7c9ef65239c666d91d2d0218de823cee9ffeafd082d91f852c4f",
-    "productionTimelineSHA256": "be9075df00dc4f89d4878e489a6ed486afcc6981755839cc98aa1133e7e6e6a9"
+    "productionRecipeSHA256": "ec62d4e03d81dc676d38ad0182cafe262fb3661741a6fd9534a461db2126e8a2",
+    "productionTimelineSHA256": "36651b2785a2fb6e328a35ef0b385830c76f5ea0c2b3e9d8dd6afd54b6bbe139"
   },
   {
-    "animation": "example-3.svg",
     "branchCoverage": {
-      "digit": 7,
+      "digit": 4,
       "kind": "empty-rectangle-pattern-digit-cover",
       "positions": [
-        26,
-        31
+        36,
+        25
       ]
     },
     "branches": [
       [
         [
-          26,
-          7
+          36,
+          4
         ]
       ],
       [
         [
-          31,
-          7
+          25,
+          4
         ]
       ]
     ],
     "frames": [
       [
         0,
-        8,
-        9,
-        1
-      ],
-      [
-        3,
-        3,
+        6,
         3,
         3
+      ],
+      [
+        4,
+        0,
+        1,
+        9
       ]
     ],
-    "grid": "000820903130904802928300050090106328203080600000239005002503780070008201000002500",
-    "id": "example-3",
+    "grid": "800290030903008052020300809030000000095837021208009003000600000010980004000740200",
+    "id": "example-2",
     "labels": [
       [
+        0,
+        6,
+        4
+      ],
+      [
+        1,
+        6,
+        4
+      ],
+      [
         2,
-        8,
-        7
-      ],
-      [
-        3,
-        4,
-        7
+        7,
+        4
       ],
       [
         4,
-        3,
-        7
+        0,
+        4
       ],
       [
         4,
-        5,
-        7
-      ],
-      [
-        4,
-        8,
-        7
+        6,
+        4
       ]
     ],
-    "origin": "Sudoku Let’s Try practice position",
     "pattern": {
-      "boxIndex": 4,
-      "col": 4,
-      "digit": 7,
+      "boxIndex": 2,
+      "col": 6,
+      "digit": 4,
       "eliminations": [
         [
-          22,
-          7
+          18,
+          4
         ]
       ],
       "link": [
-        44,
-        26
+        42,
+        36
       ],
-      "row": 4,
-      "unit": "column",
-      "unitIndex": 8
+      "row": 2,
+      "unit": "row",
+      "unitIndex": 4
     },
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAggkDEwkEgCkoMABQCQEGMoIDCAYAAAI5AFACUDeABwAIIBAAACUACwj3P7",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgAKQAwkDAIBSAgMAgJAwAAAACVg3AhIIAJADAAYAAAAQmAAEAAdAIADJS5My",
     "slug": "empty-rectangle",
-    "sourceFamily": "aca347319c0299d7",
     "targets": [
       [
-        22,
-        7
+        18,
+        4
       ]
     ],
-    "scenarioSHA256": "bac94b909a1db854b46c3c9849a29790d037ec7e9f1f499a708a779ab3b6ad08",
+    "animation": "example-2.svg",
+    "scenarioSHA256": "148e5b483854c4d9e35aaffff5c0afff57c01fb30191f5051f69207071ce9952",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -341,11 +215,126 @@
         390,
         844
       ],
-      "harnessSHA256": "e4ad5b69f5f94b0f6838b7371c100aa310b3bcc6c15a6a38b9ad3514cd0516bf",
-      "recordingSHA256": "ee518162115ee90df620cfc2247fd293905c0515f626dedfdd4a5e39068adafd",
-      "traceSHA256": "dcd7871daec1c1c76d1cd6ca65a9cad23cbdc44505cf056151df2beff4467431"
+      "harnessSHA256": "0df671b010e63c1cc686cb8699092aa9d0706d66e8bbd48d21802641c7fbd617",
+      "recordingSHA256": "b7b5cf4201f6d4175fe149013da93055824788ab61cbfbcb4a682d0485003a92",
+      "traceSHA256": "ed7f4a2525215f4908f7f4de2c52ec46571db1be83dc9dd50b4d016531f7f520"
     },
-    "productionRecipeSHA256": "29166ebb9acf2c83f1d9b8c2a15ee6756a76c46b149687710c6ceac1f6e90790",
-    "productionTimelineSHA256": "32c6b08410012026d0dc9487535647c3d9a3cafcd7bd16618f879f3298d2d531"
+    "productionRecipeSHA256": "2bfaf1b500507cdc16d14aad14cb823cf19840d4e5143fe8e742e5351251a07b",
+    "productionTimelineSHA256": "4fb465253b31dba3cd3f85800b36201e423ae9f7cc83ea8f1359d49f6e556734"
+  },
+  {
+    "branchCoverage": {
+      "digit": 7,
+      "kind": "empty-rectangle-pattern-digit-cover",
+      "positions": [
+        72,
+        34,
+        35
+      ]
+    },
+    "branches": [
+      [
+        [
+          72,
+          7
+        ]
+      ],
+      [
+        [
+          34,
+          7
+        ]
+      ],
+      [
+        [
+          35,
+          7
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        3,
+        6,
+        3,
+        3
+      ],
+      [
+        8,
+        0,
+        1,
+        9
+      ]
+    ],
+    "grid": "063700018071000000002140600000400900005070100000000083100004090000017800004805021",
+    "id": "example-3",
+    "labels": [
+      [
+        3,
+        7,
+        7
+      ],
+      [
+        3,
+        8,
+        7
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        6,
+        7
+      ]
+    ],
+    "pattern": {
+      "boxIndex": 5,
+      "col": 6,
+      "digit": 7,
+      "eliminations": [
+        [
+          27,
+          7
+        ]
+      ],
+      "link": [
+        78,
+        72
+      ],
+      "row": 3,
+      "unit": "row",
+      "unitIndex": 8
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBjcAAYBxAAAAACFAYAAAQAkAAFBwEAAAAACDEAAECQAAAXgAAEgFAhBRx_0P",
+    "slug": "empty-rectangle",
+    "targets": [
+      [
+        27,
+        7
+      ]
+    ],
+    "animation": "example-3.svg",
+    "scenarioSHA256": "153393bf2fecc8888ad48328e225a1d79f2286a2acd1f5eb3c6c5a1446f37e05",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "de42e105be41ee9ca30172953db0b4248ce02b4c57245685e82b7a3520d65794",
+      "recordingSHA256": "c42c5ac6a9ba95edaf822452fa45e78555f7dc8eec864d313a8dbf3e76362f37",
+      "traceSHA256": "b97716b03a8618039307e7d336b6302b7b6bae5705b2719d19ef6d7d68ee61e1"
+    },
+    "productionRecipeSHA256": "fe824a03f19f06984922ee69f0a559312880d31e6a0cc825ac708c5c7e5f0462",
+    "productionTimelineSHA256": "1d766fedcbdca2dabc4cf3642af4090f9b7a37ab0d5a9176500d600d0a0cd8d3"
   }
 ]

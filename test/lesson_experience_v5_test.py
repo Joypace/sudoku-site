@@ -549,27 +549,37 @@ class WWingActualV6Tests(unittest.TestCase):
 
 
 class EmptyRectanglePlanTests(unittest.TestCase):
-    def admit(self,row):return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
-    def test_every_outer_or_surviving_arm_place_is_a_direct_technique_case(self):
-        self.assertEqual([len(r['plan']['demonstrationBranches'])for r in fixture()['emptyRectanglePlans']],[3,3,2])
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_complete_first_cell_and_single_only_tails_keep_all_targets(self):
+        expected=[[[[28, 4], [63, 4]], [[28, 8], [31, 4]]], [[[42, 4], [25, 4]], [[42, 6], [36, 4]]], [[[78, 3], [72, 7]], [[78, 7], [56, 7], [45, 7]]]]
+        for row,branches in zip(fixture()['emptyRectanglePlans'],expected):
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan']
+            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['demonstrationBranches'],branches);self.assertEqual([b[0]for b in branches],p['coverage']['choices'])
+    def test_missing_case_target_note_or_choice_rejects(self):
         for row in fixture()['emptyRectanglePlans']:
-            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan'];d=e['pattern']['digit']
-            self.assertEqual(p['demonstrationBranches'],[[[i,d]]for i in e['branchCoverage']['positions']]);self.assertIs(p['coverage']['exclusive'],False);self.assertEqual(p['targets'],e['targets'])
-    def test_wrong_arm_missing_case_off_digit_extra_fill_or_exclusivity_reject(self):
-        for row in fixture()['emptyRectanglePlans']:
-            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['coverage']['positions'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,1 if p['focusDigit']!=1 else 2),lambda p:p['demonstrationBranches'][0].append([80,p['focusDigit']]),lambda p:p['coverage'].__setitem__('exclusive',True),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop()]:
+            outside=next(d for d in range(1,10)if d not in row['plan']['techniqueDigits'])
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['choices'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
                 bad=copy.deepcopy(row);mutate(bad['plan'])
                 with self.assertRaises(ValueError):self.admit(bad)
+    def test_no_unforced_continuation(self):
+        row=copy.deepcopy(fixture()['emptyRectanglePlans'][0]);row['plan']['demonstrationBranches'][0][1:]=[[1, 1]]
+        with self.assertRaisesRegex(ValueError,'actual SINGLE'):self.admit(row)
 
-class EmptyRectangleActualV5Tests(unittest.TestCase):
+
+class EmptyRectangleActualV6Tests(unittest.TestCase):
     validate=PublicV5Tests.validate
     reanchor_packet=PublicV5Tests.reanchor_packet
-    def test_actual_er_covers_outer_and_both_surviving_places_directly(self):
-        f=fixture()['emptyRectangle'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='empty-rectangle');self.assertEqual(f,before)
-        self.assertEqual(packet['lessonPlan']['demonstrationBranches'],[[[24,9]],[[56,9]],[[74,9]]]);self.assertEqual(packet['lessonPlan']['targets'],[[20,9]]);self.assertIs(packet['lessonPlan']['coverage']['exclusive'],False)
-    def test_missing_surviving_arm_case_after_reanchoring_is_rejected(self):
-        f=fixture()['emptyRectangle'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop();packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+    def test_actual_copies_exhaust_first_cell_with_forced_fills_and_keep_all_targets(self):
+        f=fixture()['emptyRectangle'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='empty-rectangle');self.assertEqual(f,before)
+        self.assertEqual(p['lessonPlan']['index'],1);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[28, 4], [63, 4]], [[28, 8], [31, 4]]]);self.assertEqual(p['lessonPlan']['targets'],[[67, 4]])
+        self.assertEqual(f['acceptedReviewSHA256'],'975e34872ec6b813089302c87371ab60db95240232f15d92d0f7a8b250fd5e25')
+    def test_actual_copy_cannot_change_founding_cell_after_reanchoring(self):
+        f=fixture()['emptyRectangle'];p=json.loads(f['source']['lessonExperience']['recipeText']);b=p['lessonPlan']['demonstrationBranches'];b[1][0][0]=next(i for i in range(81)if i!=b[0][0][0]);p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='empty-rectangle')
+    def test_old_focus_digit_animation_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['emptyRectangleNonexclusiveLegacy'],trusted_slug='empty-rectangle')
+
 
 class TurbotPlanTests(unittest.TestCase):
     def admit(self,row):return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
