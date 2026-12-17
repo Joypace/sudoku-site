@@ -514,26 +514,35 @@ class XyzWingActualV6Tests(unittest.TestCase):
 class WWingPlanTests(unittest.TestCase):
     def admit(self,row):
         return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
-    def test_paired_cells_directly_fill_ordered_target_digit_with_complete_link(self):
+    def test_complete_first_cell_and_single_only_tails_keep_all_targets(self):
+        expected=[[[[70, 2], [8, 2], [1, 8]], [[70, 8]]], [[[10, 1], [31, 1], [39, 6]], [[10, 6]]], [[[39, 4]], [[39, 9], [78, 9], [51, 4]]]]
+        for row,branches in zip(fixture()['wWingPlans'],expected):
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan']
+            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['demonstrationBranches'],branches);self.assertEqual([b[0]for b in branches],p['coverage']['choices'])
+    def test_missing_case_target_note_or_choice_rejects(self):
         for row in fixture()['wWingPlans']:
-            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);p=row['plan'];pattern=row['example']['pattern'];x,y=pattern['digits']
-            self.assertEqual(p['focusDigit'],y);self.assertEqual(p['demonstrationBranches'],[[[i,y]]for i in pattern['cells']]);self.assertEqual(p['coverage']['link'],pattern['link']);self.assertIs(p['coverage']['exclusive'],False);self.assertEqual(p['targets'],row['example']['targets'])
-        self.assertEqual(fixture()['wWingPlans'][2]['example']['pattern']['digits'],[9,4]);self.assertEqual(fixture()['wWingPlans'][2]['plan']['focusDigit'],4)
-    def test_wrong_link_focus_missing_case_extra_fill_or_exclusivity_reject(self):
-        for row in fixture()['wWingPlans']:
-            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,p['coverage']['digits'][0]),lambda p:p['demonstrationBranches'][0].append([80,p['focusDigit']]),lambda p:p['coverage']['link'].reverse(),lambda p:p['coverage'].__setitem__('unitIndex',9),lambda p:p['coverage'].__setitem__('exclusive',True),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop()]:
+            outside=next(d for d in range(1,10)if d not in row['plan']['techniqueDigits'])
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['choices'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
                 bad=copy.deepcopy(row);mutate(bad['plan'])
                 with self.assertRaises(ValueError):self.admit(bad)
+    def test_no_unforced_continuation(self):
+        row=copy.deepcopy(fixture()['wWingPlans'][0]);row['plan']['demonstrationBranches'][0][1:]=[[1, 8]]
+        with self.assertRaisesRegex(ValueError,'actual SINGLE'):self.admit(row)
 
-class WWingActualV5Tests(unittest.TestCase):
+
+class WWingActualV6Tests(unittest.TestCase):
     validate=PublicV5Tests.validate
     reanchor_packet=PublicV5Tests.reanchor_packet
-    def test_actual_w_has_two_direct_target_digit_cases_and_exact_conjugate_link(self):
-        f=fixture()['wWing'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='w-wing');self.assertEqual(f,before)
-        self.assertEqual(packet['lessonPlan']['demonstrationBranches'],[[[1,8]],[[70,8]]]);self.assertEqual(packet['lessonPlan']['coverage']['link'],[8,16]);self.assertEqual(packet['lessonPlan']['coverage']['digits'],[2,8]);self.assertIs(packet['lessonPlan']['coverage']['exclusive'],False);self.assertEqual(packet['lessonPlan']['targets'],[[64,8]])
-    def test_dropping_a_direct_pair_case_after_reanchoring_is_rejected(self):
-        f=fixture()['wWing'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop();packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+    def test_actual_copies_exhaust_first_cell_with_forced_fills_and_keep_all_targets(self):
+        f=fixture()['wWing'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='w-wing');self.assertEqual(f,before)
+        self.assertEqual(p['lessonPlan']['index'],1);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[70, 2], [8, 2], [1, 8]], [[70, 8]]]);self.assertEqual(p['lessonPlan']['targets'],[[64, 8]])
+        self.assertEqual(f['acceptedReviewSHA256'],'7f23836910e773f841f458a3c8cd17bb09f4f2f8987169c5f034557981ff8ca6')
+    def test_actual_copy_cannot_change_founding_cell_after_reanchoring(self):
+        f=fixture()['wWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);b=p['lessonPlan']['demonstrationBranches'];b[1][0][0]=next(i for i in range(81)if i!=b[0][0][0]);p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='w-wing')
+    def test_old_focus_digit_animation_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['wWingNonexclusiveLegacy'],trusted_slug='w-wing')
+
 
 class EmptyRectanglePlanTests(unittest.TestCase):
     def admit(self,row):return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)

@@ -100,7 +100,20 @@
       "unit": "box",
       "unitIndex": 2
     },
-    "scenarioSHA256": "6657284585333b32fc8c385e3bd9e1f08e0a361cda96f40cd8b8b8b7e3bf4707",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "e025e3ad50a7500c2b5d8bb25c104900895012cd8e492ef6a6b9fbd3fe747d5e",
+      "recordingSHA256": "733f761a058adb340517e3c4c7961934c82dd7b9f0846d6cc4744d4b506c7cdc",
+      "traceSHA256": "7c384368c4da29070b6461e179f068d3edae8b6ec5cdf22db74258b8f81467bc"
+    },
+    "productionRecipeSHA256": "45d8d7d748dc7238a6da7bdeaeae98d49747502037ca7a5f674a52b0bc9390a7",
+    "productionTimelineSHA256": "c063e24f9f05f175e91774cbaacdaf99597d82a8e51be09d2ec8b664daf535e9",
+    "scenarioSHA256": "c5927aadbd6852b655f645a15845a278931927b0ad22ff16a78064a6eb80156e",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABYEE1BwAFgJEEAZIAAACWAQBQBQCYIWEAUGAABgkDBBkAYBAAUBAAaTBA56M1",
     "slug": "w-wing",
     "sourceFamily": "9803288fc57613c2",
@@ -109,20 +122,7 @@
         64,
         8
       ]
-    ],
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "56473497888afba9ac71e98729d20bd2df3719a1b65437144157f3e92a8b7399",
-      "recordingSHA256": "a61f8755c4aea0344b5456bafddd2effadfc465b62fe78474e10b0fc3657230e",
-      "traceSHA256": "2d0c2edb4097007c833c2a09a8a2d91d0868d400f2041ff7f68a850717dee366"
-    },
-    "productionRecipeSHA256": "e3ccea333bb10b0a703031cb3846030e441d1e6306d1efa992c07639c1f56e8e",
-    "productionTimelineSHA256": "82ae8988779875f8858a7d932cc1bd5687a5e6ffceeb29dd9191693a77ae9633"
+    ]
   },
   {
     "animation": "example-2.svg",
@@ -225,6 +225,20 @@
       "unit": "column",
       "unitIndex": 4
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "dd008c9fedbf97e16eac9a03547e1d9bca409bb97673d0e506848da0819dd3c9",
+      "recordingSHA256": "f5af5945b5d64ac5e4f13838d74877c94f1cd98deae425af85c3b080ccd33e8b",
+      "traceSHA256": "5f5ffeb8716c05b72d2cdbe2c74391172e4ee617fea6fadfacf4352ec094c3bd"
+    },
+    "productionRecipeSHA256": "86f02a23d5fb0a6929e7efc4760cb2057e00de81f5c9d5d19dfa7f3549e6135a",
+    "productionTimelineSHA256": "8d3c83ae0dd993302a963248669812d1d29c002034d2ed506882c83bbf61c6a1",
+    "scenarioSHA256": "de3a73b011e971203ef8e1da6cdd275fd8713eb04d7de3f0ae7d879c462f52de",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABOJBQAAUCAJADcEAwlQAjAFAJSYAgMFBXOQIAh1lCE2JBdjWYk2WBQnCSbnpo",
     "slug": "w-wing",
     "sourceFamily": "320fcba78b877ebc",
@@ -233,21 +247,7 @@
         12,
         6
       ]
-    ],
-    "scenarioSHA256": "3074e6eba3a5a54a3efd3712e0b1adef273cd83abd06de6552f44c8dae852570",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "91a6991c7681039c2bf607e9dfccca1ee54622f3e2601d8786dabe9f158f3c3d",
-      "recordingSHA256": "de2f3fe250b1bf7fea590ec838fa3db29c551a4c2947808ab6a62261791560ce",
-      "traceSHA256": "2548a1798257a8896920893cf3e4070b2fd1695088572a9394145f341f838470"
-    },
-    "productionRecipeSHA256": "531fa28c08a3d63857b414b558c42b7eb8e661d20d298eafce25d50949e201da",
-    "productionTimelineSHA256": "02502d1b9d3b8074c7cdf857dbee46111a6b38d678266a229a2d3ed845b6d162"
+    ]
   },
   {
     "animation": "example-3.svg",
@@ -354,6 +354,20 @@
       "unit": "row",
       "unitIndex": 8
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "ca33f5d4614be873bb6fa5704aca2f0a3c462cf50600ef09bf03a13144a27e30",
+      "recordingSHA256": "1255490d7d2e036653ea5757077136f2bf3fa98bb064f2629e5b4f16b8c6599f",
+      "traceSHA256": "d49d1057974a874e8009a576cafad5fbcb199a52da30a6d43aeba1625b638fa2"
+    },
+    "productionRecipeSHA256": "df2843679fccf19470f1f6d7a0b9357fb4142575fd208f2433b2d61ce91723b5",
+    "productionTimelineSHA256": "09319aa4ef4ab2f6aee4152889f9504644677b78fd671b78378321aa2e31c67e",
+    "scenarioSHA256": "dbc60a05936f685fd67438377d8828097ae3c5c2e9f71fdeb1e5e9080ac754ad",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABcAMAAGgAEGA3YDAnAJkAADYhJWABMIMAYCAFGJJkdTVicwEEQ3AVBiCdbUiT",
     "slug": "w-wing",
     "sourceFamily": "8f18c6d9279e2c7e",
@@ -366,20 +380,6 @@
         49,
         4
       ]
-    ],
-    "scenarioSHA256": "b73f7573728a66fa2e3e80986c1377656640a0ce998c20dbeda813e343365ec5",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "46c16cad31bf2b251ccbef9cf727646075359d7337b0cbd2254ca39ecc6b9bac",
-      "recordingSHA256": "d5ffb5fb50d823acc26e7bef495b1a52f72aa793f3286df157e8dad27559b290",
-      "traceSHA256": "67f7ffcd51c8d7d7e28b6d6f41cb848418dcc3caaf1b9db007914a10a93648f0"
-    },
-    "productionRecipeSHA256": "943ff92306ba63b65e84d420d4f14afe65ea2ae7baf0524eccec5a746b1d05b8",
-    "productionTimelineSHA256": "8c63bbd00f8beed88934ca66a275e74c55c8b833d23ada8b4a2ab65dc76ef868"
+    ]
   }
 ]
