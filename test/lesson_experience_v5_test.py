@@ -478,30 +478,38 @@ class HiddenTripleActualV5Tests(unittest.TestCase):
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='hidden-triple')
 
 
-class XYZWingPlanTests(unittest.TestCase):
+class XyzWingPlanTests(unittest.TestCase):
     def admit(self,row):
         return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
-    def test_pivot_and_both_wings_are_direct_nonexclusive_focus_cases(self):
+    def test_complete_first_cell_and_single_only_tails_keep_all_targets(self):
+        expected=[[[[20, 1], [1, 9]], [[20, 8], [24, 9]], [[20, 9]]], [[[50, 1], [45, 6]], [[50, 6]], [[50, 8], [39, 6]]], [[[1, 1], [10, 4]], [[1, 3], [7, 4]], [[1, 4]]]]
+        for row,branches in zip(fixture()['xyzWingPlans'],expected):
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan']
+            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['demonstrationBranches'],branches);self.assertEqual([b[0]for b in branches],p['coverage']['choices'])
+    def test_missing_case_target_note_or_choice_rejects(self):
         for row in fixture()['xyzWingPlans']:
-            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before)
-            p=row['plan'];pattern=row['example']['pattern'];d=pattern['digit']
-            self.assertEqual(p['demonstrationBranches'],[[[i,d]]for i in [pattern['pivot'],*sorted(pattern['wings'])]])
-            self.assertIs(p['coverage']['exclusive'],False);self.assertEqual(p['targets'],row['example']['targets'])
-    def test_missing_pivot_wrong_digit_extra_fill_or_exclusivity_reject(self):
-        for row in fixture()['xyzWingPlans']:
-            for mutate in [lambda p:p['demonstrationBranches'].pop(0),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,1 if p['focusDigit']!=1 else 2),lambda p:p['demonstrationBranches'][0].append([80,p['focusDigit']]),lambda p:p['coverage'].__setitem__('exclusive',True),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop()]:
+            outside=next(d for d in range(1,10)if d not in row['plan']['techniqueDigits'])
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['choices'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
                 bad=copy.deepcopy(row);mutate(bad['plan'])
                 with self.assertRaises(ValueError):self.admit(bad)
+    def test_no_unforced_continuation(self):
+        row=copy.deepcopy(fixture()['xyzWingPlans'][0]);row['plan']['demonstrationBranches'][0][1:]=[[24, 9]]
+        with self.assertRaisesRegex(ValueError,'actual SINGLE'):self.admit(row)
 
-class XYZWingActualV5Tests(unittest.TestCase):
+
+class XyzWingActualV6Tests(unittest.TestCase):
     validate=PublicV5Tests.validate
     reanchor_packet=PublicV5Tests.reanchor_packet
-    def test_actual_xyz_has_three_direct_focus_copies_and_common_peer_targets(self):
-        f=fixture()['xyzWing'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='xyz-wing');self.assertEqual(f,before)
-        self.assertEqual(packet['lessonPlan']['demonstrationBranches'],[[[20,9]],[[1,9]],[[24,9]]]);self.assertIs(packet['lessonPlan']['coverage']['exclusive'],False);self.assertEqual(packet['lessonPlan']['targets'],[[18,9]])
-    def test_dropping_the_pivot_case_after_reanchoring_is_rejected(self):
-        f=fixture()['xyzWing'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop(0);packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+    def test_actual_copies_exhaust_first_cell_with_forced_fills_and_keep_all_targets(self):
+        f=fixture()['xyzWing'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='xyz-wing');self.assertEqual(f,before)
+        self.assertEqual(p['lessonPlan']['index'],1);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[20, 1], [1, 9]], [[20, 8], [24, 9]], [[20, 9]]]);self.assertEqual(p['lessonPlan']['targets'],[[18, 9]])
+        self.assertEqual(f['acceptedReviewSHA256'],'c455e94fff7158b1040a2982faf80fa188fa4e8fde3ba356d3b2da7764776529')
+    def test_actual_copy_cannot_change_founding_cell_after_reanchoring(self):
+        f=fixture()['xyzWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);b=p['lessonPlan']['demonstrationBranches'];b[1][0][0]=next(i for i in range(81)if i!=b[0][0][0]);p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='xyz-wing')
+    def test_old_focus_digit_animation_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['xyzWingNonexclusiveLegacy'],trusted_slug='xyz-wing')
+
 
 class WWingPlanTests(unittest.TestCase):
     def admit(self,row):

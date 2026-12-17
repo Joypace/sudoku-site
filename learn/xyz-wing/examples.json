@@ -108,6 +108,20 @@
         24
       ]
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "78c28b952afd5fa3762c2384475c02e11831f16f268a857d35d8bf3b5b92fb3b",
+      "recordingSHA256": "6c7c4a77c79625476c6c819f27cb8d3c9c2b5b7fce7af5cc3b8b8d2f4af42b45",
+      "traceSHA256": "6b4f67ac083c7f94509ec828f6d29ef72d997678555daf72115f9e3e3b1f2607"
+    },
+    "productionRecipeSHA256": "5aa55b595f25a3ec3d2611b2abeb58d7de34db6cfbf324ec48f2463ec9a9d91c",
+    "productionTimelineSHA256": "8f8af97ddd6e57e7d21dcdf5487ec7a004eb6ce154461f7d8aebe90721391736",
+    "scenarioSHA256": "6374fca70dae63381d96731a04cae42a48f182364d98bc0109b06a5aee3433e5",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABQACAIHMAQgEAAgUGAEBQBAcmJgEAVAAEJlAAYACQQAAAAEYABHYAMAD4ZO6Z",
     "slug": "xyz-wing",
     "sourceFamily": "f8f35cb063808a27",
@@ -116,21 +130,7 @@
         18,
         9
       ]
-    ],
-    "scenarioSHA256": "da2807da747a058c8de9e69b5fec080a0d48b309c071c56d8b895a6aac2d44ad",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "e22cd180330babfcad897fa994bea9415dd0ab1dd5d54552db73eb6f36c716e5",
-      "recordingSHA256": "d75e992fe29d07c90459020e11c90b03c02e061f9440f14df17e093ab7b347e6",
-      "traceSHA256": "1c8dbbdb2a5592fac785f70ddd2e20d65919aaf63695343cd0e2f2198ba7a222"
-    },
-    "productionRecipeSHA256": "7305525a7062e00b8b5e979f0778db01595206163f6fb6f90905df18bf36c46c",
-    "productionTimelineSHA256": "0a53bbbfa2ccd0fafeea90480280c5c12bbb687390b79bbba25a10d0e63e5ce2"
+    ]
   },
   {
     "animation": "example-2.svg",
@@ -241,6 +241,20 @@
         45
       ]
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "3c6aafcde05afc7d712f1b1f7d7c503fb605edbac8de12cfcc5d05fa202a536f",
+      "recordingSHA256": "ef47560aa0c279c491f7ac37f2d28d1ecd33018a36b9880af0fd6e1cf281ec3f",
+      "traceSHA256": "00bf3a1249e918619b9d74ca3f6bb8f2c2a2030b34dd9c83be77c1fc65139aec"
+    },
+    "productionRecipeSHA256": "3c0124da21c9a72b08a336bfc07a931c56a38d6a7f0ac3b1d15a4b3a2714df1a",
+    "productionTimelineSHA256": "543ad506f69727b24008a21a59956f5d824a9795ee511ed2dccd6b6d472aaebc",
+    "scenarioSHA256": "18e946f3d4528e78e658048084b28426a365cc44098095a26750caea9f06365c",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAAFAJAACSBQWQFAAAkIIEUAAHAAkEAEkAMAIAUABBAAQgA1SFMXaSBvfgqo",
     "slug": "xyz-wing",
     "sourceFamily": "20de53922250cad9",
@@ -249,21 +263,7 @@
         49,
         6
       ]
-    ],
-    "scenarioSHA256": "11579dbd381e90c224e4e5250cd80048b63416dfedf78417fc35628850fba5fd",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "5887199b1543d949892dd74e36f24a81dcb73843360834841fa675fd69f16443",
-      "recordingSHA256": "7063877b76d83803e33f5f6f302f2ee4ef8ea97738de21f8a42c6de2b3518430",
-      "traceSHA256": "baf1a1ec954737851a52123e1eff3a3f858962b791cf5c8bd2b93f8d55f80470"
-    },
-    "productionRecipeSHA256": "2d184a022076b02db7df5be516def97b519abe835162cd3a72b84cc03bd8e32a",
-    "productionTimelineSHA256": "b623cabd20ea9f4ba035f539ddcdebed26f409626572b9e119068ef483ddc482"
+    ]
   },
   {
     "animation": "example-3.svg",
@@ -374,6 +374,20 @@
         10
       ]
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "8c113f2af1d426f9648a54f25b1ded1d6f1bf2c6acd661692e59adb59ee97a92",
+      "recordingSHA256": "d064766d60724765e1a56dd14c35e537afd3f08da135c906bc7f2812afac5237",
+      "traceSHA256": "cd587c04288c2af2eeea828ff2b3ae05bca406948584bde548c98ccab834b858"
+    },
+    "productionRecipeSHA256": "18c30214cd437b77485d70332da829ad5c0d79267cbde9c897a74bac5bf9db4e",
+    "productionTimelineSHA256": "a059f9353ecd2ba579270ec4b2a68d96e50a16d8d838eec9ce529fc4666634a5",
+    "scenarioSHA256": "00b689217d69f920cb8e81a09b51d3ba588a33678474f7cfb4b703c74b4f822d",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAFBnAIAJMAAABoAAACAAAwdQVwCQAAACV2AAAAcpMVEnBTCWlTYBAADwo-Jd",
     "slug": "xyz-wing",
     "sourceFamily": "a1735189f7b57e95",
@@ -382,20 +396,6 @@
         0,
         4
       ]
-    ],
-    "scenarioSHA256": "4b926ef74bc0fe8154ae7b3c47f7f17f83206b896fe672cb708798a06e54bc82",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "a51432a1e92fdeeb73264715b2046aef0c0e329503a204530f6160e68944143e",
-      "recordingSHA256": "1593b8a763033f9a759a90760c6696adaa59356861f6cb2b842db9ee55f0af5a",
-      "traceSHA256": "116b43246ef72c3e4ec99e76733b62d2a0c01fb6ddf4644bdf7b1476dc086a58"
-    },
-    "productionRecipeSHA256": "49e66a555194dc29424c87f608859214676a9cda84616ffd67c556ebcf5ecf36",
-    "productionTimelineSHA256": "c6d1a29eff5eeacc94de1b1d9b97368a3cfeee30e119eff2e19e8185ebc86806"
+    ]
   }
 ]

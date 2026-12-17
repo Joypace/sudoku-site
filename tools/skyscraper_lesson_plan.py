@@ -196,7 +196,7 @@ def _validate_naked_triple(example,plan,cs):
     return highlight
 
 
-CELL_CHOICE_V6=frozenset({'xy-wing'})
+CELL_CHOICE_V6=frozenset({'xy-wing','xyz-wing'})
 
 
 def _validate_cell_choice(example,plan,cs,profile):

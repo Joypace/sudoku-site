@@ -79,7 +79,7 @@ def validate(scene, example, source, *, scene_bytes, trusted_slug, proof, positi
         'lessonPlan', 'scenario', 'theoremCertificateSHA256', 'lessonPlanSHA256', 'scenarioSHA256'},
         'Exact public recipe packet required; no operational fields')
     lesson.integer(packet['schema'], 1, 1)
-    require(packet['protocol'] == ('lesson-experience-v6'if trusted_slug in ['turbot-fish','naked-pair','locked-pair','naked-triple','xy-wing']else'lesson-experience-v5'), 'Expected recorded lesson protocol for this route'if trusted_slug in ['turbot-fish','naked-pair','locked-pair','naked-triple','xy-wing']else'Explicit v5 packet required')
+    require(packet['protocol'] == ('lesson-experience-v6'if trusted_slug in ['turbot-fish','naked-pair','locked-pair','naked-triple','xy-wing','xyz-wing']else'lesson-experience-v5'), 'Expected recorded lesson protocol for this route'if trusted_slug in ['turbot-fish','naked-pair','locked-pair','naked-triple','xy-wing','xyz-wing']else'Explicit v5 packet required')
     cert, plan = packet['theoremCertificate'], packet['lessonPlan']
     for key, value in [('theoremCertificateSHA256', cert), ('lessonPlanSHA256', plan),
                        ('scenarioSHA256', packet['scenario'])]:
