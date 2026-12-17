@@ -4,7 +4,7 @@
     {
       "slug": "full-house",
       "title": "Full House / Last Digit: finish a row, column or box",
-      "description": "Count eight digits, find the missing one, and finish the house. Three real App animations and exact starting puzzles show Full House in a row, column and box.",
+      "description": "Eight digits are already there. Find the one that is missing.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -21,7 +21,7 @@
     {
       "slug": "naked-single",
       "title": "Naked Single: one candidate remains",
-      "description": "Learn Naked Singles with three original puzzles, exact given-clue explanations, real App double-tap animations and starting-grid links.",
+      "description": "Sometimes a cell can only be one digit, because every other digit is already in its row, column or box.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -38,7 +38,7 @@
     {
       "slug": "hidden-single",
       "title": "Hidden Single: one place for a digit",
-      "description": "Find a Hidden Single in a row, column or box with three original puzzles, real app animations and a preview link for each starting grid.",
+      "description": "A cell can have several notes and still be the answer. Look for a digit that has only one spot left in its row, column or box.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -55,7 +55,7 @@
     {
       "slug": "naked-pair",
       "title": "Naked Pair: two cells reserve two digits",
-      "description": "Two cells with the same two notes reserve both digits for themselves.",
+      "description": "Two cells in the same row, column or box have the same two notes and nothing else. Those two digits belong to them, so cross them out in the rest of that row, column or box.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -72,7 +72,7 @@
     {
       "slug": "locked-pair",
       "title": "Locked Pair: one pair reserves two houses",
-      "description": "Learn Locked Pair with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Two cells share the same two notes, and they are in the same row and the same box. Cross those two digits out in the rest of the row and the rest of the box.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -89,7 +89,7 @@
     {
       "slug": "pointing",
       "title": "Pointing Pairs and Triples: a box reserves a line",
-      "description": "A box can force a digit onto one row or column.",
+      "description": "Inside a box, a digit can only go in one row. So the box's copy of that digit will be in that row, and the rest of the row can't have it.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -106,7 +106,7 @@
     {
       "slug": "claiming",
       "title": "Claiming: a line reserves a digit in a box",
-      "description": "A row or column can reserve a digit’s place inside one box.",
+      "description": "In a row, a digit can only go in cells that are all in one box. So that box's copy of the digit is in this row, and the rest of the box can't have it.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -123,7 +123,7 @@
     {
       "slug": "hidden-pair",
       "title": "Hidden Pair: two digits have only two places",
-      "description": "Two digits confined to the same two cells clear other notes from those cells.",
+      "description": "Two digits can only go in the same two cells. Those cells must take those two digits, so cross out their other notes.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -140,7 +140,7 @@
     {
       "slug": "naked-triple",
       "title": "Naked Triple: three cells reserve three digits",
-      "description": "Learn Naked Triple with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Three cells in the same row, column or box only have notes from the same three digits. Those three digits belong to them, so cross them out everywhere else in that row, column or box.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -157,7 +157,7 @@
     {
       "slug": "locked-triple",
       "title": "Locked Triple: three cells reserve two houses",
-      "description": "Learn Locked Triple with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Three cells share three digits, and they are in the same row and the same box. Cross those digits out in the rest of the row and the rest of the box.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -174,7 +174,7 @@
     {
       "slug": "hidden-triple",
       "title": "Hidden Triple: three digits reserve three cells",
-      "description": "Three digits confined to the same three cells clear their other notes.",
+      "description": "Three digits can only go in the same three cells. Those cells must take those three digits, so cross out their other notes.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -191,7 +191,7 @@
     {
       "slug": "x-wing",
       "title": "X-Wing: two choices, one conclusion",
-      "description": "Two rows using the same two columns can remove a shared note elsewhere.",
+      "description": "A digit fits in only two spots in each of two rows, and the spots line up in the same two columns. Cross out that digit in the rest of both columns.",
       "published": "2026-11-24",
       "examples": [
         {
@@ -208,7 +208,7 @@
     {
       "slug": "skyscraper",
       "title": "Skyscraper: compare the two roofs",
-      "description": "Try a complete two-place choice and follow the linked pair.",
+      "description": "Two rows each have only two spots for a digit, and one spot of each lines up in the same column. One of the other two spots must have the digit, so any cell that sees both can't.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -225,7 +225,7 @@
     {
       "slug": "two-string-kite",
       "title": "Two-String Kite: a row and column tied in one box",
-      "description": "A row pair and a column pair connect through a box.",
+      "description": "A row and a column each have only two spots for a digit, and one spot of each sits in the same box. One of the far spots must have the digit, so any cell that sees both can't.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -242,7 +242,7 @@
     {
       "slug": "xy-wing",
       "title": "XY-Wing: a two-note pivot connects two wings",
-      "description": "Learn XY-Wing with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A cell with two notes sees two other two-note cells. Whatever the first cell is, one of the other two gets the same digit, so any cell that sees both can't have it.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -259,7 +259,7 @@
     {
       "slug": "swordfish",
       "title": "Swordfish: three lines, three crossing lines",
-      "description": "Three rows reserving three columns clear a digit from the other rows.",
+      "description": "In three rows, a digit only fits in the same three columns. Those rows fill those columns, so cross the digit out in the rest of the three columns.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -276,7 +276,7 @@
     {
       "slug": "xyz-wing",
       "title": "XYZ-Wing: include the pivot in the shared view",
-      "description": "Learn XYZ-Wing with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A cell with three notes sees two cells with two notes each. Every choice puts the shared digit in one of the three cells, so a cell that sees all three can't have it.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -293,7 +293,7 @@
     {
       "slug": "w-wing",
       "title": "W-Wing: matching pairs connected by a strong link",
-      "description": "Learn W-Wing with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Two far-apart cells have the same two notes. A digit with only two spots joins them, so they can't both be that digit. One of them is the other digit, and any cell that sees both can't have it.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -310,7 +310,7 @@
     {
       "slug": "empty-rectangle",
       "title": "Empty Rectangle: a box cross and an outside link",
-      "description": "Learn Empty Rectangle with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "In a box, a digit only fits along one row and one column. A digit with two spots outside the box links to that cross, and together they rule out a note.",
       "published": "2026-11-25",
       "examples": [
         {
@@ -327,7 +327,7 @@
     {
       "slug": "turbot-fish",
       "title": "Turbot Fish: one of the two ends must be true",
-      "description": "Try both places for a digit in one group and follow the forced link.",
+      "description": "A digit has only two spots in a column, and only two spots in a box. One spot from each blocks the other, so the digit ends up at one of the two far ends. Any cell that sees both ends can't have it.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -344,7 +344,7 @@
     {
       "slug": "naked-quadruple",
       "title": "Naked Quadruple: four cells reserve four digits",
-      "description": "Learn Naked Quadruple with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Four cells in the same row, column or box only have notes from the same four digits. Those digits belong to them, so cross them out everywhere else in that row, column or box.",
       "published": "2026-11-26",
       "examples": [
         {
@@ -361,7 +361,7 @@
     {
       "slug": "hidden-quadruple",
       "title": "Hidden Quadruple: four digits reserve four cells",
-      "description": "Learn Hidden Quadruple with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Four digits can only go in the same four cells. Those cells must take those four digits, so cross out their other notes.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -378,7 +378,7 @@
     {
       "slug": "jellyfish",
       "title": "Jellyfish: four lines, four crossing lines",
-      "description": "Learn Jellyfish with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "In four rows, a digit only fits in the same four columns. Those rows fill those columns, so cross the digit out in the rest of the four columns.",
       "published": "2026-11-26",
       "examples": [
         {
@@ -395,7 +395,7 @@
     {
       "slug": "finned-x-wing",
       "title": "Finned X-Wing: an x-wing with an extra case",
-      "description": "Learn Finned X-Wing with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "An X-Wing that's spoiled by one extra spot, the fin. Either the fin has the digit, or the X-Wing works. Cells that lose the digit both ways can be crossed out.",
       "published": "2026-11-26",
       "examples": [
         {
@@ -412,7 +412,7 @@
     {
       "slug": "sashimi-x-wing",
       "title": "Sashimi X-Wing: when the fin-free fish becomes forced",
-      "description": "Learn Sashimi X-Wing with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "An X-Wing with one corner missing and an extra spot near it. Follow the digit both ways: it always lands where it rules out the same notes.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -429,7 +429,7 @@
     {
       "slug": "finned-swordfish",
       "title": "Finned Swordfish: a three-line fish with a fin",
-      "description": "Learn Finned Swordfish with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A Swordfish spoiled by one extra spot, the fin. Either the fin has the digit, or the Swordfish works. Cells that lose the digit both ways can be crossed out.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -446,7 +446,7 @@
     {
       "slug": "sashimi-swordfish",
       "title": "Sashimi Swordfish: three lines, one fin, the same exclusion",
-      "description": "Learn Sashimi Swordfish with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A Swordfish where one line is missing a spot and has an extra one, the fin, instead. Follow both cases: the digit always lands where it rules out the same notes.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -463,7 +463,7 @@
     {
       "slug": "finned-jellyfish",
       "title": "Finned Jellyfish: a four-line fish with a fin",
-      "description": "Learn Finned Jellyfish with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A Jellyfish spoiled by one extra spot, the fin. Either the fin has the digit, or the Jellyfish works. Cells that lose the digit both ways can be crossed out.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -480,7 +480,7 @@
     {
       "slug": "sashimi-jellyfish",
       "title": "Sashimi Jellyfish: four lines, a fin, and a simpler pattern underneath",
-      "description": "Learn Sashimi Jellyfish with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A Jellyfish where one line is short a spot and has an extra one, the fin, instead. Follow both cases: the digit always lands where it rules out the same note.",
       "published": "2026-11-28",
       "examples": [
         {
@@ -497,7 +497,7 @@
     {
       "slug": "simple-coloring",
       "title": "Simple Coloring: opposite possibilities through strong links",
-      "description": "Learn Simple Coloring with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Follow one digit through places where it has only two spots. The spots split into two groups, and one whole group has the digit. A cell that sees both groups can't have it.",
       "published": "2026-11-26",
       "examples": [
         {
@@ -514,7 +514,7 @@
     {
       "slug": "multi-coloring",
       "title": "Multi-Coloring: two connected groups, one shared conclusion",
-      "description": "Learn Multi-Coloring with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Two separate chains of the same digit touch each other. Following both cases shows a cell that loses the digit whichever way the chains go.",
       "published": "2026-11-28",
       "examples": [
         {
@@ -531,7 +531,7 @@
     {
       "slug": "remote-pairs",
       "title": "Remote Pairs: carry a two-note choice along a chain",
-      "description": "Learn Remote Pairs with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "A chain of cells all have the same two notes, each seeing the next. The ends of a chain of even length always differ, so a cell that sees both ends can't have either digit.",
       "published": "2026-11-26",
       "examples": [
         {
@@ -548,7 +548,7 @@
     {
       "slug": "unique-rectangle",
       "title": "Unique Rectangle Type 1: protect the unique solution",
-      "description": "Learn Unique Rectangle Type 1 with three verified unique puzzles, real App ambiguity warnings, copied-board animations and exact playable links.",
+      "description": "Four cells in a rectangle can't all be the same two digits, or you could swap them and get a second answer. So if three corners have only those two digits, the fourth must be something else.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -565,7 +565,7 @@
     {
       "slug": "unique-rectangle-type-2",
       "title": "Unique Rectangle Type 2: one of the two roofs needs the extra digit",
-      "description": "Learn Unique Rectangle Type 2 with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "Two corners of a rectangle have the same extra note. One of them must take it, or the rectangle could be swapped. So any cell that sees both of those corners loses that digit.",
       "published": "2026-11-28",
       "examples": [
         {
@@ -582,7 +582,7 @@
     {
       "slug": "unique-rectangle-type-3",
       "title": "Unique Rectangle Type 3: let the roof extras join a pair",
-      "description": "Learn Unique Rectangle Type 3 with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "The two roofs of a rectangle can't both be the pair, so one takes an extra digit. Those extras team up with a nearby cell like a naked pair.",
       "published": "2026-11-28",
       "examples": [
         {
@@ -599,7 +599,7 @@
     {
       "slug": "unique-rectangle-type-4",
       "title": "Unique Rectangle Type 4: a strong link rules out both roof guesses",
-      "description": "Learn Unique Rectangle Type 4 with three original Dilemma puzzles, real App animations and overlay marks, and exact playable puzzle links.",
+      "description": "One of the pair's digits has to go in the roofs. Then the other pair digit in either roof would make a swappable rectangle, so cross it out of both roofs.",
       "published": "2026-11-28",
       "examples": [
         {
@@ -616,7 +616,7 @@
     {
       "slug": "bug-plus-one",
       "title": "BUG+1: the extra candidate breaks the two-choice trap",
-      "description": "Learn BUG+1 with three verified unique puzzles, complete ordinary candidates, real copied-board contradiction animations and playable links.",
+      "description": "Every empty cell has two notes except one cell with three. That cell must take the digit that would otherwise leave the puzzle with two answers.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -633,7 +633,7 @@
     {
       "slug": "brute-force",
       "title": "Brute Force: explore a choice, follow it, and backtrack",
-      "description": "Learn Sudoku search with copied boards, single-board depth-first search, Lightning, smart Undo/Redo and the real redo cues. Three App animations and playable examples.",
+      "description": "When nothing is forced, try a guess and follow it. If it breaks a rule, back up and cross that guess out.",
       "published": "2026-11-27",
       "examples": [
         {
