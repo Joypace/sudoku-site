@@ -1,5 +1,6 @@
 [
   {
+    "animation": "example-1.svg",
     "branchCoverage": {
       "digit": 9,
       "kind": "reserved-triple-focus-placements",
@@ -124,6 +125,20 @@
       "unit": "column",
       "unitIndex": 7
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "110c05f6b6964d8f639e585001da04408903e0d32a3228913bc2db65454ff932",
+      "recordingSHA256": "b7b9270f645664860d4b35dbf1f0b86cd325b33b943ac753f0cb38da372031d2",
+      "traceSHA256": "59781d5d39a92fba17e3e5df0233592640993404a89410f8b9ad2d2bb582af77"
+    },
+    "productionRecipeSHA256": "0b7fe2316d8caec70a9ac8a2edba30751654ca51d701295326d5f3290e26b307",
+    "productionTimelineSHA256": "49dbda866987bf8d19c783fad7d27bfacb35658b0237124259a390714e13609c",
+    "scenarioSHA256": "5406517f45d4f7ced25dca65944466cb0fe75dcd06768b97475a88cbd9ab06d2",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEAAJADBAUAkAAACABAAAAQAABhAAIAAHADEFAABwMAAAACBwVwAASCCNEyCo",
     "slug": "locked-triple",
     "sourceFamily": "eab2e430bc7c3472",
@@ -160,24 +175,10 @@
         61,
         9
       ]
-    ],
-    "animation": "example-1.svg",
-    "scenarioSHA256": "c2a95a8a33d975776aa3456db7bbfdf3231c000d4fce79cd9fe21946a2e4bc1d",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "389a5c1b7cfd88ce34a99d020a6ac38d670c090c4b37c24757c914fd73abbac2",
-      "recordingSHA256": "2747981a71d72432336be7b18d617cb58d7a73388a49011d005ea1213a5f42e1",
-      "traceSHA256": "56c6a83d4c87bd0b7d3313c91d7adb10616e44c8d12be7bfa89cd2a83b6b3cda"
-    },
-    "productionRecipeSHA256": "f1e926b1d73569f1303e4889f07b88ff16751a3256f1635d543026709ac79671",
-    "productionTimelineSHA256": "db541c5ebbd2bfee59ad41319e86d13c210ba6f98d89070a96af189d5a5b0c05"
+    ]
   },
   {
+    "animation": "example-2.svg",
     "branchCoverage": {
       "digit": 6,
       "kind": "reserved-triple-focus-placements",
@@ -302,6 +303,20 @@
       "unit": "row",
       "unitIndex": 0
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "6347ed4050bd689748e139de2160a78df3c86133e7a4c439494d93d0a7436be3",
+      "recordingSHA256": "db2d34c2cff0093eccd06ad56f5b8fcf52b20bfd9a4222416af72ec778933e69",
+      "traceSHA256": "89bcf91f09c50c065f1541627a2184904c8d3efe9196fcbcd61c3c797a7690d7"
+    },
+    "productionRecipeSHA256": "907ce45db60fc8ec488ac0e2868e6b55386f82af2c4bafd09d375ceacc315da9",
+    "productionTimelineSHA256": "02b34e59c035800836cb31ea64417b458ecc0e95d291c0e06b4e8b46a8b7091b",
+    "scenarioSHA256": "031f9d890ee63b4f4e857c5206ae702a460f0d931010fefc6495948be1ccb6b1",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUEAACQAAAIAgACATAFJAcFAZBZAAJwcBCSUAEgAAlQCVAABHQHAJECBIgYU-",
     "slug": "locked-triple",
     "sourceFamily": "e0ec7fd2354c2e0d",
@@ -342,24 +357,10 @@
         21,
         6
       ]
-    ],
-    "animation": "example-2.svg",
-    "scenarioSHA256": "42fba429ff466f27b467773d911aed130b10b8579e2b34a186303b73ab0d6176",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "fc838e92b2d81902024c033c34d1a8f6c0db6b44bc66b4b7ad7b0b707f11399f",
-      "recordingSHA256": "b1229419fe0cb7636f021f72a24f1747b53230e46873030b8b66c700f2307713",
-      "traceSHA256": "d20d37b806df8f336325c3e762268173e4004a796c3fc5ab66f88338fca520eb"
-    },
-    "productionRecipeSHA256": "5a1ac5512511ba4f092b5f880c4eb7d29b998db80244781b3c22569cd4fb75bd",
-    "productionTimelineSHA256": "0a306bfe0ca739f6e27416b38ecc90c4b5e9aee7292c45cee1239f2243f27be7"
+    ]
   },
   {
+    "animation": "example-3.svg",
     "branchCoverage": {
       "digit": 8,
       "kind": "reserved-triple-focus-placements",
@@ -464,6 +465,20 @@
       "unit": "column",
       "unitIndex": 3
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "cd53c8d5d9ab6afb38d6651a1061274df4c1ead50ae4d10c10d78e941461630b",
+      "recordingSHA256": "5f756b63f7f4e4318e03861d14f7da0ffac5fb4641ca073010ce46c8def183d8",
+      "traceSHA256": "7382ef98b6693f41a33a1d2daa918cd2da4dfc35acafae40519624428b948089"
+    },
+    "productionRecipeSHA256": "9d630fc0c4ffc2cd3032fb03c9ea48ca9af6f87a0349ce6825de850121ee7a2e",
+    "productionTimelineSHA256": "f57996fa1e2d63f6999ade2aaa385d083c1df08ab762c0075d7b264942e3eab1",
+    "scenarioSHA256": "9975c9ddadb58d1e3f02f19df44c74f373af6c293cd53d67a54d7c61f368cbea",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAYwAHAwCAAAAAJAAAAQBgAwNgCQIAcAMkAACABQACAFAQkAYABwBUDEeN0f",
     "slug": "locked-triple",
     "sourceFamily": "88eac68d7b095659",
@@ -496,21 +511,6 @@
         77,
         9
       ]
-    ],
-    "animation": "example-3.svg",
-    "scenarioSHA256": "e9f4ed650aaa22c1fb71897f2b1ecce8bb773a80d7eca8b881acc79e5d4e449a",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "041a1c17f1f9036e7cee3877dc91143ecf407e180a44a73506d87c5e72a7b102",
-      "recordingSHA256": "b364cb85c2126f2120479423180203278c090d58cb84b942f2b829a4fd1f9641",
-      "traceSHA256": "945067dc86409ab57bf1a096fbbaa43b6e896d38da4e0f379e0c5f6b90cfdf6e"
-    },
-    "productionRecipeSHA256": "dc9a635561254207cb8f2d44a05408666fd56da7cb44fe094c7a309725600fbc",
-    "productionTimelineSHA256": "a81ea57abdeb0c3435432101c04ea05afc1a47ca8b9b00bf95f4bb783febe747"
+    ]
   }
 ]
