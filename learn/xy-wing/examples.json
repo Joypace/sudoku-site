@@ -1,6 +1,5 @@
 [
   {
-    "animation": "example-1.svg",
     "branchOutcomes": [
       {
         "kind": "valid"
@@ -12,227 +11,104 @@
     "branches": [
       [
         [
-          14,
+          80,
           1
         ],
         [
-          16,
-          6
+          69,
+          9
         ]
       ],
       [
         [
-          14,
+          80,
           2
         ],
         [
-          21,
-          6
+          75,
+          9
         ]
       ]
     ],
     "frames": [
       [
-        1,
-        5,
-        1,
-        1
-      ],
-      [
-        1,
         7,
+        6,
         1,
         1
       ],
       [
-        2,
+        8,
         3,
+        1,
+        1
+      ],
+      [
+        8,
+        8,
         1,
         1
       ]
     ],
-    "grid": "826000500345080700179005800438010956961854237752369481587126394693478125214593678",
+    "grid": "645371829020400713371800546506103070703000000402007630060704300234600087057030460",
     "id": "example-1",
     "labels": [
       [
-        1,
-        5,
+        7,
+        6,
         1
       ],
       [
-        1,
-        5,
-        2
-      ],
-      [
-        1,
         7,
-        1
+        6,
+        9
       ],
       [
-        1,
-        7,
-        6
-      ],
-      [
-        2,
+        8,
         3,
         2
       ],
       [
-        2,
+        8,
         3,
-        6
-      ]
-    ],
-    "pattern": {
-      "digit": 6,
-      "digits": [
-        1,
+        9
+      ],
+      [
+        8,
+        8,
+        1
+      ],
+      [
+        8,
+        8,
         2
-      ],
-      "pivot": 14,
-      "wings": [
-        16,
-        21
-      ]
-    },
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgmAAUANFCAcAF5AFgAQ4AQlWlhhUI3dSNpSBWHEmOUaTR4ElIUWTZ4B1SnZS",
-    "targets": [
-      [
-        12,
-        6
-      ],
-      [
-        25,
-        6
-      ]
-    ],
-    "scenarioSHA256": "a7c858b94eed0d543df8b06244c0cb3db6360967158d69b185e7168b2f147f77",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "9729610faf0fa59831c789594823e5514f78d1e756d5ff5989324aefce6aec93",
-      "recordingSHA256": "5503ba112dbfb11edacfe78a79c8fbf71feedca6e663a23385191cc6c80674e9",
-      "traceSHA256": "37ae8e137feb596c5ee0375eb29b4e65b0e0c4305fc1faf318813a5c542cd93c"
-    },
-    "productionRecipeSHA256": "4a55d491df6e903e2b57f962ccd9945e06a9d585d85761283de2d4e32c6eea3a",
-    "productionTimelineSHA256": "c9ad5a46004396debfac19706f95a70611f46683254b02700557cf4f72729039"
-  },
-  {
-    "animation": "example-2.svg",
-    "branchOutcomes": [
-      {
-        "kind": "valid"
-      },
-      {
-        "kind": "valid"
-      }
-    ],
-    "branches": [
-      [
-        [
-          2,
-          3
-        ],
-        [
-          10,
-          9
-        ]
-      ],
-      [
-        [
-          2,
-          6
-        ],
-        [
-          4,
-          9
-        ]
-      ]
-    ],
-    "frames": [
-      [
-        0,
-        2,
-        1,
-        1
-      ],
-      [
-        0,
-        4,
-        1,
-        1
-      ],
-      [
-        1,
-        1,
-        1,
-        1
-      ]
-    ],
-    "grid": "050402080207180540080375092000007004070200000010043000529731468341628975768004231",
-    "id": "example-2",
-    "labels": [
-      [
-        0,
-        2,
-        3
-      ],
-      [
-        0,
-        2,
-        6
-      ],
-      [
-        0,
-        4,
-        6
-      ],
-      [
-        0,
-        4,
-        9
-      ],
-      [
-        1,
-        1,
-        3
-      ],
-      [
-        1,
-        1,
-        9
       ]
     ],
     "pattern": {
       "digit": 9,
       "digits": [
-        3,
-        6
+        1,
+        2
       ],
-      "pivot": 2,
+      "pivot": 80,
       "wings": [
-        4,
-        10
+        69,
+        75
       ]
     },
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBQQCCAIHGAVACAN1CSAAAHAEBwIAAAAQBDAAUpcxRoNBYol1doAEIxCmHBqA",
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABZFNxgpAgQAcTNxgAVGUGEDBwcDAAAAQCAHYwBgcEMAI0YACHBXAwRgAm5HEq",
     "targets": [
       [
-        0,
+        67,
         9
       ],
       [
-        14,
+        68,
         9
       ]
     ],
-    "scenarioSHA256": "afc28226ab358ce36b525aadff072b1774a4b0fb2bca47b5a68c4c2adc27981b",
+    "animation": "example-1.svg",
+    "scenarioSHA256": "1dbb83eeb17cabe8cd60a823014f1625ed90346211589b98925ab6b339b97eb2",
     "productionCapture": {
       "surface": "EnginePlayScreen",
       "method": "retained-native-vector",
@@ -240,12 +116,132 @@
         390,
         844
       ],
-      "harnessSHA256": "11722fcce8905cbd7b961adbd84bb97bc2aac682b311f2bccb6c26dbb53e2b23",
-      "recordingSHA256": "95f11d0ec47b3242dfac3b9e648cd8cdc26025628c3f0b73d0c072526d564cc3",
-      "traceSHA256": "cbab135bef4f05eb394f8d108ad416b40d055dca68dfffe3cad1bb5293172cc1"
+      "harnessSHA256": "38c91ed72e8b27a30f421b46f6cfa38f4d60b84877b8dc843401f247041d8757",
+      "recordingSHA256": "9214b5fb4bb182131ba588011e2aadbe9d3933095e00221399143923e72a42ba",
+      "traceSHA256": "8c1e65ed5f57bc1e830b65dd972c85feb141e8244a3df797d94d239b551617b7"
     },
-    "productionRecipeSHA256": "74ef08712b085c7d187f751d31283440d24ddf587543f173b53a89d22e078cbe",
-    "productionTimelineSHA256": "9aa03b227387c42cba78a835e4e6f9632263c6718b8433ea9a28198594bebbf5"
+    "productionRecipeSHA256": "42329731661ea6b427c0e514276a73b3a91b4cd9a583741c2c3d3aee3bfc5cdd",
+    "productionTimelineSHA256": "b5f989ea4f0512c2229e6c628b8da9c092d11c7b8d9bc63634c9d2de1c00fe68"
+  },
+  {
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "branches": [
+      [
+        [
+          38,
+          2
+        ],
+        [
+          56,
+          8
+        ]
+      ],
+      [
+        [
+          38,
+          4
+        ],
+        [
+          46,
+          8
+        ]
+      ]
+    ],
+    "frames": [
+      [
+        4,
+        2,
+        1,
+        1
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        2,
+        1,
+        1
+      ]
+    ],
+    "grid": "103090680000036410406071320030910746610057938709360251060149573300685192951723864",
+    "id": "example-2",
+    "labels": [
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        4,
+        2,
+        4
+      ],
+      [
+        5,
+        1,
+        4
+      ],
+      [
+        5,
+        1,
+        8
+      ],
+      [
+        6,
+        2,
+        2
+      ],
+      [
+        6,
+        2,
+        8
+      ]
+    ],
+    "pattern": {
+      "digit": 8,
+      "digits": [
+        2,
+        4
+      ],
+      "pivot": 38,
+      "wings": [
+        46,
+        56
+      ]
+    },
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEDCQaAAAA2QQQGBxMgAwkQdGYQBXk4cJNgJRBgFJVzMAaFGSlRcjhkDUf2bk",
+    "targets": [
+      [
+        29,
+        8
+      ]
+    ],
+    "animation": "example-2.svg",
+    "scenarioSHA256": "73efb3f7800a1edefbb5768e50045d43ee73923ed93e9acce97216dc30348475",
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "b2332a1c04567ee7c971d909877a3c505f1e680022c38d82e827def982e9f418",
+      "recordingSHA256": "ab5549d3faa756926a8a332897ebca2e53527c59a70ee48c7a4629209fa30224",
+      "traceSHA256": "62d505be3e1b5bf821e6693be828be499ddbf1b76a209006506e9351e9e92943"
+    },
+    "productionRecipeSHA256": "99a48512b2597bfa7dd9ffe8eccc745a8d87e8ac0e107c5f611c962fbab9a7af",
+    "productionTimelineSHA256": "d08cf8ad294cb80d0aaab80bc26d0170d79ca3772f81ac8bf70dd02e43fc245a"
   },
   {
     "animation": "example-3.svg",
@@ -345,6 +341,20 @@
         53
       ]
     },
+    "productionCapture": {
+      "surface": "EnginePlayScreen",
+      "method": "retained-native-vector",
+      "viewport": [
+        390,
+        844
+      ],
+      "harnessSHA256": "0904ca209d89ec3ba418b460a5a56a8727e9b35de0b2fc7b648fe9cc57252ab3",
+      "recordingSHA256": "5d4aaf199328b1c082f5a8129655a12a66e1231e6ce19777193e8459324e66a4",
+      "traceSHA256": "3c2c0a13dedc3eccfc64042bcf7a969de3e7583d478cb2e8ac33129d93b67401"
+    },
+    "productionRecipeSHA256": "31d326e89e4d1fec5499ae97dc6da1f5daa6ce195dd4141afb0c1691a715f160",
+    "productionTimelineSHA256": "e4b11bf62c90df5ed569e648a683c69878fe102c0dbd7ac777289024815361b8",
+    "scenarioSHA256": "99645e9fa0dd41385b096440f9a6d122cbfe9cf8c03090f108b76b2a7c86f176",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABgJUwABAAAACQAAkGAAAUcAkFlQAACHCANZFAGVZzAgZIKRdTAAhFYZBv_WxL",
     "targets": [
       [
@@ -355,20 +365,6 @@
         47,
         2
       ]
-    ],
-    "scenarioSHA256": "80d5d3403110404053cbc8dca5294deb4df1f81ef10ce3b88480f35973988915",
-    "productionCapture": {
-      "surface": "EnginePlayScreen",
-      "method": "retained-native-vector",
-      "viewport": [
-        390,
-        844
-      ],
-      "harnessSHA256": "cc3f30ee25f9facbaceb1859d6df362533b7aeea66cf181cd4d09ddbe265ffff",
-      "recordingSHA256": "60fe62e0444c2892c3c3a854af9b544f65680996ba998f437aeebcfc5a639113",
-      "traceSHA256": "ad0f31193b12f6f2e1be2752aef39582c04d632cd21cb6bae7953e155cb0f4c9"
-    },
-    "productionRecipeSHA256": "feeee5e84f1e68e7c8fcf2ca8b052cb7ccb61d9beb57c6ecb0732ddd5b1667a2",
-    "productionTimelineSHA256": "e2fe60f8d5ffcf7e4fc482fcbbccd0ac7dfa481b41d20416cd8f1ae117801ffc"
+    ]
   }
 ]

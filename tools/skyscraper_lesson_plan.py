@@ -196,6 +196,39 @@ def _validate_naked_triple(example,plan,cs):
     return highlight
 
 
+CELL_CHOICE_V6=frozenset({'xy-wing'})
+
+
+def _validate_cell_choice(example,plan,cs,profile):
+    """Wing lessons: every candidate of ONE pattern cell, then only actual SINGLE fills, stopping at the full goal."""
+    require(type(plan)is dict and set(plan)=={'schema','profile','techniqueDigits','highlight','demonstrationBranches','coverage'},'Exact cell-choice plan required')
+    integer(plan['schema'],1,1);require(plan['profile']==profile,'Trusted route required')
+    p=example['pattern'];cells=[p['pivot'],*p['wings']]if 'pivot' in p else list(p['cells'])
+    require(same(plan['techniqueDigits'],sorted({*p['digits'],*([p['digit']]if 'digit' in p else[])})),'Technique digits required')
+    if 'pivot' in p:highlight={'frames':[[i//9,i%9,1,1]for i in sorted(cells)],'labels':sorted([[i//9,i%9,v]for i in cells for v in cs[i]])}
+    else:highlight={k:example[k]for k in ['frames','labels']}
+    require(same(plan['highlight'],highlight),'Actual pattern highlight required')
+    first=plan['coverage'].get('cell')if type(plan['coverage'])is dict else None
+    require(first in cells,'Founding cell must be a pattern cell')
+    expected={'kind':'cell','cell':first,'choices':[[first,d]for d in sorted(cs[first])]}
+    require(same(plan['coverage'],expected),'Complete first-cell choice set required')
+    branches=plan['demonstrationBranches'];require(type(branches)is list and branches and all(type(b)is list and b for b in branches),'Typed branches required')
+    _choice_sets.validate([b[0]for b in branches],expected,cs)
+    targets=[tuple(t)for t in example['targets']]
+    def reached(g,options):return all(g[i]!=d and d not in options.get(i,())for i,d in targets)
+    grid=list(map(int,example['grid']))
+    for branch in branches:
+        current=list(grid);options=_proofs._candidates(current)
+        for k,q in enumerate(branch):
+            require(type(q)is list and len(q)==2,'Typed choice required');i,d=q;integer(i,0,80);integer(d,1,9)
+            require(d in options.get(i,()),'Branch fill must be an available candidate')
+            require(not reached(current,options),'Branch must stop at the full goal')
+            if k:require((i,d)in _proofs._forced(current,options),'Continuation must be an actual SINGLE')
+            current[i]=d;options=_proofs._candidates(current);_proofs._consistent(current,options)
+        require(reached(current,options),'Branch must rule out ALL original targets')
+    return highlight
+
+
 def _validate_locked_triple(example,plan,cs):
     require(type(plan)is dict and set(plan)=={'schema','profile','focusDigit','highlight','demonstrationBranches','coverage'},'Exact lessonPlan schema required')
     integer(plan['schema'],1,1);require(plan['profile']=='locked-triple','Trusted profile differs')
@@ -306,6 +339,7 @@ def validate_plan(example, plan, *, proof, position):
     if profile=='naked-pair':return _validate_naked_pair(example,plan,cs)
     if profile=='locked-pair':return _validate_locked_pair(example,plan,cs)
     if profile=='naked-triple':return _validate_naked_triple(example,plan,cs)
+    if profile in CELL_CHOICE_V6:return _validate_cell_choice(example,plan,cs,profile)
     require(type(plan) is dict and set(plan) == {
         'schema', 'profile', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage'}, 'Exact lessonPlan schema required')
@@ -370,7 +404,7 @@ def validate_plan(example, plan, *, proof, position):
 def validate_lesson_document(document, certificate_bytes, *, proof, position, share_grid):
     """Exact focus-first chapter ABI; document digest is canonical JSON, not file SHA."""
     if type(document)is dict and document.get('profile')=='naked-pair':return _naked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
-    if type(document)is dict and document.get('profile')in('locked-pair','naked-triple'):return _locked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
+    if type(document)is dict and document.get('profile')in('locked-pair','naked-triple',*CELL_CHOICE_V6):return _locked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
     require(type(document) is dict and set(document) == {'schema', 'protocol', 'profile',
         'slug', 'index', 'grid', 'shareURL', 'targets', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage', 'theoremCertificateSHA256', 'qualification'},
@@ -511,7 +545,7 @@ def validate_scenario(scene, plan, certificate):
         'setup', 'highlight', 'steps', 'expected', 'minimumDurationMs',
         'finalProofHoldMs', 'copyText'}, 'Exact new demonstration scenario required')
     integer(scene['schema'], 1, 1)
-    require(scene['protocol'] == ('lesson-experience-v6'if plan.get('profile')in ['turbot-fish','naked-pair','locked-pair','naked-triple']else'lesson-experience-v5') and scene['style'] == 'chill',
+    require(scene['protocol'] == ('lesson-experience-v6'if plan.get('profile')in ['turbot-fish','naked-pair','locked-pair','naked-triple',*CELL_CHOICE_V6]else'lesson-experience-v5') and scene['style'] == 'chill',
             'New v5 Chill scenario required')
     require(scene['grid'] == plan['grid'] == certificate['grid'] and
             same(scene['setup'], []), 'Original givens only; no setup')
@@ -663,7 +697,7 @@ def _locked_pair_document(document, certificate_bytes, *, proof, position, share
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v6' and
-            document['slug'] == document['profile'] and document['profile'] in ('locked-pair','naked-triple'), 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('locked-pair','naked-triple',*CELL_CHOICE_V6), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL', 'targets']:

@@ -159,25 +159,38 @@ class KiteV5Tests(unittest.TestCase):
         f=fixture()['kite'];f['example']['targets']=[]
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='two-string-kite')
 
-class XYWingV5Tests(unittest.TestCase):
-    validate = PublicV5Tests.validate
-    reanchor_packet = PublicV5Tests.reanchor_packet
-    def test_actual_xy_focus_cover_preserves_both_targets(self):
-        f=fixture()['xyWing'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='xy-wing')
-        self.assertEqual(f,before)
-        self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[16,6]],[[21,6]]])
-        self.assertEqual(p['lessonPlan']['coverage'],{'kind':'at-least-one-wing-digit','digit':6,'pivot':14,'wings':[16,21],'exclusive':False})
-        self.assertEqual(p['lessonPlan']['targets'],[[12,6],[25,6]])
-        self.assertEqual(f['acceptedReviewSHA256'],'1e0060cd9aaaff33efc60182b7f502e4ea8cd925b0882c3f8967463bc3839f59')
-    def test_xy_does_not_assume_exclusive_wings(self):
-        f=fixture()['xyWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['coverage']['exclusive']=True;p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
-        with self.assertRaisesRegex(ValueError,'exclusivity'):self.validate(f,trusted_slug='xy-wing')
-    def test_xy_copy_cannot_start_with_a_pivot_digit(self):
-        f=fixture()['xyWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'][0][0]=[14,1];p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
-        with self.assertRaisesRegex(ValueError,'FIRST fill'):self.validate(f,trusted_slug='xy-wing')
-    def test_xy_cannot_trim_a_true_second_target(self):
-        f=fixture()['xyWing'];f['example']['targets'].pop()
+class XyWingPlanTests(unittest.TestCase):
+    def admit(self,row):
+        return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
+    def test_complete_first_cell_and_single_only_tails_keep_all_targets(self):
+        expected=[[[[80, 1], [69, 9]], [[80, 2], [75, 9]]], [[[38, 2], [56, 8]], [[38, 4], [46, 8]]], [[[27, 2]], [[27, 3], [34, 6], [53, 2]]]]
+        for row,branches in zip(fixture()['xyWingPlans'],expected):
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan']
+            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['demonstrationBranches'],branches);self.assertEqual([b[0]for b in branches],p['coverage']['choices'])
+    def test_missing_case_target_note_or_choice_rejects(self):
+        for row in fixture()['xyWingPlans']:
+            outside=next(d for d in range(1,10)if d not in row['plan']['techniqueDigits'])
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['choices'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
+                bad=copy.deepcopy(row);mutate(bad['plan'])
+                with self.assertRaises(ValueError):self.admit(bad)
+    def test_no_unforced_continuation(self):
+        row=copy.deepcopy(fixture()['xyWingPlans'][0]);row['plan']['demonstrationBranches'][0][1:]=[[75, 9]]
+        with self.assertRaisesRegex(ValueError,'actual SINGLE'):self.admit(row)
+
+
+class XyWingActualV6Tests(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    reanchor_packet=PublicV5Tests.reanchor_packet
+    def test_actual_copies_exhaust_first_cell_with_forced_fills_and_keep_all_targets(self):
+        f=fixture()['xyWing'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='xy-wing');self.assertEqual(f,before)
+        self.assertEqual(p['lessonPlan']['index'],1);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[80, 1], [69, 9]], [[80, 2], [75, 9]]]);self.assertEqual(p['lessonPlan']['targets'],[[67, 9], [68, 9]])
+        self.assertEqual(f['acceptedReviewSHA256'],'902dd75dbf74b2b73ec9957e5b6c48115402a19a3eb1f589506f827a1b2de3a1')
+    def test_actual_copy_cannot_change_founding_cell_after_reanchoring(self):
+        f=fixture()['xyWing'];p=json.loads(f['source']['lessonExperience']['recipeText']);b=p['lessonPlan']['demonstrationBranches'];b[1][0][0]=next(i for i in range(81)if i!=b[0][0][0]);p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='xy-wing')
+    def test_old_focus_digit_animation_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['xyWingNonexclusiveLegacy'],trusted_slug='xy-wing')
+
 
 class SwordfishActualV5Tests(unittest.TestCase):
     validate=PublicV5Tests.validate
