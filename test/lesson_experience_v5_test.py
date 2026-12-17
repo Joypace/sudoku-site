@@ -344,29 +344,31 @@ class ClaimingActualV5Tests(unittest.TestCase):
 class LockedPairPlanTests(unittest.TestCase):
     def admit(self,row):
         return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
-    def test_original_two_house_targets_focus_first_and_minimal_tails(self):
-        for row,length in zip(fixture()['lockedPairPlans'],[2,1,1]):
-            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);p=row['plan'];e=row['example']
-            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['highlight']['frames'],e['frames']);self.assertEqual(p['highlight']['labels'],e['labels']);self.assertTrue(all(len(b)==length and b[0][1]==p['focusDigit']for b in p['demonstrationBranches']))
-    def test_missing_box_or_focus_case_and_padded_tail_reject(self):
+    def test_complete_same_cell_covers_keep_both_groups_and_all_targets(self):
+        expected=[[[[69,8],[70,9]],[[69,9],[70,8]]],[[[30,1],[48,9]],[[30,9]]],[[[43,7],[44,8]],[[43,8]]]]
+        for row,branches in zip(fixture()['lockedPairPlans'],expected):
+            before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan'];self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['demonstrationBranches'],branches);self.assertEqual([b[0]for b in branches],p['coverage']['choices']);self.assertEqual(p['techniqueDigits'],sorted(e['digits']));self.assertEqual(p['highlight']['labels'],sorted(e['labels']));self.assertEqual(p['highlight']['frames'],sorted([*e['frames'],*[[i//9,i%9,1,1]for i in e['pair']]]))
+    def test_missing_case_target_note_choice_or_off_pair_digit_rejects(self):
         for row in fixture()['lockedPairPlans']:
-            for mutate in [lambda p:p['highlight']['frames'].pop(),lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['coverage'].__setitem__('boxIndex',9),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,5)]:
+            outside=next(d for d in range(1,10)if d not in row['example']['digits'])
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['choices'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
                 bad=copy.deepcopy(row);mutate(bad['plan'])
                 with self.assertRaises(ValueError):self.admit(bad)
+    def test_no_partner_fill_after_every_target_is_already_opposed(self):
         for row in fixture()['lockedPairPlans'][1:]:
-            bad=copy.deepcopy(row);p=bad['plan'];e=bad['example'];p['demonstrationBranches'][0].append([e['pair'][1],next(d for d in e['digits']if d!=p['focusDigit'])])
-            with self.assertRaises(ValueError):self.admit(bad)
+            bad=copy.deepcopy(row);bad['plan']['demonstrationBranches'][1]=bad['example']['branches'][1]
+            with self.assertRaisesRegex(ValueError,'stop at the full goal'):self.admit(bad)
 
 
-class LockedPairActualV5Tests(unittest.TestCase):
+class LockedPairActualV6Tests(unittest.TestCase):
     validate=PublicV5Tests.validate
     reanchor_packet=PublicV5Tests.reanchor_packet
-    def test_actual_two_house_targets_and_both_focus_first_copies(self):
+    def test_actual_mixed_tails_exhaust_first_cell_and_keep_four_group_targets(self):
         f=fixture()['lockedPair'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='locked-pair');self.assertEqual(f,before)
-        self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[69,8],[70,9]],[[70,8],[69,9]]]);self.assertEqual(p['lessonPlan']['targets'],[[61,9],[66,9],[68,8],[78,8]])
-        self.assertEqual(f['acceptedReviewSHA256'],'7e0d6203ce2af0df7258a9303063b8e333cde24bb296851bf7b717c5e3159b21')
-    def test_actual_copy_cannot_start_with_opposite_digit_after_reanchoring(self):
-        f=fixture()['lockedPair'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'][1].reverse();p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
+        self.assertEqual(p['lessonPlan']['index'],2);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[30,1],[48,9]],[[30,9]]]);self.assertEqual(p['lessonPlan']['targets'],[[12,9],[21,9],[31,9],[49,9]])
+        self.assertEqual(f['acceptedReviewSHA256'],'d47bf0a67a8f95c12477d5ba8ae8fabdf23835c283bd9f3f99b21fc1997646df')
+    def test_actual_copy_cannot_change_founding_cell_after_reanchoring(self):
+        f=fixture()['lockedPair'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'][1][0][0]=48;p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='locked-pair')
 
 
@@ -561,5 +563,11 @@ class RetiredNakedPairNonexclusiveRejected(unittest.TestCase):
     validate=PublicV5Tests.validate
     def test_old_two_position_capture_is_not_complete_cell_qualification(self):
         with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['nakedPairNonexclusiveLegacy'],trusted_slug='naked-pair')
+
+class RetiredLockedPairNonexclusiveRejected(unittest.TestCase):
+    validate=PublicV5Tests.validate
+    def test_old_same_digit_two_cell_capture_is_not_complete_cell_qualification(self):
+        with self.assertRaisesRegex(ValueError,'Expected recorded lesson protocol'):self.validate(fixture()['lockedPairNonexclusiveLegacy'],trusted_slug='locked-pair')
+
 
 if __name__ == '__main__': unittest.main()

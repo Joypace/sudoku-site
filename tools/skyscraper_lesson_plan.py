@@ -98,18 +98,26 @@ def _validate_naked_pair(example,plan,cs):
     return highlight
 
 
+def _locked_pair_branches(example):
+    def related(a,b):return a//9==b//9 or a%9==b%9 or(a//27,a%9//3)==(b//27,b%9//3)
+    def opposed(first,target):return first[1]==target[1]and related(first[0],target[0])
+    result=[]
+    for original in example['branches']:
+        result.append(original[:1]if all(opposed(original[0],t)for t in example['targets'])else original)
+    return result
+
 def _validate_locked_pair(example,plan,cs):
-    pair=sorted(example['pair']);digits=sorted(example['digits']);focus=plan['focusDigit'];integer(focus,1,9)
-    require(focus in digits,'Reserved pair focus required')
-    other=next(d for d in digits if d!=focus)
-    kind=example['unit'];line=example['unitIndex'];box=example['boxIndex']
-    highlight={'frames':[[line,0,1,9]if kind=='row'else[0,line,9,1],[box//3*3,box%3*3,3,3]],
-               'labels':[[i//9,i%9,d]for i in pair for d in digits]}
-    require(same(plan['highlight'],highlight),'Exact proved highlight required')
-    cover={'kind':'locked-pair-focus-placements','unit':example['unit'],'unitIndex':example['unitIndex'],'boxIndex':example['boxIndex'],'pair':pair,'digits':digits,'focusDigit':focus}
-    require(same(plan['coverage'],cover),'Complete reserved pair assignments required')
-    a,b=pair;needs_other=any(d!=focus for i,d in example['targets']);branches=[[[a,focus]]+([[b,other]]if needs_other else[]),[[b,focus]]+([[a,other]]if needs_other else[])]
-    require(same(plan['demonstrationBranches'],branches),'Both copies start with focus digit; opposite SINGLE only when targets still need it')
+    require(type(plan)is dict and set(plan)=={'schema','profile','techniqueDigits','highlight','demonstrationBranches','coverage'},'Exact pair constraint plan required')
+    integer(plan['schema'],1,1);require(plan['profile']=='locked-pair','Trusted pair route required')
+    pair=example['pair'];digits=sorted(example['digits']);require(same(plan['techniqueDigits'],digits),'Both reserved pair digits required')
+    kind,n=example['unit'],example['unitIndex'];box=example['boxIndex'];line=[n,0,1,9]if kind=='row'else[0,n,9,1]
+    frames=sorted([line,[box//3*3,box%3*3,3,3],*[[i//9,i%9,1,1]for i in pair]])
+    highlight={'frames':frames,'labels':sorted([[i//9,i%9,d]for i in pair for d in digits])}
+    require(same(plan['highlight'],highlight),'Actual pair, line and box highlight required')
+    expected={'kind':'cell','cell':pair[0],'choices':[[pair[0],d]for d in digits]}
+    require(same(plan['coverage'],expected),'Complete first-cell choice set required')
+    _choice_sets.validate([b[0]for b in plan['demonstrationBranches']],expected,cs)
+    require(same(plan['demonstrationBranches'],_locked_pair_branches(example)),'Actual complete-cell branches must stop at the full goal')
     return highlight
 
 
@@ -288,6 +296,7 @@ def validate_plan(example, plan, *, proof, position):
     proof(profile, example)
     grid, units, cs = position(example)
     if profile=='naked-pair':return _validate_naked_pair(example,plan,cs)
+    if profile=='locked-pair':return _validate_locked_pair(example,plan,cs)
     require(type(plan) is dict and set(plan) == {
         'schema', 'profile', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage'}, 'Exact lessonPlan schema required')
@@ -352,6 +361,7 @@ def validate_plan(example, plan, *, proof, position):
 def validate_lesson_document(document, certificate_bytes, *, proof, position, share_grid):
     """Exact focus-first chapter ABI; document digest is canonical JSON, not file SHA."""
     if type(document)is dict and document.get('profile')=='naked-pair':return _naked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
+    if type(document)is dict and document.get('profile')=='locked-pair':return _locked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
     require(type(document) is dict and set(document) == {'schema', 'protocol', 'profile',
         'slug', 'index', 'grid', 'shareURL', 'targets', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage', 'theoremCertificateSHA256', 'qualification'},
@@ -492,7 +502,7 @@ def validate_scenario(scene, plan, certificate):
         'setup', 'highlight', 'steps', 'expected', 'minimumDurationMs',
         'finalProofHoldMs', 'copyText'}, 'Exact new demonstration scenario required')
     integer(scene['schema'], 1, 1)
-    require(scene['protocol'] == ('lesson-experience-v6'if plan.get('profile')in ['turbot-fish','naked-pair']else'lesson-experience-v5') and scene['style'] == 'chill',
+    require(scene['protocol'] == ('lesson-experience-v6'if plan.get('profile')in ['turbot-fish','naked-pair','locked-pair']else'lesson-experience-v5') and scene['style'] == 'chill',
             'New v5 Chill scenario required')
     require(scene['grid'] == plan['grid'] == certificate['grid'] and
             same(scene['setup'], []), 'Original givens only; no setup')
@@ -611,6 +621,40 @@ def _naked_pair_document(document, certificate_bytes, *, proof, position, share_
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v6' and
             document['slug'] == document['profile'] and document['profile'] == 'naked-pair', 'Trusted route differs')
+    integer(document['index'], 1, 3)
+    require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
+    for key in ['grid', 'shareURL', 'targets']:
+        require(same(document[key], e[key]), 'Original puzzle/share/ALL targets differ')
+    require(share_grid(e['shareURL']) == e['grid'], 'Actual original share codec differs')
+    proof(document['profile'], e)
+    h = document['highlight']
+    require(type(h) is dict and set(h) == {'kind', 'mechanism', 'frames', 'labels',
+        'minimumOpaqueMs', 'showCount', 'totalWindowMs', 'provenance'}, 'Exact highlight ABI required')
+    require(h['kind'] == 'lessonHighlight' and h['mechanism'] == 'RevealRun.show/RevealPainter',
+            'Actual native annotation mechanism required')
+    integer(h['showCount'], 1, 1); integer(h['totalWindowMs'], 2000, 2000)
+    integer(h['minimumOpaqueMs'], 1500, 1500)
+    require(h['provenance'] == 'proof-derived lesson annotation; no user gesture or state-derived overlay fabrication',
+            'Truthful annotation provenance required')
+    plan = {k: document[k] for k in ['schema', 'profile', 'techniqueDigits',
+                                    'demonstrationBranches', 'coverage']}
+    plan['highlight'] = {k: h[k] for k in ['frames', 'labels']}
+    # Original owning theorem already ran above, before presentation checks.
+    return validate_plan(e, plan, proof=lambda slug, original: None, position=position)
+
+
+def _locked_pair_document(document, certificate_bytes, *, proof, position, share_grid):
+    """Exact Locked Pair chapter ABI; document digest is canonical JSON, not file SHA."""
+    require(type(document) is dict and set(document) == {'schema', 'protocol', 'profile',
+        'slug', 'index', 'grid', 'shareURL', 'targets', 'techniqueDigits', 'highlight',
+        'demonstrationBranches', 'coverage', 'theoremCertificateSHA256', 'qualification'},
+        'Exact Locked Pair chapter document required')
+    require(type(certificate_bytes) is bytes, 'Original certificate bytes required')
+    e = json.loads(certificate_bytes)
+    require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
+            document['theoremCertificateSHA256'], 'Original canonical certificate differs')
+    require(document['protocol'] == 'lesson-experience-v6' and
+            document['slug'] == document['profile'] and document['profile'] == 'locked-pair', 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL', 'targets']:
