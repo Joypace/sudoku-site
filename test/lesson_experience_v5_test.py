@@ -375,30 +375,36 @@ class LockedPairActualV6Tests(unittest.TestCase):
 class NakedTriplePlanTests(unittest.TestCase):
     def admit(self,row):
         return v5.lesson.validate_lesson_document(row['plan'],canon(row['example']),proof=lambda s,e:owner.PROOFS[s](e),position=owner.advanced_position,share_grid=owner.share_grid)
-    def test_three_cell_reservation_and_all_focus_positions_keep_full_targets(self):
-        for row,length in zip(fixture()['nakedTriplePlans'],[3,1,3]):
+    def test_complete_first_cell_and_single_only_tails_keep_all_targets(self):
+        expected=[[[[39,1],[49,5],[31,3]],[[39,3],[31,5],[49,1]]],[[[4,1]],[[4,4],[58,6],[22,1]]],[[[37,2],[38,9],[39,6]],[[37,6],[39,9],[38,2]]]]
+        for row,branches in zip(fixture()['nakedTriplePlans'],expected):
             before=copy.deepcopy(row);self.admit(row);self.assertEqual(row,before);e=row['example'];p=row['plan']
-            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['highlight']['frames'],e['frames']);self.assertEqual(p['highlight']['labels'],e['labels']);self.assertEqual([b[0][0]for b in p['demonstrationBranches']],p['coverage']['positions']);self.assertTrue(all(len(b)==length and b[0][1]==p['focusDigit']for b in p['demonstrationBranches']))
-    def test_missing_case_target_or_note_and_post_goal_fill_reject(self):
+            self.assertEqual(p['targets'],e['targets']);self.assertEqual(p['demonstrationBranches'],branches);self.assertEqual([b[0]for b in branches],p['coverage']['choices']);self.assertEqual(p['techniqueDigits'],sorted(e['pattern']['digits']))
+    def test_missing_case_target_note_choice_or_off_triple_digit_rejects(self):
         for row in fixture()['nakedTriplePlans']:
             outside=next(d for d in range(1,10)if d not in row['example']['pattern']['digits'])
-            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['positions'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
+            for mutate in [lambda p:p['demonstrationBranches'].pop(),lambda p:p['targets'].pop(),lambda p:p['highlight']['labels'].pop(),lambda p:p['coverage']['choices'].pop(),lambda p:p['demonstrationBranches'][0][0].__setitem__(1,outside)]:
                 bad=copy.deepcopy(row);mutate(bad['plan'])
                 with self.assertRaises(ValueError):self.admit(bad)
+    def test_no_fill_after_the_goal_and_no_unforced_continuation(self):
         row=copy.deepcopy(fixture()['nakedTriplePlans'][1]);row['plan']['demonstrationBranches'][0].append([22,4])
-        with self.assertRaisesRegex(ValueError,'post-goal'):self.admit(row)
+        with self.assertRaisesRegex(ValueError,'stop at the full goal'):self.admit(row)
+        row=copy.deepcopy(fixture()['nakedTriplePlans'][0]);row['plan']['demonstrationBranches'][0][1:]=[[31,3],[49,5]]
+        with self.assertRaisesRegex(ValueError,'actual SINGLE'):self.admit(row)
 
 
-class NakedTripleActualV5Tests(unittest.TestCase):
+class NakedTripleActualV6Tests(unittest.TestCase):
     validate=PublicV5Tests.validate
     reanchor_packet=PublicV5Tests.reanchor_packet
-    def test_actual_triple_focus_first_and_forced_five_center_supported(self):
-        f=fixture()['nakedTriple'];before=copy.deepcopy(f);packet=self.validate(f,trusted_slug='naked-triple');self.assertEqual(f,before)
-        self.assertEqual(packet['lessonPlan']['demonstrationBranches'],[[[39,1],[49,5],[31,3]],[[49,1],[31,5],[39,3]]]);self.assertEqual(packet['lessonPlan']['targets'],[[30,3],[32,3],[48,1],[50,1]])
-        self.assertEqual(f['acceptedReviewSHA256'],'75f47a34dee4ee18e0f5ca5f4d8474bc5eeed4043bf8c09728a5f609ab332f4c')
-    def test_actual_triple_cannot_drop_a_focus_case_after_reanchoring(self):
-        f=fixture()['nakedTriple'];packet=json.loads(f['source']['lessonExperience']['recipeText']);packet['lessonPlan']['demonstrationBranches'].pop();packet['lessonPlanSHA256']=sha(canon(packet['lessonPlan']));self.reanchor_packet(f,packet)
+    def test_actual_copies_exhaust_first_cell_with_forced_fills_and_keep_all_targets(self):
+        f=fixture()['nakedTriple'];before=copy.deepcopy(f);p=self.validate(f,trusted_slug='naked-triple');self.assertEqual(f,before)
+        self.assertEqual(p['lessonPlan']['index'],1);self.assertEqual(p['lessonPlan']['demonstrationBranches'],[[[39,1],[49,5],[31,3]],[[39,3],[31,5],[49,1]]]);self.assertEqual(p['lessonPlan']['targets'],[[30,3],[32,3],[48,1],[50,1]])
+        self.assertEqual(f['acceptedReviewSHA256'],'bdf9d9b4830534004504fe2ef39c101a52081dc76ae00a5bd1c55cbad9a80010')
+    def test_actual_copy_cannot_change_founding_cell_after_reanchoring(self):
+        f=fixture()['nakedTriple'];p=json.loads(f['source']['lessonExperience']['recipeText']);p['lessonPlan']['demonstrationBranches'][1][0][0]=31;p['lessonPlanSHA256']=sha(canon(p['lessonPlan']));self.reanchor_packet(f,p)
         with self.assertRaises(ValueError):self.validate(f,trusted_slug='naked-triple')
+    def test_old_focus_digit_triple_animation_is_rejected(self):
+        with self.assertRaises(ValueError):self.validate(fixture()['nakedTripleNonexclusiveLegacy'],trusted_slug='naked-triple')
 
 
 class LockedTriplePlanTests(unittest.TestCase):

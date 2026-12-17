@@ -163,28 +163,36 @@ def _validate_claiming(example,plan,cs):
     return highlight
 
 
+_proofs_spec=importlib.util.spec_from_file_location('public_triple_intermediate_proofs',Path(__file__).with_name('intermediate_proofs.py'))
+_proofs=importlib.util.module_from_spec(_proofs_spec);_proofs_spec.loader.exec_module(_proofs)
+
+
 def _validate_naked_triple(example,plan,cs):
-    require(type(plan)is dict and set(plan)=={'schema','profile','focusDigit','highlight','demonstrationBranches','coverage'},'Exact lessonPlan schema required')
-    integer(plan['schema'],1,1);require(plan['profile']=='naked-triple','Trusted profile differs')
-    p=example['pattern'];cells=sorted(p['cells']);digits=sorted(p['digits']);focus=plan['focusDigit'];integer(focus,1,9)
-    require(focus in digits and any(d==focus for i,d in example['targets']),'Conclusion focus digit required')
-    highlight={'frames':example['frames'],'labels':sorted([[i//9,i%9,d]for i in cells for d in cs[i]])}
-    require(same(plan['highlight'],highlight),'Exact complete triple unit and note highlight required')
-    positions=[i for i in cells if focus in cs[i]]
-    cover={'kind':'reserved-triple-focus-placements','unit':p['unit'],'unitIndex':p['unitIndex'],'cells':cells,'digits':digits,'focusDigit':focus,'positions':positions}
-    require(same(plan['coverage'],cover),'Complete reserved focus-placement cover required')
-    branches=plan['demonstrationBranches'];require(type(branches)is list and len(branches)==len(positions),'Every focus placement required')
-    required={d for i,d in example['targets']}
-    for start,b in zip(positions,branches):
-        require(type(b)is list and 1<=len(b)<=3,'One focus and at most two named forced moves required')
-        filled=set();used=set()
-        for n,q in enumerate(b):
+    """Complete candidates of ONE triple cell, then only actual SINGLE fills, stopping at the full goal."""
+    require(type(plan)is dict and set(plan)=={'schema','profile','techniqueDigits','highlight','demonstrationBranches','coverage'},'Exact triple constraint plan required')
+    integer(plan['schema'],1,1);require(plan['profile']=='naked-triple','Trusted triple route required')
+    p=example['pattern'];cells=p['cells'];digits=sorted(p['digits']);require(same(plan['techniqueDigits'],digits),'All three triple digits required')
+    kind,n=p['unit'],p['unitIndex'];unit=[n,0,1,9]if kind=='row'else[0,n,9,1]if kind=='column'else[n//3*3,n%3*3,3,3]
+    highlight={'frames':sorted([unit,*[[i//9,i%9,1,1]for i in cells]]),'labels':sorted([[i//9,i%9,d]for i in cells for d in sorted(cs[i])])}
+    require(same(plan['highlight'],highlight),'Actual triple cells/unit highlight required')
+    first=plan['coverage'].get('cell')if type(plan['coverage'])is dict else None
+    require(first in cells,'Founding cell must be a triple cell')
+    expected={'kind':'cell','cell':first,'choices':[[first,d]for d in sorted(cs[first])]}
+    require(same(plan['coverage'],expected),'Complete first-cell choice set required')
+    branches=plan['demonstrationBranches'];require(type(branches)is list and branches and all(type(b)is list and b for b in branches),'Typed branches required')
+    _choice_sets.validate([b[0]for b in branches],expected,cs)
+    targets=[tuple(t)for t in example['targets']]
+    def reached(g,options):return all(g[i]!=d and d not in options.get(i,())for i,d in targets)
+    grid=list(map(int,example['grid']))
+    for branch in branches:
+        current=list(grid);options=_proofs._candidates(current)
+        for k,q in enumerate(branch):
             require(type(q)is list and len(q)==2,'Typed triple choice required');i,d=q;integer(i,0,80);integer(d,1,9)
-            require(i in cells and d in digits and i not in filled and d not in used,'Distinct subset cells/digits required')
-            require(not required<=used,'No post-goal fill allowed')
-            if n==0:require(same(q,[start,focus]),'Actual FIRST fill must be focus placement')
-            filled.add(i);used.add(d)
-        require(required<=used,'All original target digits must be excluded')
+            require(d in options.get(i,()),'Branch fill must be an available candidate')
+            require(not reached(current,options),'Branch must stop at the full goal')
+            if k:require((i,d)in _proofs._forced(current,options),'Continuation must be an actual SINGLE')
+            current[i]=d;options=_proofs._candidates(current);_proofs._consistent(current,options)
+        require(reached(current,options),'Branch must rule out ALL original targets')
     return highlight
 
 
@@ -297,6 +305,7 @@ def validate_plan(example, plan, *, proof, position):
     grid, units, cs = position(example)
     if profile=='naked-pair':return _validate_naked_pair(example,plan,cs)
     if profile=='locked-pair':return _validate_locked_pair(example,plan,cs)
+    if profile=='naked-triple':return _validate_naked_triple(example,plan,cs)
     require(type(plan) is dict and set(plan) == {
         'schema', 'profile', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage'}, 'Exact lessonPlan schema required')
@@ -361,7 +370,7 @@ def validate_plan(example, plan, *, proof, position):
 def validate_lesson_document(document, certificate_bytes, *, proof, position, share_grid):
     """Exact focus-first chapter ABI; document digest is canonical JSON, not file SHA."""
     if type(document)is dict and document.get('profile')=='naked-pair':return _naked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
-    if type(document)is dict and document.get('profile')=='locked-pair':return _locked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
+    if type(document)is dict and document.get('profile')in('locked-pair','naked-triple'):return _locked_pair_document(document,certificate_bytes,proof=proof,position=position,share_grid=share_grid)
     require(type(document) is dict and set(document) == {'schema', 'protocol', 'profile',
         'slug', 'index', 'grid', 'shareURL', 'targets', 'focusDigit', 'highlight',
         'demonstrationBranches', 'coverage', 'theoremCertificateSHA256', 'qualification'},
@@ -502,7 +511,7 @@ def validate_scenario(scene, plan, certificate):
         'setup', 'highlight', 'steps', 'expected', 'minimumDurationMs',
         'finalProofHoldMs', 'copyText'}, 'Exact new demonstration scenario required')
     integer(scene['schema'], 1, 1)
-    require(scene['protocol'] == ('lesson-experience-v6'if plan.get('profile')in ['turbot-fish','naked-pair','locked-pair']else'lesson-experience-v5') and scene['style'] == 'chill',
+    require(scene['protocol'] == ('lesson-experience-v6'if plan.get('profile')in ['turbot-fish','naked-pair','locked-pair','naked-triple']else'lesson-experience-v5') and scene['style'] == 'chill',
             'New v5 Chill scenario required')
     require(scene['grid'] == plan['grid'] == certificate['grid'] and
             same(scene['setup'], []), 'Original givens only; no setup')
@@ -654,7 +663,7 @@ def _locked_pair_document(document, certificate_bytes, *, proof, position, share
     require(hashlib.sha256(canonical(e).encode('utf-8')).hexdigest() ==
             document['theoremCertificateSHA256'], 'Original canonical certificate differs')
     require(document['protocol'] == 'lesson-experience-v6' and
-            document['slug'] == document['profile'] and document['profile'] == 'locked-pair', 'Trusted route differs')
+            document['slug'] == document['profile'] and document['profile'] in ('locked-pair','naked-triple'), 'Trusted route differs')
     integer(document['index'], 1, 3)
     require(e.get('id') == f"example-{document['index']}", 'Certificate example identity differs')
     for key in ['grid', 'shareURL', 'targets']:
