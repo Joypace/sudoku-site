@@ -54,28 +54,48 @@ def _rectangle_swap(p, grid):
                         Counter(grid[i] for i in affected) == Counter(swapped[i] for i in affected),
                         'Corner exchange does not preserve every affected unit')
 
-def _trials(e,grid,cs,targets):
-    p=e['pattern'];branches=e['branches'];outcomes=e['branchOutcomes']
-    _b._require(type(branches) is list and branches and all(type(b) is list and b for b in branches),'Missing exhaustive rectangle trials')
-    _b._require(type(outcomes) is list and len(outcomes)==len(branches),'Missing rectangle outcomes')
-    starts=[_b._choice(b[0]) for b in branches]
-    _b._require(all(i==p['roof'] for i,d in starts) and len(starts)==len(set(starts)) and {d for i,d in starts}==cs[p['roof']],'Trials must exhaust all roof candidates')
-    for branch,outcome in zip(branches,outcomes):
-        state=grid.copy();current=cs
+def refutations(e,grid,cs,targets,base=None):
+    """Each target note is refuted on its own copy by the unique-root premise.
+
+    A copy starts by placing exactly one target note. Later fills are ordinary
+    forced fills, except at most one corner fill made while every unfilled
+    corner holds exactly the swap pair: the rectangle is already exchangeable
+    then, and the fill only lets the native board show the warning. Every copy
+    ends with all four corners filled as an exchangeable rectangle.
+    """
+    b=base or _b;p=e['pattern'];corners=p['corners'];pair=set(p['digits'])
+    expected=[list(q) for q in sorted(targets)]
+    b._require(e.get('proofMode')=='independent-uniqueness-refutations','Each target needs its own uniqueness refutation')
+    raw=e['coverage']
+    b._require(type(raw) is dict and set(raw)=={'kind','choices'} and raw['kind']=='each-target-refuted','Independent per-target refutations required')
+    b._require(type(raw['choices']) is list,'Coverage choices list required')
+    for q in raw['choices']:b._choice(q)
+    b._require(raw['choices']==expected,'Refute every target exactly once')
+    branches=e['branches']
+    b._require(type(branches) is list and len(branches)==len(expected) and all(type(x) is list and x for x in branches),'One copy per target required')
+    b._require([list(b._choice(x[0])) for x in branches]==expected,'Each copy must start with its own target note')
+    witness={'kind':'uniqueness-contradiction','witness':{'kind':'rectangle-digit-swap','corners':corners,'digits':p['digits']}}
+    outcomes=e.get('branchOutcomes')
+    b._require(type(outcomes) is list and len(outcomes)==len(branches),'One outcome per copy required')
+    for outcome in outcomes:
+        b._require(type(outcome) is dict and set(outcome)=={'kind','witness'} and type(outcome['witness']) is dict
+                   and set(outcome['witness'])=={'kind','corners','digits'},'Exact conditional-swap outcome schema required')
+        b._cells(outcome['witness']['corners'],4);b._digits(outcome['witness']['digits'],2)
+    b._require(outcomes==[witness for _ in branches],'Every copy must end in the conditional corner swap')
+    for branch in branches:
+        state=grid.copy();current=cs;witnessed=False
         for n,raw in enumerate(branch):
-            i,d=_b._choice(raw)
-            _b._require(i in p['corners'] and d in current.get(i,()),'Rectangle fill is outside the named corners or unavailable')
-            if n:_b._require((i,d) in _b._forced(state,current),'Only the founding move may be a guess')
-            state[i]=d;current=_b._candidates(state);_b._consistent(state,current)
-        if branch[0][1] in p['digits']:
-            _rectangle_swap(p,state)
-            _b._require(type(outcome) is dict and set(outcome)=={'kind','witness'},'Missing structural uniqueness witness')
-            witness=outcome['witness'];_b._require(type(witness) is dict and set(witness)=={'kind','corners','digits'},'Invalid structural swap witness')
-            _b._cells(witness['corners'],4);_b._digits(witness['digits'],2)
-            _b._require(outcome=={'kind':'uniqueness-contradiction','witness':{'kind':'rectangle-digit-swap','corners':p['corners'],'digits':p['digits']}},'Use the conditional corner swap, not a local contradiction or two actual root solutions')
-        else:
-            _b._require(outcome=={'kind':'valid'},'Extra-candidate trials remain ordinary valid trials')
-            _b._require(all(state[i]!=d and d not in current.get(i,()) for i,d in targets),'Extra-candidate trial must exclude the complete roof pair')
+            i,d=b._choice(raw);b._require(d in current.get(i,()),'Copy fill is unavailable')
+            if n and (i,d) not in b._forced(state,current):
+                b._require(not witnessed and i in corners and d in pair and
+                           all(current.get(c)==pair for c in corners if not state[c]),
+                           'Only one corner fill, once every open corner holds just the swap pair, may be unforced')
+                witnessed=True
+            state[i]=d;current=b._candidates(state);b._consistent(state,current)
+        _rectangle_swap(p,state)
+
+def _trials(e,grid,cs,targets):
+    refutations(e,grid,cs,targets)
 
 def validate_pattern(e,unique_root):
     """unique_root must raise unless this original root has exactly one solution."""

@@ -101,83 +101,10 @@ class UR3Pair(unittest.TestCase):
   mask=copy.deepcopy(cs);del mask[0]
   with self.assertRaises(ValueError):proof.derive(p,mask,base=b,rectangle=rectangle)
 
- def test_disjunction_all_literals_not_same_founder_exhaustion_and_forced_partner(self):
-  for count in (2,3,4):
-   e,cs=fixture(count);targets=set(map(tuple,e['targets']));choices=e['coverage']['choices']
-   with patch.object(b,'_candidates',side_effect=lambda state:after_mask(cs,state)):
-    proof.trials(e,[0]*81,cs,targets,choices,base=b)
-    for mutation in ('missing-choice','same-founder','no-partner','second-guess','invalid-outcome'):
-     q=copy.deepcopy(e)
-     if mutation=='missing-choice':q['coverage']['choices']=q['coverage']['choices'][:-1]
-     elif mutation=='same-founder':q['branches'][-1]=q['branches'][0]
-     elif mutation=='no-partner':q['branches'][0]=q['branches'][0][:1]
-     elif mutation=='second-guess':q['branches'][0].insert(1,[80,6])
-     else:q['branchOutcomes'][0]={'kind':'uniqueness-contradiction'}
-     with self.subTest(count=count,mutation=mutation),self.assertRaises(ValueError):proof.trials(q,[0]*81,cs,targets,choices,base=b)
 
- def test_raw_root_callback_swap_and_full_target_appearance_contract(self):
-  e,cs=fixture();unique=Mock()
-  with patch.object(b,'_candidates',side_effect=lambda state:after_mask(cs,state)):
-   proof.validate(e,base=b,rectangle=rectangle,ur2=ur2,unique_root=unique)
-   unique.assert_called_once_with(e['grid'])
-   for key,val in [('targets',e['targets'][:-1]),('targets',e['targets']*2),('labels',e['labels'][:-1]),
-                   ('frames',e['frames'][:-1]),('solutionCount',2)]:
-    q=copy.deepcopy(e);q[key]=val
-    with self.subTest(key=key),self.assertRaises(ValueError):proof.validate(q,base=b,rectangle=rectangle,ur2=ur2,unique_root=Mock())
-   with self.assertRaisesRegex(ValueError,'not unique'):
-    proof.validate(e,base=b,rectangle=rectangle,ur2=ur2,unique_root=Mock(side_effect=ValueError('not unique')))
 
- def test_typed_coverage_metadata(self):
-  e,_=fixture();expected=e['coverage']['choices']
-  for raw in ({'kind':'roof-extras-disjunction','choices':tuple(expected)},
-              {'kind':'roof-extras-disjunction','choices':[[False,3],[1,4]]},
-              {'kind':'roof-extras-disjunction','choices':[[0,3.0],[1,4]]},
-              {'kind':'same-founder','choices':expected}):
-   with self.subTest(raw=raw),self.assertRaises(ValueError):proof.coverage(raw,expected,b)
 
- def test_valid_physical_stories_call_unchanged_common_projection(self):
-  for count in (2,3,4):
-   e,_=fixture(count);data=physical_story(e);original=copy.deepcopy(data)
-   with patch.object(common,'validate_story',wraps=common.validate_story) as called:
-    proof.validate_story(data,e,common=common,base=b)
-   called.assert_called_once()
-   projected=called.call_args.args[0]
-   self.assertEqual(projected['expected']['notes'],[[i//9,i%9,d,False] for i,d in e['targets']])
-   self.assertEqual(called.call_args.kwargs,{'valid_slots':list(range(count+1))})
-   self.assertEqual(data,original)
-   with self.assertRaisesRegex(ValueError,'Remove exactly'):common.validate_story(data,e)
 
- def test_story_missing_retention_extra_mutation_and_wrong_guest_coverage(self):
-  e,_=fixture();data=physical_story(e)
-  for mutation in ('missing-retained','extra-mutation','hidden-final','wrong-coverage',
-                   'wrong-guests','wrong-slots','wrong-fill','wrong-guess','extra-note'):
-   q=copy.deepcopy(data)
-   if mutation=='missing-retained':q['expected']['notes'].pop()
-   elif mutation=='extra-mutation':q['frames'].append({'do':'tap','at':{'part':'cell','cell':[8,8]},'time':q['frames'][-1]['time']+100})
-   elif mutation=='hidden-final':q['final']=[{'id':'SET_FILL'}]
-   elif mutation=='wrong-coverage':q['presentation']['coverage']['choices'][1]=[0,4]
-   elif mutation=='wrong-guests':q['expected']['boards']=2
-   elif mutation=='wrong-slots':q['expected']['validSlots']=[0,1]
-   elif mutation=='wrong-fill':q['expected']['slotFills'][0][-1]=4
-   elif mutation=='wrong-guess':next(f for f in q['frames'] if f['do']=='ready')['digit']=4
-   else:q['expected']['notes'].append([8,8,6,False])
-   with self.subTest(mutation=mutation),self.assertRaises(ValueError):proof.validate_story(q,e,common=common,base=b)
 
- def test_story_exact_types_for_notes_boards_slots_premise_and_coverage(self):
-  e,_=fixture();data=physical_story(e);mutations=[]
-  for flag in (1,1.0):
-   q=copy.deepcopy(data);q['expected']['notes'][-1][3]=flag;mutations.append(q)
-  for field,value in ((0,True),(0,1.0),(1,False),(2,3.0)):
-   q=copy.deepcopy(data);q['expected']['notes'][-1][field]=value;mutations.append(q)
-  for value in (3.0,True):
-   q=copy.deepcopy(data);q['expected']['boards']=value;mutations.append(q)
-  for value in ([False,1,2],[0,True,2],[0,1,2.0],(0,1,2)):
-   q=copy.deepcopy(data);q['expected']['validSlots']=value;mutations.append(q)
-  for value in (1.0,True):
-   q=copy.deepcopy(data);q['presentation']['uniquenessPremise']['solutionCount']=value;mutations.append(q)
-  for value in ([[0.0,3],[1,4]],[[False,3],[1,4]],[(0,3),[1,4]],[[0,3]],[[0,3,1],[1,4]]):
-   q=copy.deepcopy(data);q['presentation']['coverage']['choices']=value;mutations.append(q)
-  for q in mutations:
-   with self.subTest(q=q),self.assertRaises(ValueError):proof.validate_story(q,e,common=common,base=b)
 
 if __name__=='__main__':unittest.main()

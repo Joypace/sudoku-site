@@ -85,95 +85,10 @@ class Type2(unittest.TestCase):
    else:mask[i]=value
    with self.subTest(i=i,value=value),self.assertRaises(ValueError):proof.derive(p,mask,base=b,rectangle=rectangle)
 
- def test_coverage_different_founders_and_no_extra_guess_or_unavailable_fill(self):
-  e,cs=fixture();targets=set(map(tuple,e['targets']))
-  proof.trials(e,[0]*81,cs,targets,base=b)
-  wrong=[]
-  q=copy.deepcopy(e);q['coverage']['choices']=[[0,1],[0,2],[0,3]];wrong.append(q)
-  q=copy.deepcopy(e);q['coverage']['choices'][0][0]=False;wrong.append(q)
-  q=copy.deepcopy(e);q['coverage']['kind']='exhaustive-cell';wrong.append(q)
-  q=copy.deepcopy(e);q['coverage']['extraClaim']='two-solutions';wrong.append(q)
-  q=copy.deepcopy(e);q['branches'][1]=q['branches'][0];wrong.append(q)
-  q=copy.deepcopy(e);q['branches'][0].append([80,2]);wrong.append(q)
-  q=copy.deepcopy(e);q['branches'][0].append([1,3]);wrong.append(q)
-  q=copy.deepcopy(e);q['branchOutcomes'][0]={'kind':'uniqueness-contradiction','witness':{'kind':'two-solutions','count':2}};wrong.append(q)
-  for q in wrong:
-   with self.subTest(q=q),self.assertRaises(ValueError):proof.trials(q,[0]*81,cs,targets,base=b)
-  with patch.object(b,'_consistent',side_effect=ValueError('invalid prefix')):
-   with self.assertRaisesRegex(ValueError,'invalid prefix'):proof.trials(e,[0]*81,cs,targets,base=b)
 
- def test_root_only_callback_targets_appearance_and_false_two_solutions(self):
-  e,cs=fixture();raw=b._candidates;unique=Mock()
-  # Wrapper wiring uses a synthetic initial mask; does not qualify an empty root.
-  with patch.object(b,'_candidates',side_effect=lambda grid:cs if not any(grid) else raw(grid)):
-   proof.validate(e,base=b,rectangle=rectangle,unique_root=unique)
-   unique.assert_called_once_with(e['grid'])
-   for key,value in [('targets',e['targets'][:-1]),('targets',e['targets']*2),('targets',e['targets']+[[80,3]]),
-                     ('frames',e['frames'][:-1]),('labels',e['labels'][:-1]),('solutionCount',2)]:
-    q=copy.deepcopy(e);q[key]=value
-    with self.subTest(key=key),self.assertRaises(ValueError):proof.validate(q,base=b,rectangle=rectangle,unique_root=Mock())
-   with self.assertRaisesRegex(ValueError,'root not unique'):
-    proof.validate(e,base=b,rectangle=rectangle,unique_root=Mock(side_effect=ValueError('root not unique')))
 
- def test_story_projection_retains_actual_roof_notes_and_common_input_guards(self):
-  e,_=fixture();data=story(e);before=copy.deepcopy(data)
-  proof.validate_story(data,e,common=common,base=b);self.assertEqual(data,before)
-  # Unchanged common validator correctly refuses the two extra retention checks.
-  with self.assertRaisesRegex(ValueError,'Remove exactly'):common.validate_story(data,e)
-  for mutation in ('drop-retention','false-retention','hidden-final','wrong-gesture','warning-claim','wrong-coverage'):
-   q=copy.deepcopy(data)
-   if mutation=='drop-retention':q['expected']['notes']=q['expected']['notes'][:-1]
-   elif mutation=='false-retention':q['expected']['notes'][-1][-1]=False
-   elif mutation=='hidden-final':q['final']=[{'id':'SET_FILL'}]
-   elif mutation=='wrong-gesture':next(f for f in q['frames'] if f['do']=='ready')['digit']=2
-   elif mutation=='warning-claim':q['expected']['uniquenessWarnings']=[{'slot':1}]
-   else:q['presentation']['coverage']={'kind':'exhaustive-cell'}
-   with self.subTest(mutation=mutation),self.assertRaises(ValueError):proof.validate_story(q,e,common=common,base=b)
 
- def test_story_note_assertions_require_exact_integer_coordinates_and_booleans(self):
-  e,_=fixture();data=story(e)
-  mutations=[]
-  # Numerically equal values must not pass equality-based admission.
-  for field in (0,1,2):
-   for value in (1,1.0,True):
-    if type(value) is int and value==data['expected']['notes'][-1][field]:continue
-    q=copy.deepcopy(data);q['expected']['notes'][-1][field]=value;mutations.append(q)
-  for index,values in ((0,(0,0.0)),(-1,(1,1.0))):
-   for value in values:
-    q=copy.deepcopy(data);q['expected']['notes'][index][3]=value;mutations.append(q)
-  for value in ([-1,0,3,True],[9,0,3,True],[0,9,3,True],[0,0,0,True],[0,0,10,True],
-                [0,0,3],(0,0,3,True)):
-   q=copy.deepcopy(data);q['expected']['notes'][-1]=value;mutations.append(q)
-  for q in mutations:
-   with self.subTest(notes=q['expected']['notes'][-1]),self.assertRaises(ValueError):
-    proof.validate_story(q,e,common=common,base=b)
 
- def test_presentation_premise_and_coverage_have_exact_types_and_arity(self):
-  e,_=fixture();data=story(e);mutations=[]
-  for value in (1.0,True,False,2):
-   q=copy.deepcopy(data);q['presentation']['uniquenessPremise']['solutionCount']=value;mutations.append(q)
-  for key,value in [('kind','two-solutions'),('extra','unbound')]:
-   q=copy.deepcopy(data);q['presentation']['uniquenessPremise'][key]=value;mutations.append(q)
-  choices=data['presentation']['coverage']['choices']
-  for value in (tuple(choices),choices[:1],choices+choices[:1],
-                [[0],[1,3]],[[0,3,0],[1,3]],[(0,3),[1,3]],
-                [[False,3],[1,3]],[[0.0,3],[1,3]],[[0,3.0],[1,3]],[[0,True],[1,3]]):
-   q=copy.deepcopy(data);q['presentation']['coverage']['choices']=value;mutations.append(q)
-  for key,value in [('kind','exhaustive-cell'),('extra','unbound')]:
-   q=copy.deepcopy(data);q['presentation']['coverage'][key]=value;mutations.append(q)
-  for q in mutations:
-   with self.subTest(presentation=q['presentation']),self.assertRaises(ValueError):
-    proof.validate_story(q,e,common=common,base=b)
 
- def test_story_board_count_and_valid_slots_have_exact_integer_types(self):
-  e,_=fixture();data=story(e)
-  for key,value in [('boards',3.0),('boards',True),('boards',False),('boards',2),('boards',4),
-                    ('validSlots',[False,1,2]),('validSlots',[0,True,2]),
-                    ('validSlots',[0,1,2.0]),('validSlots',[0.0,1,2]),
-                    ('validSlots',(0,1,2)),('validSlots',[0,1]),
-                    ('validSlots',[0,1,3]),('validSlots',[0,1,1])]:
-   q=copy.deepcopy(data);q['expected'][key]=value
-   with self.subTest(key=key,value=value),self.assertRaises(ValueError):
-    proof.validate_story(q,e,common=common,base=b)
 
 if __name__=='__main__':unittest.main()

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "title": "Unique Rectangle Type 1 example 2",
+  "title": "Unique Rectangle example 2",
   "grid": "539000002681200500427000900702000090803027050005048720358712469006000207274006005",
   "style": "chill",
   "setup": [],
@@ -25,7 +25,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 4900,
+      "time": 5500,
       "ms": 350
     },
     {
@@ -35,16 +35,16 @@
         "slot": 2
       },
       "count": 1,
-      "time": 5400
+      "time": 6000
     },
     {
       "do": "depart",
-      "time": 5900,
+      "time": 6500,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 6100
+      "time": 6700
     },
     {
       "do": "hover",
@@ -55,7 +55,7 @@
           1
         ]
       },
-      "time": 7750,
+      "time": 8450,
       "ms": 350
     },
     {
@@ -67,7 +67,7 @@
           1
         ]
       },
-      "time": 8250
+      "time": 8950
     },
     {
       "do": "move",
@@ -82,28 +82,28 @@
           -1.2
         ]
       },
-      "time": 8330,
+      "time": 9030,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 1,
-      "time": 8850
-    },
-    {
-      "do": "up",
       "time": 9550
     },
     {
-      "do": "depart",
-      "time": 10050,
-      "ms": 200
-    },
-    {
-      "do": "hide",
+      "do": "up",
       "time": 10250
     },
     {
+      "do": "depart",
+      "time": 10750,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 10950
+    },
+    {
       "do": "hover",
       "at": {
         "part": "cell",
@@ -112,7 +112,7 @@
           0
         ]
       },
-      "time": 12450,
+      "time": 13050,
       "ms": 350
     },
     {
@@ -125,16 +125,16 @@
         ]
       },
       "count": 2,
-      "time": 12950
+      "time": 13550
     },
     {
       "do": "depart",
-      "time": 13450,
+      "time": 14050,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 13650
+      "time": 14250
     },
     {
       "do": "hover",
@@ -145,7 +145,7 @@
           0
         ]
       },
-      "time": 15800,
+      "time": 16300,
       "ms": 350
     },
     {
@@ -158,16 +158,16 @@
         ]
       },
       "count": 2,
-      "time": 16300
+      "time": 16800
     },
     {
       "do": "depart",
-      "time": 16800,
+      "time": 17300,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 17000
+      "time": 17500
     },
     {
       "do": "hover",
@@ -178,7 +178,7 @@
           1
         ]
       },
-      "time": 19150,
+      "time": 19550,
       "ms": 350
     },
     {
@@ -191,16 +191,16 @@
         ]
       },
       "count": 2,
-      "time": 19650
+      "time": 20050
     },
     {
       "do": "depart",
-      "time": 20150,
+      "time": 20550,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 20350
+      "time": 20750
     },
     {
       "do": "hover",
@@ -208,7 +208,7 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 25200,
+      "time": 25400,
       "ms": 350
     },
     {
@@ -218,16 +218,16 @@
         "slot": 1
       },
       "count": 1,
-      "time": 25700
+      "time": 25900
     },
     {
       "do": "depart",
-      "time": 26200,
+      "time": 26400,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 26400
+      "time": 26600
     },
     {
       "do": "hover",
@@ -235,7 +235,7 @@
         "part": "slot",
         "slot": 3
       },
-      "time": 27950,
+      "time": 28150,
       "ms": 350
     },
     {
@@ -245,16 +245,16 @@
         "slot": 3
       },
       "count": 1,
-      "time": 28450
+      "time": 28650
     },
     {
       "do": "depart",
-      "time": 28950,
+      "time": 29150,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 29150
+      "time": 29350
     },
     {
       "do": "hover",
@@ -265,7 +265,7 @@
           1
         ]
       },
-      "time": 30800,
+      "time": 31100,
       "ms": 350
     },
     {
@@ -277,118 +277,7 @@
           1
         ]
       },
-      "time": 31300
-    },
-    {
-      "do": "move",
-      "at": {
-        "part": "cell",
-        "cell": [
-          5,
-          1
-        ],
-        "offset": [
-          1.2,
-          0.0
-        ]
-      },
-      "time": 31380,
-      "ms": 450
-    },
-    {
-      "do": "ready",
-      "digit": 6,
-      "time": 31900
-    },
-    {
-      "do": "up",
-      "time": 32600
-    },
-    {
-      "do": "depart",
-      "time": 33100,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 33300
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "time": 35700,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "count": 1,
-      "time": 36200
-    },
-    {
-      "do": "depart",
-      "time": 36700,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 36900
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "time": 38450,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "count": 1,
-      "time": 38950
-    },
-    {
-      "do": "depart",
-      "time": 39450,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 39650
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          5,
-          1
-        ]
-      },
-      "time": 41300,
-      "ms": 350
-    },
-    {
-      "do": "down",
-      "at": {
-        "part": "cell",
-        "cell": [
-          5,
-          1
-        ]
-      },
-      "time": 41800
+      "time": 31600
     },
     {
       "do": "move",
@@ -403,26 +292,26 @@
           1.2
         ]
       },
-      "time": 41880,
+      "time": 31680,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 9,
-      "time": 42400
+      "time": 32200
     },
     {
       "do": "up",
-      "time": 43100
+      "time": 32900
     },
     {
       "do": "depart",
-      "time": 43600,
+      "time": 33400,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 43800
+      "time": 33600
     },
     {
       "do": "hover",
@@ -433,7 +322,7 @@
           0
         ]
       },
-      "time": 46000,
+      "time": 35700,
       "ms": 350
     },
     {
@@ -446,16 +335,16 @@
         ]
       },
       "count": 2,
-      "time": 46500
+      "time": 36200
     },
     {
       "do": "depart",
-      "time": 47000,
+      "time": 36700,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 47200
+      "time": 36900
     },
     {
       "do": "hover",
@@ -466,7 +355,7 @@
           0
         ]
       },
-      "time": 49350,
+      "time": 38950,
       "ms": 350
     },
     {
@@ -479,16 +368,16 @@
         ]
       },
       "count": 2,
-      "time": 49850
+      "time": 39450
     },
     {
       "do": "depart",
-      "time": 50350,
+      "time": 39950,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 50550
+      "time": 40150
     },
     {
       "do": "hover",
@@ -499,7 +388,7 @@
           1
         ]
       },
-      "time": 52700,
+      "time": 42200,
       "ms": 350
     },
     {
@@ -512,16 +401,16 @@
         ]
       },
       "count": 2,
-      "time": 53200
+      "time": 42700
     },
     {
       "do": "depart",
-      "time": 53700,
+      "time": 43200,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 53900
+      "time": 43400
     },
     {
       "do": "hover",
@@ -529,7 +418,7 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 58750,
+      "time": 48050,
       "ms": 350
     },
     {
@@ -539,16 +428,16 @@
         "slot": 1
       },
       "count": 1,
-      "time": 59250
+      "time": 48550
     },
     {
       "do": "depart",
-      "time": 59750,
+      "time": 49050,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 59950
+      "time": 49250
     },
     {
       "do": "hover",
@@ -556,7 +445,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 61300,
+      "time": 50600,
       "ms": 400
     },
     {
@@ -565,7 +454,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 61850
+      "time": 51150
     },
     {
       "do": "move",
@@ -573,21 +462,21 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 62100,
+      "time": 51400,
       "ms": 750
     },
     {
       "do": "up",
-      "time": 63000
+      "time": 52300
     },
     {
       "do": "depart",
-      "time": 63400,
+      "time": 52700,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 63600
+      "time": 52900
     },
     {
       "do": "hover",
@@ -595,7 +484,7 @@
         "part": "slot",
         "slot": 3
       },
-      "time": 65000,
+      "time": 54300,
       "ms": 400
     },
     {
@@ -604,7 +493,7 @@
         "part": "slot",
         "slot": 3
       },
-      "time": 65550
+      "time": 54850
     },
     {
       "do": "move",
@@ -612,60 +501,21 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 65800,
+      "time": 55100,
       "ms": 750
     },
     {
       "do": "up",
-      "time": 66700
+      "time": 56000
     },
     {
       "do": "depart",
-      "time": 67100,
+      "time": 56400,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 67300
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "time": 68700,
-      "ms": 400
-    },
-    {
-      "do": "down",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "time": 69250
-    },
-    {
-      "do": "move",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "time": 69500,
-      "ms": 750
-    },
-    {
-      "do": "up",
-      "time": 70400
-    },
-    {
-      "do": "depart",
-      "time": 70800,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 71000
+      "time": 56600
     },
     {
       "do": "hover",
@@ -676,7 +526,7 @@
           1
         ]
       },
-      "time": 75700,
+      "time": 61100,
       "ms": 350
     },
     {
@@ -688,7 +538,7 @@
           1
         ]
       },
-      "time": 76200,
+      "time": 61600,
       "inputDelay": 440
     },
     {
@@ -704,21 +554,21 @@
           -1.1433916651786473
         ]
       },
-      "time": 76240,
+      "time": 61640,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 76890
+      "time": 62290
     },
     {
       "do": "depart",
-      "time": 77400,
+      "time": 62800,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 77600
+      "time": 63000
     },
     {
       "do": "hover",
@@ -729,7 +579,7 @@
           1
         ]
       },
-      "time": 79300,
+      "time": 64700,
       "ms": 350
     },
     {
@@ -741,7 +591,7 @@
           1
         ]
       },
-      "time": 79800,
+      "time": 65200,
       "inputDelay": 440
     },
     {
@@ -757,30 +607,30 @@
           1.1433916651786473
         ]
       },
-      "time": 79840,
+      "time": 65240,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 80490
+      "time": 65890
     },
     {
       "do": "depart",
-      "time": 81000,
+      "time": 66400,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 81200
+      "time": 66600
     }
   ],
   "presentation": {
-    "duration": 84800,
+    "duration": 69800,
     "captions": [
       {
-        "text": "This puzzle has one solution. Compare these four corners.",
+        "text": "This puzzle has one answer. If all four corners were only 1 and 9, you could swap them.",
         "start": 500,
-        "end": 3500,
+        "end": 4100,
         "target": {
           "part": "cells",
           "cells": [
@@ -804,18 +654,18 @@
         }
       },
       {
-        "text": "Copy the original for one possible roof value.",
-        "start": 3500,
-        "end": 4900,
+        "text": "Copy the puzzle to test one note.",
+        "start": 4100,
+        "end": 5500,
         "target": {
           "part": "slot",
           "slot": 2
         }
       },
       {
-        "text": "Try 1 at r6c2.",
-        "start": 6250,
-        "end": 7750,
+        "text": "Try 1 in row 6, column 2.",
+        "start": 6850,
+        "end": 8450,
         "target": {
           "part": "cell",
           "cell": [
@@ -825,9 +675,9 @@
         }
       },
       {
-        "text": "Now r6c1 must be 9.",
-        "start": 10450,
-        "end": 12450,
+        "text": "Now row 6, column 1 has to be 9.",
+        "start": 11150,
+        "end": 13050,
         "target": {
           "part": "cell",
           "cell": [
@@ -837,9 +687,9 @@
         }
       },
       {
-        "text": "Now r8c1 must be 1.",
-        "start": 13800,
-        "end": 15800,
+        "text": "Now row 8, column 1 has to be 1.",
+        "start": 14400,
+        "end": 16300,
         "target": {
           "part": "cell",
           "cell": [
@@ -849,9 +699,9 @@
         }
       },
       {
-        "text": "Now r8c2 must be 9.",
-        "start": 17150,
-        "end": 19150,
+        "text": "Now row 8, column 2 has to be 9.",
+        "start": 17650,
+        "end": 19550,
         "target": {
           "part": "cell",
           "cell": [
@@ -861,9 +711,9 @@
         }
       },
       {
-        "text": "If this trial could finish, swapping these four values would give another solution.",
-        "start": 20500,
-        "end": 24500,
+        "text": "The corners could swap 1 and 9: a second answer. So this note is wrong.",
+        "start": 20900,
+        "end": 24700,
         "target": {
           "part": "cells",
           "cells": [
@@ -887,18 +737,18 @@
         }
       },
       {
-        "text": "Copy the original for one possible roof value.",
-        "start": 26550,
-        "end": 27950,
+        "text": "Copy the puzzle to test one note.",
+        "start": 26750,
+        "end": 28150,
         "target": {
           "part": "slot",
           "slot": 3
         }
       },
       {
-        "text": "Try 6 at r6c2.",
-        "start": 29300,
-        "end": 30800,
+        "text": "Try 9 in row 6, column 2.",
+        "start": 29500,
+        "end": 31100,
         "target": {
           "part": "cell",
           "cell": [
@@ -908,54 +758,21 @@
         }
       },
       {
-        "text": "This extra candidate avoids the swappable rectangle.",
-        "start": 33500,
+        "text": "Now row 6, column 1 has to be 1.",
+        "start": 33800,
         "end": 35700,
         "target": {
           "part": "cell",
           "cell": [
             5,
-            1
+            0
           ]
         }
       },
       {
-        "text": "Copy the original for one possible roof value.",
+        "text": "Now row 8, column 1 has to be 9.",
         "start": 37050,
-        "end": 38450,
-        "target": {
-          "part": "slot",
-          "slot": 4
-        }
-      },
-      {
-        "text": "Try 9 at r6c2.",
-        "start": 39800,
-        "end": 41300,
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            1
-          ]
-        }
-      },
-      {
-        "text": "Now r6c1 must be 1.",
-        "start": 44000,
-        "end": 46000,
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            0
-          ]
-        }
-      },
-      {
-        "text": "Now r8c1 must be 9.",
-        "start": 47350,
-        "end": 49350,
+        "end": 38950,
         "target": {
           "part": "cell",
           "cell": [
@@ -965,9 +782,9 @@
         }
       },
       {
-        "text": "Now r8c2 must be 1.",
-        "start": 50700,
-        "end": 52700,
+        "text": "Now row 8, column 2 has to be 1.",
+        "start": 40300,
+        "end": 42200,
         "target": {
           "part": "cell",
           "cell": [
@@ -977,9 +794,9 @@
         }
       },
       {
-        "text": "If this trial could finish, swapping these four values would give another solution.",
-        "start": 54050,
-        "end": 58050,
+        "text": "The corners could swap 1 and 9: a second answer. So this note is wrong.",
+        "start": 43550,
+        "end": 47350,
         "target": {
           "part": "cells",
           "cells": [
@@ -1003,48 +820,45 @@
         }
       },
       {
-        "text": "Overlay this trial on the original.",
-        "start": 60100,
-        "end": 61300,
+        "text": "Show this copy on the puzzle.",
+        "start": 49400,
+        "end": 50600,
         "target": {
           "part": "slot",
           "slot": 2
         }
       },
       {
-        "text": "Overlay this trial on the original.",
-        "start": 63800,
-        "end": 65000,
+        "text": "Show this copy on the puzzle.",
+        "start": 53100,
+        "end": 54300,
         "target": {
           "part": "slot",
           "slot": 3
         }
       },
       {
-        "text": "Overlay this trial on the original.",
-        "start": 67500,
-        "end": 68700,
+        "text": "Each copy ends in a swap, so each tried note is wrong.",
+        "start": 56800,
+        "end": 59600,
         "target": {
-          "part": "slot",
-          "slot": 4
-        }
-      },
-      {
-        "text": "Both pair guesses conflict with the known unique solution.",
-        "start": 71200,
-        "end": 74200,
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            1
+          "part": "cells",
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              1
+            ]
           ]
         }
       },
       {
-        "text": "Rule out 1 at r6c2.",
-        "start": 74200,
-        "end": 75700,
+        "text": "Cross out 1 in row 6, column 2.",
+        "start": 59600,
+        "end": 61100,
         "target": {
           "part": "cell",
           "cell": [
@@ -1055,9 +869,9 @@
         }
       },
       {
-        "text": "Rule out 9 at r6c2.",
-        "start": 77800,
-        "end": 79300,
+        "text": "Cross out 9 in row 6, column 2.",
+        "start": 63200,
+        "end": 64700,
         "target": {
           "part": "cell",
           "cell": [
@@ -1068,21 +882,27 @@
         }
       },
       {
-        "text": "Keep the extra roof candidate.",
-        "start": 81400,
-        "end": 84400,
+        "text": "Keep the other notes.",
+        "start": 66800,
+        "end": 69400,
         "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            1
+          "part": "cells",
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              1
+            ]
           ]
         }
       }
     ],
     "focus": [
       {
-        "start": 3500,
+        "start": 4100,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -1093,8 +913,8 @@
         "to": 2
       },
       {
-        "start": 6250,
-        "duration": 1500,
+        "start": 6850,
+        "duration": 1600,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1107,8 +927,8 @@
         "to": 2
       },
       {
-        "start": 10450,
-        "duration": 2000,
+        "start": 11150,
+        "duration": 1900,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1121,8 +941,8 @@
         "to": 2
       },
       {
-        "start": 13800,
-        "duration": 2000,
+        "start": 14400,
+        "duration": 1900,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1135,8 +955,8 @@
         "to": 2
       },
       {
-        "start": 17150,
-        "duration": 2000,
+        "start": 17650,
+        "duration": 1900,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1149,8 +969,8 @@
         "to": 2
       },
       {
-        "start": 20500,
-        "duration": 4000,
+        "start": 20900,
+        "duration": 3800,
         "shape": "rect",
         "target": {
           "part": "cells",
@@ -1177,7 +997,7 @@
         "to": 2
       },
       {
-        "start": 26550,
+        "start": 26750,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -1188,8 +1008,8 @@
         "to": 2
       },
       {
-        "start": 29300,
-        "duration": 1500,
+        "start": 29500,
+        "duration": 1600,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1202,14 +1022,14 @@
         "to": 2
       },
       {
-        "start": 33500,
-        "duration": 2200,
+        "start": 33800,
+        "duration": 1900,
         "shape": "rect",
         "target": {
           "part": "cell",
           "cell": [
             5,
-            1
+            0
           ]
         },
         "from": 6,
@@ -1217,46 +1037,7 @@
       },
       {
         "start": 37050,
-        "duration": 1400,
-        "shape": "rect",
-        "target": {
-          "part": "slot",
-          "slot": 4
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 39800,
-        "duration": 1500,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            1
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 44000,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            0
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 47350,
-        "duration": 2000,
+        "duration": 1900,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1269,8 +1050,8 @@
         "to": 2
       },
       {
-        "start": 50700,
-        "duration": 2000,
+        "start": 40300,
+        "duration": 1900,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1283,8 +1064,8 @@
         "to": 2
       },
       {
-        "start": 54050,
-        "duration": 4000,
+        "start": 43550,
+        "duration": 3800,
         "shape": "rect",
         "target": {
           "part": "cells",
@@ -1311,7 +1092,7 @@
         "to": 2
       },
       {
-        "start": 60100,
+        "start": 49400,
         "duration": 1200,
         "shape": "rect",
         "target": {
@@ -1322,7 +1103,7 @@
         "to": 2
       },
       {
-        "start": 63800,
+        "start": 53100,
         "duration": 1200,
         "shape": "rect",
         "target": {
@@ -1333,32 +1114,27 @@
         "to": 2
       },
       {
-        "start": 67500,
-        "duration": 1200,
+        "start": 56800,
+        "duration": 2800,
         "shape": "rect",
         "target": {
-          "part": "slot",
-          "slot": 4
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 71200,
-        "duration": 3000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            1
+          "part": "cells",
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              1
+            ]
           ]
         },
         "from": 6,
         "to": 2
       },
       {
-        "start": 74200,
+        "start": 59600,
         "duration": 1500,
         "shape": "rect",
         "target": {
@@ -1373,7 +1149,7 @@
         "to": 2
       },
       {
-        "start": 77800,
+        "start": 63200,
         "duration": 1500,
         "shape": "rect",
         "target": {
@@ -1388,14 +1164,20 @@
         "to": 2
       },
       {
-        "start": 81400,
-        "duration": 3000,
+        "start": 66800,
+        "duration": 2600,
         "shape": "rect",
         "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            1
+          "part": "cells",
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              1
+            ]
           ]
         },
         "from": 6,
@@ -1486,14 +1268,27 @@
       "kind": "unique-root",
       "solutionCount": 1
     },
+    "coverage": {
+      "kind": "each-target-refuted",
+      "choices": [
+        [
+          46,
+          1
+        ],
+        [
+          46,
+          9
+        ]
+      ]
+    },
     "warningFrames": [
-      25100,
-      58650
+      25300,
+      47950
     ]
   },
   "expected": {
     "initialStatus": "dilemma",
-    "boards": 4,
+    "boards": 3,
     "overlays": [
       [
         1,
@@ -1502,15 +1297,10 @@
       [
         2,
         0
-      ],
-      [
-        3,
-        0
       ]
     ],
     "validSlots": [
-      0,
-      2
+      0
     ],
     "uniquenessWarnings": [
       {
@@ -1523,7 +1313,7 @@
         ]
       },
       {
-        "slot": 3,
+        "slot": 2,
         "cells": [
           45,
           46,
@@ -1561,28 +1351,22 @@
         2,
         5,
         1,
-        6
-      ],
-      [
-        3,
-        5,
-        1,
         9
       ],
       [
-        3,
+        2,
         5,
         0,
         1
       ],
       [
-        3,
+        2,
         7,
         0,
         9
       ],
       [
-        3,
+        2,
         7,
         1,
         1

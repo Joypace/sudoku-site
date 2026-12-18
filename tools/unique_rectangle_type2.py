@@ -1,4 +1,7 @@
-"""UR Type2: unique-root roof-Z disjunction, not one-cell exhaustion.
+"""UR Type2: each target Z is refuted on its own copy by the unique-root premise.
+
+Placing Z in a cell that sees both roofs leaves all four corners with only X/Y,
+an exchangeable rectangle; unique_rectangle.refutations checks each copy.
 
 Dependencies are injected canonical Site modules: intermediate_proofs (base),
 unique_rectangle (rectangle), and unique_root(text), which MUST raise unless
@@ -39,26 +42,8 @@ def conditional_swap(p, grid, *, rectangle):
         rectangle._rectangle_swap(p,hypothetical)
 
 
-def trials(e, grid, cs, targets, *, base):
-    b=base;p=e['pattern'];z=p['extra'];branches=e['branches']
-    expected=[[i,z] for i in p['roofs']]
-    coverage=e['coverage']
-    b._require(type(coverage) is dict and set(coverage)=={'kind','choices'}
-               and coverage['kind']=='roof-extra-disjunction','Explicit roof-Z disjunction required')
-    b._require(type(coverage['choices']) is list,'Coverage choices list required')
-    choices=[list(b._choice(q)) for q in coverage['choices']]
-    b._require(choices==expected,'Cover both different roof-Z choices, not roof values')
-    b._require(e.get('proofMode')=='uniqueness-disjunction','Uniqueness disjunction proof mode required')
-    b._require(type(branches) is list and len(branches)==2 and all(type(x) is list and x for x in branches),'Exactly two roof alternatives required')
-    b._require([list(b._choice(branch[0])) for branch in branches]==expected,'Each different roof must found its Z trial')
-    b._require(e.get('branchOutcomes')==[{'kind':'valid'},{'kind':'valid'}],'No local-invalid, uniqueness-warning or two-solution claim')
-    for branch in branches:
-        state=grid.copy();current=cs
-        for n,raw in enumerate(branch):
-            i,d=b._choice(raw);b._require(d in current.get(i,()),'Trial choice unavailable')
-            if n:b._require((i,d) in b._forced(state,current),'Only the founding roof-Z fill may be a guess')
-            state[i]=d;current=b._candidates(state);b._consistent(state,current)
-        b._require(all(state[i]!=d and d not in current.get(i,()) for i,d in targets),'Every alternative must oppose every target')
+def trials(e, grid, cs, targets, *, base, rectangle):
+    rectangle.refutations(e,grid,cs,targets,base=base)
 
 
 def validate(e, *, base, rectangle, unique_root):
@@ -79,46 +64,15 @@ def validate(e, *, base, rectangle, unique_root):
             b._require(type(raw) is list,'Targets list required');claimed=[b._choice(q) for q in raw]
             b._require(len(claimed)==len(set(claimed)) and set(claimed)==targets,'All and only common roof-Z targets required')
         b._appearance(e['frames'],frames,4,'Rectangle reveal frames');b._appearance(e['labels'],labels,3,'Rectangle reveal labels')
-        trials(e,grid,cs,targets,base=b)
+        trials(e,grid,cs,targets,base=b,rectangle=rectangle)
     except (KeyError,TypeError,IndexError,AttributeError) as error:
         raise ValueError('Malformed UR Type2 certificate') from error
 
 
-def validate_story(data,e,*,common,base):
-    """Project ONLY note expectations for unchanged common physical-input binding."""
-    b=base;p=e['pattern'];checks=data.get('expected',{})
-    b._require(data.get('grid')==e['grid'],'Story must use the original shared root')
-    removals=[[i//9,i%9,d,False] for i,d in e['targets']]
-    retention=[[i//9,i%9,p['extra'],True] for i in p['roofs']]
-    notes=checks.get('notes')
-    b._require(type(notes) is list,'Actual note assertions must be a list')
-    for note in notes:
-        b._require(type(note) is list and len(note)==4,'Actual note assertion needs four fields')
-        b._integer(note[0],9,'note row');b._integer(note[1],9,'note column')
-        b._integer(note[2],10,'note digit',1)
-        b._require(type(note[3]) is bool,'Note state must be an actual boolean')
-    b._require(notes==removals+retention,'Assert actual target removals AND both retained roof-Z notes')
-    b._integer(checks.get('boards'),4,'board count',3)
-    slots=checks.get('validSlots')
-    b._require(type(slots) is list and len(slots)==3,'Exactly three valid slots required')
-    for slot in slots:b._integer(slot,3,'valid board slot')
-    b._require(slots==[0,1,2],'Root and both roof-Z guests must be valid')
-    b._require(data.get('final',[])==[],'No hidden final edits')
-    for key in ('uniquenessWarnings','crowdedWarnings','invalidSlots'):
-        b._require(checks.get(key,[])==[],'UR2 alternatives do not claim warning boards')
-    presentation=data.get('presentation',{})
-    premise=presentation.get('uniquenessPremise')
-    b._require(type(premise) is dict and set(premise)=={'kind','solutionCount'} and
-               premise['kind']=='unique-root' and type(premise['solutionCount']) is int and
-               premise['solutionCount']==1,'Presentation needs a typed unique-root premise')
-    coverage=presentation.get('coverage')
-    b._require(type(coverage) is dict and set(coverage)=={'kind','choices'} and
-               coverage['kind']=='roof-extra-disjunction','Presentation needs exact disjunction coverage')
-    choices=coverage['choices']
-    b._require(type(choices) is list and len(choices)==2,'Presentation must cover exactly two roof choices')
-    for q in choices:b._choice(q)
-    b._require(premise==e['uniquenessPremise'] and coverage==e['coverage'],
-               'Show the unique-root disjunction premise')
-    b._require(len(e['frames'])==4 and len(e['labels'])==10,'Reveal four corners and ten actual candidates')
-    projected=deepcopy(data);projected['expected']['notes']=removals
-    common.validate_story(projected,e,valid_slots=[0,1,2])
+def validate_story(data,e,*,common,base,rectangle_stories):
+    """Each copy refutes one target note; Root alone stays valid."""
+    b=base;presentation=data.get('presentation',{});premise=presentation.get('uniquenessPremise')
+    b._require(type(premise) is dict and set(premise)=={'kind','solutionCount'} and premise['kind']=='unique-root'
+               and type(premise['solutionCount']) is int and premise['solutionCount']==1
+               and premise==e['uniquenessPremise'],'Typed displayed original uniqueness premise required')
+    rectangle_stories.validate_refutation_story(data,e,common,b)

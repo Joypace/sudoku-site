@@ -90,12 +90,6 @@
           35,
           6
         ]
-      ],
-      [
-        [
-          6,
-          7
-        ]
       ]
     ],
     "branchOutcomes": [
@@ -130,9 +124,6 @@
             6
           ]
         }
-      },
-      {
-        "kind": "valid"
       }
     ],
     "frames": [
@@ -213,11 +204,25 @@
       "solutionCount": 1
     },
     "sourceFamily": "02040fc51e37a374",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "id": "example-1",
     "animation": "example-1.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABKABAAABwAAkAAEYAAANSSHCQgHAAQlAAAAhzAAJgMHcgA0VpAwAJIQBq910r",
-    "scenarioSHA256": "40b22aac350d973a025b8f64f830a786b3739684299f8a1bf18c9c97211c49c9"
+    "scenarioSHA256": "9eb60a62125f30475533436e2c8717174da5cb13698d5ca384b2d2afc9d9a886",
+    "proofMode": "independent-uniqueness-refutations",
+    "coverage": {
+      "kind": "each-target-refuted",
+      "choices": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    }
   },
   {
     "slug": "unique-rectangle",
@@ -296,12 +301,6 @@
       [
         [
           46,
-          6
-        ]
-      ],
-      [
-        [
-          46,
           9
         ],
         [
@@ -334,9 +333,6 @@
             9
           ]
         }
-      },
-      {
-        "kind": "valid"
       },
       {
         "kind": "uniqueness-contradiction",
@@ -433,11 +429,25 @@
       "solutionCount": 1
     },
     "sourceFamily": "93ab37a30a79cdfe",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "id": "example-2",
     "animation": "example-2.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABU5AAACaBIAUAQnAAkAcCAACQgDAnBQAFBIcgNYcSRpAGAAIHJ0AGAFATlcMX",
-    "scenarioSHA256": "9f71320a827a0766ca623c76dd0445ce7fc33a9f86433784428b29223613ed2d"
+    "scenarioSHA256": "fcc92df9a82395036c3ed0764dab1bea0860cb537ef6f2734f29ad4c71c0d0cf",
+    "proofMode": "independent-uniqueness-refutations",
+    "coverage": {
+      "kind": "each-target-refuted",
+      "choices": [
+        [
+          46,
+          1
+        ],
+        [
+          46,
+          9
+        ]
+      ]
+    }
   },
   {
     "slug": "unique-rectangle",
@@ -530,12 +540,6 @@
           50,
           3
         ]
-      ],
-      [
-        [
-          47,
-          6
-        ]
       ]
     ],
     "branchOutcomes": [
@@ -570,9 +574,6 @@
             4
           ]
         }
-      },
-      {
-        "kind": "valid"
       }
     ],
     "frames": [
@@ -653,10 +654,24 @@
       "solutionCount": 1
     },
     "sourceFamily": "78600ee84e577205",
-    "origin": "original Sudoku Let\u2019s Try practice puzzle",
+    "origin": "original Sudoku Let’s Try practice puzzle",
     "id": "example-3",
     "animation": "example-3.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAgAJgAgABBMJMJUIEAIYZ1lDcAAAJlUAAAeBkABWQSAAACU3BSAHaYCpnF37",
-    "scenarioSHA256": "d0672cde544058b611a6e655555fe00e3af0141623655ec9b7a0f6ecb451dfdd"
+    "scenarioSHA256": "bc23ee98f7ac8f7f0ff4bf6942e102c2886ad36e3e31517514c769f731cafa8b",
+    "proofMode": "independent-uniqueness-refutations",
+    "coverage": {
+      "kind": "each-target-refuted",
+      "choices": [
+        [
+          47,
+          3
+        ],
+        [
+          47,
+          4
+        ]
+      ]
+    }
   }
 ]

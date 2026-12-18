@@ -565,7 +565,7 @@
     {
       "slug": "unique-rectangle-type-2",
       "title": "Unique Rectangle Type 2: one of the two roofs needs the extra digit",
-      "description": "Two corners of a rectangle have the same extra note. One of them must take it, or the rectangle could be swapped. So any cell that sees both of those corners loses that digit.",
+      "description": "Two corners of a rectangle have the same extra note. A cell that sees both of them can't be that digit: it would leave a rectangle you could swap.",
       "published": "2026-11-28",
       "examples": [
         {
@@ -582,7 +582,7 @@
     {
       "slug": "unique-rectangle-type-3",
       "title": "Unique Rectangle Type 3: let the roof extras join a pair",
-      "description": "The two roofs of a rectangle can't both be the pair, so one takes an extra digit. Those extras team up with a nearby cell like a naked pair.",
+      "description": "The two roofs of a rectangle have different extra notes, and a nearby cell has exactly those two. A cell that sees all three can't be either extra: it would leave a rectangle you could swap.",
       "published": "2026-11-28",
       "examples": [
         {

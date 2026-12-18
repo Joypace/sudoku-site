@@ -2,12 +2,13 @@
 
 Two floors exactly XY; two non-diagonal roofs contain XY plus nonempty extras.
 The UNION of roof extras is exactly E={a,b}. One actual bivalue E partner and
-both roofs lie in one declared house. Unique-root reasoning supplies a virtual
-E placement in the roofs; together with the partner it reserves both E digits.
+both roofs lie in one declared house. Placing a target extra in a cell that sees
+the roofs and partner forces the partner, strips both roof extras, and leaves an
+exchangeable XY rectangle; each target is refuted on its own copy.
 
 Inject canonical intermediate_proofs as base, unique_rectangle as rectangle,
 and unique_rectangle_type2 as ur2 (only its structural conditional_swap).
-No solution payload, branch counting, nested guesses or warning claim.
+No solution payload; copies are checked by unique_rectangle.refutations.
 """
 from copy import deepcopy
 import re
@@ -45,29 +46,10 @@ def derive(p,cs,*,base,rectangle):
     return targets,frames,labels,choices
 
 
-def coverage(raw,expected,b):
-    b._require(type(raw) is dict and set(raw)=={'kind','choices'} and
-               raw['kind']=='roof-extras-disjunction','Explicit roof-extra disjunction required')
-    choices=raw['choices'];b._require(type(choices) is list and 2<=len(choices)<=4,'Two to four explicit roof-extra choices required')
-    for q in choices:b._choice(q)
-    b._require(choices==expected,'Cover every different roof-extra literal exactly once')
 
 
-def trials(e,grid,cs,targets,choices,*,base):
-    b=base
-    b._require(e.get('proofMode')=='uniqueness-roof-extras-disjunction','Wrong UR3 proof mode')
-    coverage(e['coverage'],choices,b)
-    branches=e['branches'];b._require(type(branches) is list and len(branches)==len(choices)
-                                     and all(type(x) is list and x for x in branches),'One trial per disjunct required')
-    b._require([list(b._choice(branch[0])) for branch in branches]==choices,'Founding guesses must match different roof extras')
-    b._require(e.get('branchOutcomes')==[{'kind':'valid'} for _ in choices],'Initial profile permits only valid guest boards')
-    for branch in branches:
-        state=grid.copy();current=cs
-        for n,raw in enumerate(branch):
-            i,d=b._choice(raw);b._require(d in current.get(i,()),'Unavailable trial fill')
-            if n:b._require((i,d) in b._forced(state,current),'Only the founding roof-extra fill may be a guess')
-            state[i]=d;current=b._candidates(state);b._consistent(state,current)
-        b._require(all(state[i]!=d and d not in current.get(i,()) for i,d in targets),'Every disjunct must oppose every target')
+def trials(e,grid,cs,targets,*,base,rectangle):
+    rectangle.refutations(e,grid,cs,targets,base=base)
 
 
 def validate(e,*,base,rectangle,ur2,unique_root):
@@ -88,35 +70,15 @@ def validate(e,*,base,rectangle,ur2,unique_root):
             b._require(type(raw) is list,'Targets list required');claimed=[b._choice(q) for q in raw]
             b._require(len(claimed)==len(set(claimed)) and set(claimed)==targets,'All and only all-common-house subset targets required')
         b._appearance(e['frames'],frames,4,'UR3 reveal frames');b._appearance(e['labels'],labels,3,'UR3 reveal labels')
-        trials(e,grid,cs,targets,choices,base=b)
+        trials(e,grid,cs,targets,base=b,rectangle=rectangle)
     except (KeyError,TypeError,IndexError,AttributeError) as error:
         raise ValueError('Malformed UR3 virtual-pair fixture') from error
 
 
-def validate_story(data,e,*,common,base):
-    """Keep common mutative binding unchanged; add actual retained-note assertions."""
-    b=base;p=e['pattern'];checks=data.get('expected',{});count=len(e['branches'])
-    b._require(2<=count<=4 and data.get('grid')==e['grid'] and data.get('final',[])==[],'Bounded guests and original shared root required')
-    removals=[[i//9,i%9,d,False] for i,d in e['targets']]
-    # All advertised initial corner/partner candidates stay written on Root.
-    retained=[[r,c,d,True] for r,c,d in e['labels']]
-    notes=checks.get('notes');b._require(type(notes) is list,'Actual notes list required')
-    for q in notes:
-        b._require(type(q) is list and len(q)==4,'Note quadruple required')
-        b._integer(q[0],9,'note row');b._integer(q[1],9,'note column');b._integer(q[2],10,'note digit',1)
-        b._require(type(q[3]) is bool,'Actual Boolean note flag required')
-    b._require(notes==removals+retained,'Assert actual target removal and retained pattern notes')
-    b._integer(checks.get('boards'),6,'board count',3)
-    b._require(checks['boards']==count+1,'Exactly Root plus declared guests required')
-    slots=checks.get('validSlots');b._require(type(slots) is list,'Valid slots list required')
-    for slot in slots:b._integer(slot,count+1,'valid slot')
-    b._require(slots==list(range(count+1)),'Every board must remain valid')
-    for key in ('uniquenessWarnings','crowdedWarnings','invalidSlots'):
-        b._require(checks.get(key,[])==[],'No hypothetical SDK warning assertion')
-    presentation=data.get('presentation',{});premise=presentation.get('uniquenessPremise')
+def validate_story(data,e,*,common,base,rectangle_stories):
+    """Each copy refutes one target note; Root alone stays valid."""
+    b=base;presentation=data.get('presentation',{});premise=presentation.get('uniquenessPremise')
     b._require(type(premise) is dict and set(premise)=={'kind','solutionCount'} and premise['kind']=='unique-root'
                and type(premise['solutionCount']) is int and premise['solutionCount']==1
                and premise==e['uniquenessPremise'],'Typed displayed original uniqueness premise required')
-    choices=e['coverage']['choices'];coverage(presentation.get('coverage'),choices,b)
-    projected=deepcopy(data);projected['expected']['notes']=removals
-    common.validate_story(projected,e,valid_slots=list(range(count+1)))
+    rectangle_stories.validate_refutation_story(data,e,common,b)
