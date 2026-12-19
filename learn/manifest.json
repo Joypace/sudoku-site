@@ -631,6 +631,23 @@
       ]
     },
     {
+      "slug": "hidden-rectangle",
+      "title": "Hidden Rectangle: check the opposite corner",
+      "description": "Test the opposite corner\u2019s note and follow forced fills until the App reveals a swappable pair.",
+      "published": "2026-12-18",
+      "examples": [
+        {
+          "id": "example-1"
+        },
+        {
+          "id": "example-2"
+        },
+        {
+          "id": "example-3"
+        }
+      ]
+    },
+    {
       "slug": "bug-plus-one",
       "title": "BUG+1: the extra candidate breaks the two-choice trap",
       "description": "Every empty cell has two notes except one cell with three. That cell must take the digit that would otherwise leave the puzzle with two answers.",
