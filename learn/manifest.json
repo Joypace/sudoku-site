@@ -634,7 +634,7 @@
       "slug": "hidden-rectangle",
       "title": "Hidden Rectangle: check the opposite corner",
       "description": "Test the opposite corner\u2019s note and follow forced fills until the App reveals a swappable pair.",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "examples": [
         {
           "id": "example-1"
