@@ -381,3 +381,12 @@ def turbot_simpler_deductions(grid,cs):
  yield from empty_rectangle_deductions(grid,cs)
 def require_turbot_suitable(example):
  return _require_suitable(example,TURBOT_SIMPLER_RULES,'Turbot Fish: all twenty-one preceding methods and repeated closure',turbot_simpler_deductions)
+
+
+def rectangle_simpler_deductions(grid,cs):
+ yield from deductions(grid,cs,10)
+ for fn in (skyscraper_deductions,kite_deductions,xy_wing_deductions,xyz_wing_deductions,w_wing_deductions,empty_rectangle_deductions):yield from fn(grid,cs)
+
+def require_rectangle_suitable(example,label):
+ rules=(*EMPTY_RECTANGLE_SIMPLER_RULES,'empty-rectangle','jellyfish')
+ return _require_suitable(example,rules,label+' ordinary prerequisites: intersections, subsets through four, fish through Jellyfish, Skyscraper, Kite, XY/XYZ/W-Wing and Empty Rectangle, including repeated deductions',rectangle_simpler_deductions)

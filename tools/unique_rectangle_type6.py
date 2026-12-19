@@ -35,10 +35,4 @@ def validate_story(data,e,*,base,common,rectangle_stories):
 
 
 def require_suitable(e,*,suitability):
- """Reject the same targets reached by the existing ordinary prerequisite rules."""
- s=suitability
- def earlier(grid,cs):
-  yield from s.deductions(grid,cs,10)
-  for fn in (s.skyscraper_deductions,s.kite_deductions,s.xy_wing_deductions,s.xyz_wing_deductions,s.w_wing_deductions,s.empty_rectangle_deductions):yield from fn(grid,cs)
- rules=(*s.EMPTY_RECTANGLE_SIMPLER_RULES,'empty-rectangle','jellyfish')
- return s._require_suitable(e,rules,'UR6 ordinary prerequisites: intersections, subsets through four, fish through Jellyfish, Skyscraper, Kite, XY/XYZ/W-Wing and Empty Rectangle, including repeated deductions',earlier)
+ return suitability.require_rectangle_suitable(e,'UR6')

@@ -149,6 +149,8 @@ _rectangle4=_load_sibling('unique_rectangle_type4')
 PROOFS['unique-rectangle-type-4']=lambda example:_rectangle4.validate(example,base=_intermediate,rectangle=_rectangle,unique_root=unique_solution)
 _rectangle6=_load_sibling('unique_rectangle_type6')
 PROOFS['unique-rectangle-type-6']=lambda example:_rectangle6.validate(example,base=_intermediate,rectangle=_rectangle,unique_root=unique_solution)
+_hidden_rectangle=_load_sibling('hidden_rectangle')
+PROOFS['hidden-rectangle']=lambda example:_hidden_rectangle.validate(example,base=_intermediate,rectangle=_rectangle,unique_root=unique_solution)
 _rectangle_stories=_load_sibling('unique_rectangle_stories')
 _bug=_load_sibling('bug_plus_one')
 PROOFS['bug-plus-one']=lambda example:_bug.validate_pattern(example,unique_solution)
@@ -222,6 +224,7 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='swordfish':_lesson_suitability.require_swordfish_suitable(example)
   if example.get('slug')=='xy-wing':_lesson_suitability.require_xy_wing_suitable(example)
   if example.get('slug')=='unique-rectangle-type-6':_rectangle6.require_suitable(example,suitability=_lesson_suitability)
+  if example.get('slug')=='hidden-rectangle':_lesson_suitability.require_rectangle_suitable(example,'Hidden Rectangle')
 
 def validate(root):
  directory=root/'learn'
@@ -243,7 +246,7 @@ def validate(root):
   grids=set()
   for n,(entry,example) in enumerate(zip(items,examples),1):
    stem=f'example-{n}';require(entry.get('id')==stem and example.get('id')==stem and example.get('animation')==stem+'.svg','Example ID mismatch');grid=example['grid'];require(grid not in grids,'Each example must use a different starting puzzle');grids.add(grid);require(bool(re.fullmatch('[0-9]{81}',grid)),'Invalid starting grid');require(share_grid(example['shareURL'])==grid,'Share link does not open the animated starting clues');
-   if slug not in ['unique-rectangle','unique-rectangle-type-2','unique-rectangle-type-3','unique-rectangle-type-4','unique-rectangle-type-6','bug-plus-one']:unique_solution(grid)
+   if slug not in ['unique-rectangle','unique-rectangle-type-2','unique-rectangle-type-3','unique-rectangle-type-4','unique-rectangle-type-6','hidden-rectangle','bug-plus-one']:unique_solution(grid)
    PROOFS[slug](example)
    scenario=folder/(stem+'.json');data=json.loads(scenario.read_text());require(data['grid']==grid and isinstance(data.get('setup'),list) and data['setup']==[],'No hidden setup may precede a shared example')
    if slug in ['x-wing','naked-pair','pointing','hidden-pair','claiming']:require(data.get('expected',{}).get('initialStatus')=='dilemma','Missing initial Dilemma runtime assertion')
@@ -264,6 +267,7 @@ def validate(root):
    if slug=='unique-rectangle-type-3':_rectangle3.validate_story(data,example,common=_stories,base=_intermediate,rectangle_stories=_rectangle_stories)
    if slug=='unique-rectangle-type-4':_rectangle4.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
+   if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='bug-plus-one':_bug_stories.validate_story(data,example,_stories,_intermediate,require)
    if slug=='brute-force':_brute_binding.validate_story(data,example)
    if slug=='sashimi-x-wing':_stories.validate_story(data,example)
