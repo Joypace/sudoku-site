@@ -1,0 +1,1467 @@
+{
+  "schema": 1,
+  "title": "Unique Rectangle Type 6 example 1",
+  "grid": "286053000504870300307024508630010090700290031109037080900341800801060043403082150",
+  "style": "chill",
+  "setup": [],
+  "camera": {
+    "targets": [
+      {
+        "part": "tray"
+      },
+      {
+        "part": "board"
+      },
+      {
+        "part": "panel-row"
+      }
+    ],
+    "padding": 0.04
+  },
+  "frames": [
+    {
+      "do": "hover",
+      "at": {
+        "part": "slot",
+        "slot": 2
+      },
+      "time": 5500,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "slot",
+        "slot": 2
+      },
+      "count": 1,
+      "time": 6000
+    },
+    {
+      "do": "depart",
+      "time": 6500,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 6700
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "time": 8450,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "time": 8950
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ],
+        "offset": [
+          0.0,
+          1.2
+        ]
+      },
+      "time": 9030,
+      "ms": 450
+    },
+    {
+      "do": "ready",
+      "digit": 8,
+      "time": 9550
+    },
+    {
+      "do": "up",
+      "time": 10250
+    },
+    {
+      "do": "depart",
+      "time": 10750,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 10950
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          5
+        ]
+      },
+      "time": 13050,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          5
+        ]
+      },
+      "count": 2,
+      "time": 13550
+    },
+    {
+      "do": "depart",
+      "time": 14050,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 14250
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          2
+        ]
+      },
+      "time": 16300,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          2
+        ]
+      },
+      "count": 2,
+      "time": 16800
+    },
+    {
+      "do": "depart",
+      "time": 17300,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 17500
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "time": 19550,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "count": 2,
+      "time": 20050
+    },
+    {
+      "do": "depart",
+      "time": 20550,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 20750
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "slot",
+        "slot": 1
+      },
+      "time": 25400,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "slot",
+        "slot": 1
+      },
+      "count": 1,
+      "time": 25900
+    },
+    {
+      "do": "depart",
+      "time": 26400,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 26600
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "slot",
+        "slot": 3
+      },
+      "time": 28150,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "slot",
+        "slot": 3
+      },
+      "count": 1,
+      "time": 28650
+    },
+    {
+      "do": "depart",
+      "time": 29150,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 29350
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "time": 31100,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "time": 31600
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ],
+        "offset": [
+          0.0,
+          1.2
+        ]
+      },
+      "time": 31680,
+      "ms": 450
+    },
+    {
+      "do": "ready",
+      "digit": 8,
+      "time": 32200
+    },
+    {
+      "do": "up",
+      "time": 32900
+    },
+    {
+      "do": "depart",
+      "time": 33400,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 33600
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "time": 35700,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "count": 2,
+      "time": 36200
+    },
+    {
+      "do": "depart",
+      "time": 36700,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 36900
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          5
+        ]
+      },
+      "time": 38950,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          5
+        ]
+      },
+      "count": 2,
+      "time": 39450
+    },
+    {
+      "do": "depart",
+      "time": 39950,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 40150
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          2
+        ]
+      },
+      "time": 42200,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          2
+        ]
+      },
+      "count": 2,
+      "time": 42700
+    },
+    {
+      "do": "depart",
+      "time": 43200,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 43400
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "slot",
+        "slot": 1
+      },
+      "time": 48050,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "slot",
+        "slot": 1
+      },
+      "count": 1,
+      "time": 48550
+    },
+    {
+      "do": "depart",
+      "time": 49050,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 49250
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "slot",
+        "slot": 2
+      },
+      "time": 50600,
+      "ms": 400
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "slot",
+        "slot": 2
+      },
+      "time": 51150
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "slot",
+        "slot": 1
+      },
+      "time": 51400,
+      "ms": 750
+    },
+    {
+      "do": "up",
+      "time": 52300
+    },
+    {
+      "do": "depart",
+      "time": 52700,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 52900
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "slot",
+        "slot": 3
+      },
+      "time": 54300,
+      "ms": 400
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "slot",
+        "slot": 3
+      },
+      "time": 54850
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "slot",
+        "slot": 1
+      },
+      "time": 55100,
+      "ms": 750
+    },
+    {
+      "do": "up",
+      "time": 56000
+    },
+    {
+      "do": "depart",
+      "time": 56400,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 56600
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "time": 61100,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "time": 61600,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          2
+        ],
+        "offset": [
+          0.0,
+          1.617
+        ]
+      },
+      "time": 61640,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 62290
+    },
+    {
+      "do": "depart",
+      "time": 62800,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 63000
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "time": 64700,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "time": 65200,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          4,
+          5
+        ],
+        "offset": [
+          0.0,
+          1.617
+        ]
+      },
+      "time": 65240,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 65890
+    },
+    {
+      "do": "depart",
+      "time": 66400,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 66600
+    }
+  ],
+  "presentation": {
+    "duration": 69800,
+    "captions": [
+      {
+        "text": "This puzzle has one answer. If all four corners were only 5 and 8, you could swap them.",
+        "start": 500,
+        "end": 4100,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Copy the puzzle to test one note.",
+        "start": 4100,
+        "end": 5500,
+        "target": {
+          "part": "slot",
+          "slot": 2
+        }
+      },
+      {
+        "text": "Try 8 in row 4, column 3.",
+        "start": 6850,
+        "end": 8450,
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ]
+        }
+      },
+      {
+        "text": "Now row 4, column 6 has to be 5.",
+        "start": 11150,
+        "end": 13050,
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "text": "Now row 5, column 3 has to be 5.",
+        "start": 14400,
+        "end": 16300,
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            2
+          ]
+        }
+      },
+      {
+        "text": "Now row 5, column 6 has to be 8.",
+        "start": 17650,
+        "end": 19550,
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "text": "The corners could swap 5 and 8: a second answer. So this note is wrong.",
+        "start": 20900,
+        "end": 24700,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Copy the puzzle to test one note.",
+        "start": 26750,
+        "end": 28150,
+        "target": {
+          "part": "slot",
+          "slot": 3
+        }
+      },
+      {
+        "text": "Try 8 in row 5, column 6.",
+        "start": 29500,
+        "end": 31100,
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "text": "Now row 4, column 3 has to be 8.",
+        "start": 33800,
+        "end": 35700,
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ]
+        }
+      },
+      {
+        "text": "Now row 4, column 6 has to be 5.",
+        "start": 37050,
+        "end": 38950,
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "text": "Now row 5, column 3 has to be 5.",
+        "start": 40300,
+        "end": 42200,
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            2
+          ]
+        }
+      },
+      {
+        "text": "The corners could swap 5 and 8: a second answer. So this note is wrong.",
+        "start": 43550,
+        "end": 47350,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Show this copy on the puzzle.",
+        "start": 49400,
+        "end": 50600,
+        "target": {
+          "part": "slot",
+          "slot": 2
+        }
+      },
+      {
+        "text": "Show this copy on the puzzle.",
+        "start": 53100,
+        "end": 54300,
+        "target": {
+          "part": "slot",
+          "slot": 3
+        }
+      },
+      {
+        "text": "Each copy ends in a swap, so each tried note is wrong.",
+        "start": 56800,
+        "end": 59600,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Cross out 8 in row 4, column 3.",
+        "start": 59600,
+        "end": 61100,
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ],
+          "note": 8
+        }
+      },
+      {
+        "text": "Cross out 8 in row 5, column 6.",
+        "start": 63200,
+        "end": 64700,
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            5
+          ],
+          "note": 8
+        }
+      },
+      {
+        "text": "Keep the other notes.",
+        "start": 66800,
+        "end": 69400,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      }
+    ],
+    "focus": [
+      {
+        "start": 4100,
+        "duration": 1400,
+        "shape": "rect",
+        "target": {
+          "part": "slot",
+          "slot": 2
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 6850,
+        "duration": 1600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 11150,
+        "duration": 1900,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 14400,
+        "duration": 1900,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 17650,
+        "duration": 1900,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 20900,
+        "duration": 3800,
+        "shape": "rect",
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 26750,
+        "duration": 1400,
+        "shape": "rect",
+        "target": {
+          "part": "slot",
+          "slot": 3
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 29500,
+        "duration": 1600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 33800,
+        "duration": 1900,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 37050,
+        "duration": 1900,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 40300,
+        "duration": 1900,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 43550,
+        "duration": 3800,
+        "shape": "rect",
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 49400,
+        "duration": 1200,
+        "shape": "rect",
+        "target": {
+          "part": "slot",
+          "slot": 2
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 53100,
+        "duration": 1200,
+        "shape": "rect",
+        "target": {
+          "part": "slot",
+          "slot": 3
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 56800,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 59600,
+        "duration": 1500,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ],
+          "note": 8
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 63200,
+        "duration": 1500,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            5
+          ],
+          "note": 8
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 66800,
+        "duration": 2600,
+        "shape": "rect",
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        "from": 6,
+        "to": 2
+      }
+    ],
+    "choiceReveal": {
+      "start": 500,
+      "frames": [
+        [
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          1,
+          1
+        ],
+        [
+          4,
+          5,
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          3,
+          2,
+          5
+        ],
+        [
+          3,
+          2,
+          8
+        ],
+        [
+          3,
+          5,
+          5
+        ],
+        [
+          3,
+          5,
+          8
+        ],
+        [
+          4,
+          2,
+          5
+        ],
+        [
+          4,
+          2,
+          8
+        ],
+        [
+          4,
+          5,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          8
+        ]
+      ]
+    },
+    "bubbleSize": {
+      "maxWidth": 240,
+      "minHeight": 38
+    },
+    "uniquenessPremise": {
+      "kind": "unique-root",
+      "solutionCount": 1
+    },
+    "coverage": {
+      "kind": "each-target-refuted",
+      "choices": [
+        [
+          29,
+          8
+        ],
+        [
+          41,
+          8
+        ]
+      ]
+    },
+    "warningFrames": [
+      25300,
+      47950
+    ]
+  },
+  "expected": {
+    "initialStatus": "dilemma",
+    "boards": 3,
+    "overlays": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "validSlots": [
+      0
+    ],
+    "uniquenessWarnings": [
+      {
+        "slot": 1,
+        "cells": [
+          29,
+          32,
+          38,
+          41
+        ]
+      },
+      {
+        "slot": 2,
+        "cells": [
+          29,
+          32,
+          38,
+          41
+        ]
+      }
+    ],
+    "slotFills": [
+      [
+        1,
+        3,
+        2,
+        8
+      ],
+      [
+        1,
+        3,
+        5,
+        5
+      ],
+      [
+        1,
+        4,
+        2,
+        5
+      ],
+      [
+        1,
+        4,
+        5,
+        8
+      ],
+      [
+        2,
+        4,
+        5,
+        8
+      ],
+      [
+        2,
+        3,
+        2,
+        8
+      ],
+      [
+        2,
+        3,
+        5,
+        5
+      ],
+      [
+        2,
+        4,
+        2,
+        5
+      ]
+    ],
+    "fills": [
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        3,
+        5,
+        0
+      ],
+      [
+        4,
+        2,
+        0
+      ],
+      [
+        4,
+        5,
+        0
+      ]
+    ],
+    "notes": [
+      [
+        3,
+        2,
+        8,
+        false
+      ],
+      [
+        4,
+        5,
+        8,
+        false
+      ],
+      [
+        3,
+        2,
+        2,
+        true
+      ],
+      [
+        3,
+        2,
+        5,
+        true
+      ],
+      [
+        3,
+        5,
+        5,
+        true
+      ],
+      [
+        3,
+        5,
+        8,
+        true
+      ],
+      [
+        4,
+        2,
+        5,
+        true
+      ],
+      [
+        4,
+        2,
+        8,
+        true
+      ],
+      [
+        4,
+        5,
+        5,
+        true
+      ],
+      [
+        4,
+        5,
+        6,
+        true
+      ]
+    ],
+    "revealFrameCount": 4,
+    "revealLabelCount": 10
+  }
+}

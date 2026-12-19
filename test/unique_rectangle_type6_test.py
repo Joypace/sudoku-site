@@ -7,7 +7,7 @@ FIXTURE=ROOT/'test/fixtures/unique_rectangle_type6.json'
 class Type6(unittest.TestCase):
  def cases(self):return [x['example']for x in json.loads(FIXTURE.read_bytes())['cases']]
  def check(self,e):owner._rectangle6.validate(e,base=owner._intermediate,rectangle=owner._rectangle,unique_root=owner.unique_solution)
- def test_three_library_examples_all_targets_and_two_refutations(self):
+ def test_three_library_based_examples_all_targets_and_two_refutations(self):
   for e in self.cases():
    before=copy.deepcopy(e);self.check(e);self.assertEqual(e,before);self.assertEqual([b[0]for b in e['branches']],e['targets']);self.assertTrue(all(o['kind']=='uniqueness-contradiction'for o in e['branchOutcomes']));self.assertEqual(len(e['targets']),2)
  def test_only_diagonal_expanded_corners_and_type6_are_accepted(self):
@@ -32,4 +32,11 @@ class Type6(unittest.TestCase):
   for n,e in enumerate(self.cases(),1):
    story=json.loads(FIXTURE.read_bytes())['cases'][n-1]['scenario'];f=next(f for f in story['frames']if f['do']=='tap'and f.get('count')==2);f['at']={'part':'cell','cell':[0,0]}
    with self.assertRaises((ValueError,StopIteration)):owner._rectangle6.validate_story(story,e,base=owner._intermediate,common=owner._stories,rectangle_stories=owner._rectangle_stories)
+ def test_simpler_same_target_rejected_but_current_cases_pass(self):
+  data=json.loads(FIXTURE.read_bytes())
+  for e in self.cases():owner._rectangle6.require_suitable(e,suitability=owner._lesson_suitability)
+  for e in data['simplerRejected']:
+   # These are genuine UR6 proofs, but earlier deductions reach the same notes.
+   self.check(e)
+   with self.assertRaises(owner._lesson_suitability.SimplerTechniqueFound):owner._rectangle6.require_suitable(e,suitability=owner._lesson_suitability)
 if __name__=='__main__':unittest.main()

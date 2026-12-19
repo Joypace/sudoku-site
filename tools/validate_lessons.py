@@ -221,6 +221,7 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='x-wing':_lesson_suitability.require_x_wing_suitable(example)
   if example.get('slug')=='swordfish':_lesson_suitability.require_swordfish_suitable(example)
   if example.get('slug')=='xy-wing':_lesson_suitability.require_xy_wing_suitable(example)
+  if example.get('slug')=='unique-rectangle-type-6':_rectangle6.require_suitable(example,suitability=_lesson_suitability)
 
 def validate(root):
  directory=root/'learn'
