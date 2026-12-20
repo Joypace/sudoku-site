@@ -151,6 +151,9 @@ _rectangle6=_load_sibling('unique_rectangle_type6')
 PROOFS['unique-rectangle-type-6']=lambda example:_rectangle6.validate(example,base=_intermediate,rectangle=_rectangle,unique_root=unique_solution)
 _hidden_rectangle=_load_sibling('hidden_rectangle')
 PROOFS['hidden-rectangle']=lambda example:_hidden_rectangle.validate(example,base=_intermediate,rectangle=_rectangle,unique_root=unique_solution)
+_sue=_load_sibling('sue_de_coq')
+_expert_prior=_load_sibling('expert_prerequisites')
+PROOFS['sue-de-coq']=lambda example:_sue.validate(example,base=_intermediate)
 _rectangle_stories=_load_sibling('unique_rectangle_stories')
 _bug=_load_sibling('bug_plus_one')
 PROOFS['bug-plus-one']=lambda example:_bug.validate_pattern(example,unique_solution)
@@ -225,6 +228,7 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='xy-wing':_lesson_suitability.require_xy_wing_suitable(example)
   if example.get('slug')=='unique-rectangle-type-6':_rectangle6.require_suitable(example,suitability=_lesson_suitability)
   if example.get('slug')=='hidden-rectangle':_lesson_suitability.require_rectangle_suitable(example,'Hidden Rectangle')
+  if example.get('slug')=='sue-de-coq':_expert_prior.require_suitable(example,unique_solution)
 
 def validate(root):
  directory=root/'learn'
@@ -268,6 +272,7 @@ def validate(root):
    if slug=='unique-rectangle-type-4':_rectangle4.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
+   if slug=='sue-de-coq':_sue.validate_story(data,example,common=_stories,base=_intermediate)
    if slug=='bug-plus-one':_bug_stories.validate_story(data,example,_stories,_intermediate,require)
    if slug=='brute-force':_brute_binding.validate_story(data,example)
    if slug=='sashimi-x-wing':_stories.validate_story(data,example)
