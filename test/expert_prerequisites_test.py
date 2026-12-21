@@ -35,4 +35,6 @@ class EarlierRules(unittest.TestCase):
   import subprocess
   code="import importlib.util; p="+repr(str(SITE/'tools/validate_lessons.py'))+"; s=importlib.util.spec_from_file_location('isolated_public_owner',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); assert 'sue-de-coq' in m.PROOFS"
   r=subprocess.run([sys.executable,'-I','-B','-c',code],capture_output=True,text=True,timeout=10);self.assertEqual(r.returncode,0,r.stderr)
+ def test_x_chain_is_ignored_for_itself_but_precedes_xy_chain(self):
+  e=json.loads((SITE/'test/fixtures/x_chain.json').read_bytes())['cases'][0]['example'];catalogue=json.loads((SITE/'learn/curriculum.json').read_bytes());self.assertEqual(d.audit(e,catalogue=catalogue,unique_root=owner.unique_solution,technique='x-chain')['state'],'PASS');later=d.audit(e,catalogue=catalogue,unique_root=owner.unique_solution,technique='xy-chain');self.assertEqual(later['state'],'REJECT');self.assertEqual(later['witness']['technique'],'x-chain')
 if __name__=='__main__':unittest.main()
