@@ -1,0 +1,869 @@
+[
+  {
+    "slug": "aic",
+    "grid": "000800050000007009028000700006000005005001000200500900050043000804700200710900500",
+    "pattern": {
+      "kind": "aic-type-1",
+      "nodes": [
+        [
+          67,
+          1
+        ],
+        [
+          57,
+          1
+        ],
+        [
+          57,
+          2
+        ],
+        [
+          56,
+          2
+        ],
+        [
+          74,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      "strongConstraints": [
+        {
+          "kind": "unit-digit",
+          "unit": "box",
+          "unitIndex": 7,
+          "digit": 1,
+          "choices": [
+            [
+              57,
+              1
+            ],
+            [
+              67,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "row",
+          "unitIndex": 6,
+          "digit": 2,
+          "choices": [
+            [
+              56,
+              2
+            ],
+            [
+              57,
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "cell",
+          "cell": 74,
+          "choices": [
+            [
+              74,
+              2
+            ],
+            [
+              74,
+              3
+            ]
+          ]
+        },
+        {
+          "kind": "cell",
+          "cell": 11,
+          "choices": [
+            [
+              11,
+              1
+            ],
+            [
+              11,
+              3
+            ]
+          ]
+        }
+      ],
+      "weakConstraints": [
+        {
+          "kind": "cell",
+          "cell": 57
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "column",
+          "unitIndex": 2,
+          "digit": 2
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "column",
+          "unitIndex": 2,
+          "digit": 3
+        }
+      ]
+    },
+    "targets": [
+      [
+        13,
+        1
+      ]
+    ],
+    "branches": [
+      [
+        [
+          57,
+          1
+        ],
+        [
+          56,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      [
+        [
+          67,
+          1
+        ]
+      ]
+    ],
+    "branchCoverage": {
+      "kind": "constraint-choice-set",
+      "constraint": {
+        "kind": "unit-digit",
+        "unit": "box",
+        "unitIndex": 7,
+        "digit": 1,
+        "choices": [
+          [
+            57,
+            1
+          ],
+          [
+            67,
+            1
+          ]
+        ]
+      }
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "frames": [
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        1,
+        9
+      ],
+      [
+        6,
+        2,
+        1,
+        1
+      ],
+      [
+        6,
+        3,
+        1,
+        1
+      ],
+      [
+        6,
+        3,
+        3,
+        3
+      ],
+      [
+        7,
+        4,
+        1,
+        1
+      ],
+      [
+        8,
+        2,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        6,
+        2,
+        2
+      ],
+      [
+        6,
+        3,
+        1
+      ],
+      [
+        6,
+        3,
+        2
+      ],
+      [
+        7,
+        4,
+        1
+      ],
+      [
+        8,
+        2,
+        2
+      ],
+      [
+        8,
+        2,
+        3
+      ]
+    ],
+    "id": "example-1",
+    "animation": "example-1.svg",
+    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
+    "sourceFamily": "27b8ee6facc6598c",
+    "solutionCount": 1,
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAgABQAAAHAJAoAAcAAGAAAFAFABAAIAUAkABQBDAAgEcAIAcQkAUACGYncF",
+    "scenarioSHA256": "7c378d4fc395bd5632d336a5d9e3de4674246edd843343efd4ebd1ca08d07d97"
+  },
+  {
+    "slug": "aic",
+    "grid": "300000000120000005004280000000640028000050400040700650080570000407026580006804700",
+    "pattern": {
+      "kind": "aic-type-1",
+      "nodes": [
+        [
+          54,
+          9
+        ],
+        [
+          54,
+          2
+        ],
+        [
+          60,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ]
+      ],
+      "strongConstraints": [
+        {
+          "kind": "cell",
+          "cell": 54,
+          "choices": [
+            [
+              54,
+              2
+            ],
+            [
+              54,
+              9
+            ]
+          ]
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "column",
+          "unitIndex": 6,
+          "digit": 2,
+          "choices": [
+            [
+              6,
+              2
+            ],
+            [
+              60,
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "row",
+          "unitIndex": 0,
+          "digit": 8,
+          "choices": [
+            [
+              2,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "kind": "cell",
+          "cell": 11,
+          "choices": [
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              9
+            ]
+          ]
+        }
+      ],
+      "weakConstraints": [
+        {
+          "kind": "unit-digit",
+          "unit": "row",
+          "unitIndex": 6,
+          "digit": 2
+        },
+        {
+          "kind": "cell",
+          "cell": 6
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "column",
+          "unitIndex": 2,
+          "digit": 8
+        }
+      ]
+    },
+    "targets": [
+      [
+        18,
+        9
+      ],
+      [
+        56,
+        9
+      ]
+    ],
+    "branches": [
+      [
+        [
+          54,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          11,
+          9
+        ]
+      ],
+      [
+        [
+          54,
+          9
+        ]
+      ]
+    ],
+    "branchCoverage": {
+      "kind": "constraint-choice-set",
+      "constraint": {
+        "kind": "cell",
+        "cell": 54,
+        "choices": [
+          [
+            54,
+            2
+          ],
+          [
+            54,
+            9
+          ]
+        ]
+      }
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "frames": [
+      [
+        0,
+        0,
+        1,
+        9
+      ],
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        0,
+        6,
+        1,
+        1
+      ],
+      [
+        0,
+        6,
+        9,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        1,
+        1
+      ],
+      [
+        6,
+        6,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      [
+        0,
+        2,
+        8
+      ],
+      [
+        0,
+        6,
+        2
+      ],
+      [
+        0,
+        6,
+        8
+      ],
+      [
+        1,
+        2,
+        8
+      ],
+      [
+        1,
+        2,
+        9
+      ],
+      [
+        6,
+        0,
+        2
+      ],
+      [
+        6,
+        0,
+        9
+      ],
+      [
+        6,
+        6,
+        2
+      ]
+    ],
+    "id": "example-2",
+    "animation": "example-2.svg",
+    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
+    "sourceFamily": "7aa3759b134fc550",
+    "solutionCount": 1,
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABMAAAAAEgAAAFAEKAAAAAZAAoAABQQABAcAZQCAVwAAQHAmWAAGgEcAA-wxqS",
+    "scenarioSHA256": "8ceaddb68f7beec1225758543556808cf4429c92fc8d952845814d26ecc5a40b"
+  },
+  {
+    "slug": "aic",
+    "grid": "000060004040900700003040000002000007010000040000019200805004021020103970070200400",
+    "pattern": {
+      "kind": "aic-type-1",
+      "nodes": [
+        [
+          60,
+          3
+        ],
+        [
+          60,
+          6
+        ],
+        [
+          57,
+          6
+        ],
+        [
+          57,
+          7
+        ],
+        [
+          58,
+          7
+        ],
+        [
+          40,
+          7
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "strongConstraints": [
+        {
+          "kind": "cell",
+          "cell": 60,
+          "choices": [
+            [
+              60,
+              3
+            ],
+            [
+              60,
+              6
+            ]
+          ]
+        },
+        {
+          "kind": "cell",
+          "cell": 57,
+          "choices": [
+            [
+              57,
+              6
+            ],
+            [
+              57,
+              7
+            ]
+          ]
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "column",
+          "unitIndex": 4,
+          "digit": 7,
+          "choices": [
+            [
+              40,
+              7
+            ],
+            [
+              58,
+              7
+            ]
+          ]
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "column",
+          "unitIndex": 4,
+          "digit": 2,
+          "choices": [
+            [
+              13,
+              2
+            ],
+            [
+              40,
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "box",
+          "unitIndex": 1,
+          "digit": 3,
+          "choices": [
+            [
+              3,
+              3
+            ],
+            [
+              13,
+              3
+            ]
+          ]
+        }
+      ],
+      "weakConstraints": [
+        {
+          "kind": "unit-digit",
+          "unit": "row",
+          "unitIndex": 6,
+          "digit": 6
+        },
+        {
+          "kind": "unit-digit",
+          "unit": "row",
+          "unitIndex": 6,
+          "digit": 7
+        },
+        {
+          "kind": "cell",
+          "cell": 40
+        },
+        {
+          "kind": "cell",
+          "cell": 13
+        }
+      ]
+    },
+    "targets": [
+      [
+        6,
+        3
+      ]
+    ],
+    "branches": [
+      [
+        [
+          60,
+          3
+        ]
+      ],
+      [
+        [
+          60,
+          6
+        ],
+        [
+          57,
+          7
+        ],
+        [
+          40,
+          7
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "branchCoverage": {
+      "kind": "constraint-choice-set",
+      "constraint": {
+        "kind": "cell",
+        "cell": 60,
+        "choices": [
+          [
+            60,
+            3
+          ],
+          [
+            60,
+            6
+          ]
+        ]
+      }
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "frames": [
+      [
+        0,
+        3,
+        1,
+        1
+      ],
+      [
+        0,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        4,
+        9,
+        1
+      ],
+      [
+        1,
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        4,
+        1,
+        1
+      ],
+      [
+        6,
+        3,
+        1,
+        1
+      ],
+      [
+        6,
+        4,
+        1,
+        1
+      ],
+      [
+        6,
+        6,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      [
+        0,
+        3,
+        3
+      ],
+      [
+        1,
+        4,
+        2
+      ],
+      [
+        1,
+        4,
+        3
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        4,
+        4,
+        7
+      ],
+      [
+        6,
+        3,
+        6
+      ],
+      [
+        6,
+        3,
+        7
+      ],
+      [
+        6,
+        4,
+        7
+      ],
+      [
+        6,
+        6,
+        3
+      ],
+      [
+        6,
+        6,
+        6
+      ]
+    ],
+    "id": "example-3",
+    "animation": "example-3.svg",
+    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
+    "sourceFamily": "79060dc2e8b1166f",
+    "solutionCount": 1,
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAABgAEBAkAcAADBAAAACAAAHAQAABAAAAZIAgFAEAhAgEDlwBwIAQAC5Uc1s",
+    "scenarioSHA256": "4a4aab7a559bad3ca80b16453140e31cfe7fa0a55f34cc3bf56c97e7137b7e05"
+  }
+]
