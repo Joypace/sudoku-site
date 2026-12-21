@@ -42,3 +42,10 @@ def earlier_deductions(cs,*,base,deadline):
     if a in nodes or z in nodes or a not in b.PEERS[nodes[-1]]:continue
     bridge=next(n for n,u in enumerate(b.UNITS)if{a,nodes[-1]}<=u);yield from walk(nodes+[a,z],strong+[unit(n)],weak+[unit(bridge)])
   for a,z,n in oriented:yield from walk([a,z],[unit(n)],[])
+
+
+def validate_story(data,example,*,common,base,valid_copy):
+ """Keep the valid-copy contract and describe the exhausted unit correctly."""
+ valid_copy.validate_story(data,example,common=common,base=base)
+ texts=[cue.get('text','')for cue in data['presentation']['captions']]
+ base._require(sum(text=='Copy the original to test one of the two starting places.'for text in texts)==len(example['branches'])and not any('this cell’s choices'in text for text in texts),'X-Chain copies exhaust two starting places, not choices of one cell')

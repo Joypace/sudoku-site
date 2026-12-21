@@ -276,7 +276,7 @@ def validate(root):
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='sue-de-coq':_sue.validate_story(data,example,common=_stories,base=_intermediate)
-   if slug=='x-chain':_sue.validate_story(data,example,common=_stories,base=_intermediate)  # Shared valid-copy motion/Root-preservation contract, not the SDC theorem.
+   if slug=='x-chain':_xchain.validate_story(data,example,common=_stories,base=_intermediate,valid_copy=_sue)
    if slug=='bug-plus-one':_bug_stories.validate_story(data,example,_stories,_intermediate,require)
    if slug=='brute-force':_brute_binding.validate_story(data,example)
    if slug=='sashimi-x-wing':_stories.validate_story(data,example)

@@ -26,8 +26,17 @@ class XChain(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Recording cannot'):x.validate(e,base=b)
  def test_all_root_notes_and_original_fills_are_checked_in_each_story(self):
   for case in json.loads((ROOT/'test/fixtures/x_chain.json').read_bytes())['cases']:
-   e=case['example'];data=case['scenario'];check=lambda value:owner._sue.validate_story(value,e,common=owner._stories,base=b);check(data)
+   e=case['example'];data=case['scenario'];check=lambda value:owner._xchain.validate_story(value,e,common=owner._stories,base=b,valid_copy=owner._sue);check(data)
    for change in [lambda d:d['expected']['notes'].pop(),lambda d:d['expected']['fills'].pop(),lambda d:d['presentation']['trialFrames'].__setitem__(0,0)]:
     bad=copy.deepcopy(data);change(bad)
     with self.assertRaises(ValueError):check(bad)
+ def test_copy_caption_does_not_claim_two_cells_are_one_cell(self):
+  for case in json.loads((ROOT/'test/fixtures/x_chain.json').read_bytes())['cases']:
+   data=copy.deepcopy(case['scenario'])
+   for cue in data['presentation']['captions']:
+    if cue.get('text')=='Copy the original to test one of the two starting places.':
+     cue['text']='Copy the original to test one of this cell’s choices.';break
+   with self.assertRaisesRegex(ValueError,'two starting places'):
+    owner._xchain.validate_story(data,case['example'],common=owner._stories,base=b,valid_copy=owner._sue)
 if __name__=='__main__':unittest.main()
+
