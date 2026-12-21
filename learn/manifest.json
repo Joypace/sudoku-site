@@ -648,6 +648,23 @@
       ]
     },
     {
+      "slug": "sue-de-coq",
+      "title": "Sue de Coq: two pairs across a line and a box",
+      "description": "Compare every choice in one cell and see how two pairs reserve notes across a line and a box.",
+      "published": "2026-12-20",
+      "examples": [
+        {
+          "id": "example-1"
+        },
+        {
+          "id": "example-2"
+        },
+        {
+          "id": "example-3"
+        }
+      ]
+    },
+    {
       "slug": "bug-plus-one",
       "title": "BUG+1: the extra candidate breaks the two-choice trap",
       "description": "Every empty cell has two notes except one cell with three. That cell must take the digit that would otherwise leave the puzzle with two answers.",
