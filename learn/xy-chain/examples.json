@@ -1,0 +1,641 @@
+[
+  {
+    "slug": "xy-chain",
+    "grid": "002059060690038000053060009249816735501903640300540901700090010000300096930601007",
+    "pattern": {
+      "kind": "xy-chain",
+      "digit": 7,
+      "cells": [
+        37,
+        44,
+        17,
+        11
+      ],
+      "values": [
+        7,
+        8,
+        2,
+        4,
+        7
+      ],
+      "links": [
+        {
+          "unit": "row",
+          "unitIndex": 4
+        },
+        {
+          "unit": "column",
+          "unitIndex": 8
+        },
+        {
+          "unit": "row",
+          "unitIndex": 1
+        }
+      ]
+    },
+    "targets": [
+      [
+        1,
+        7
+      ],
+      [
+        47,
+        7
+      ]
+    ],
+    "branches": [
+      [
+        [
+          37,
+          7
+        ]
+      ],
+      [
+        [
+          37,
+          8
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          11,
+          7
+        ]
+      ]
+    ],
+    "branchCoverage": {
+      "kind": "constraint-choice-set",
+      "constraint": {
+        "kind": "cell",
+        "cell": 37,
+        "choices": [
+          [
+            37,
+            7
+          ],
+          [
+            37,
+            8
+          ]
+        ]
+      }
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "frames": [
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        8,
+        1,
+        1
+      ],
+      [
+        4,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        8,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        2,
+        7
+      ],
+      [
+        1,
+        8,
+        2
+      ],
+      [
+        1,
+        8,
+        4
+      ],
+      [
+        4,
+        1,
+        7
+      ],
+      [
+        4,
+        1,
+        8
+      ],
+      [
+        4,
+        8,
+        2
+      ],
+      [
+        4,
+        8,
+        8
+      ]
+    ],
+    "id": "example-1",
+    "animation": "example-1.svg",
+    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
+    "sourceFamily": "14a2a3e581354e44",
+    "solutionCount": 1,
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABACBZBgaQA4AABTBgAJJJgWc1UBkDZAMAVAkBcACQAQAAMACWkwYBAHBzIAS3",
+    "scenarioSHA256": "c7808cb56c022ab1caec6a1561e4653f00e45546abf71d0ddbd0aaba44258752"
+  },
+  {
+    "slug": "xy-chain",
+    "grid": "100720040204915706000340002001602854425871963000450000542180600006504000009260405",
+    "pattern": {
+      "kind": "xy-chain",
+      "digit": 1,
+      "cells": [
+        53,
+        62,
+        8,
+        2,
+        6,
+        24
+      ],
+      "values": [
+        1,
+        7,
+        9,
+        8,
+        3,
+        5,
+        1
+      ],
+      "links": [
+        {
+          "unit": "column",
+          "unitIndex": 8
+        },
+        {
+          "unit": "column",
+          "unitIndex": 8
+        },
+        {
+          "unit": "row",
+          "unitIndex": 0
+        },
+        {
+          "unit": "row",
+          "unitIndex": 0
+        },
+        {
+          "unit": "column",
+          "unitIndex": 6
+        }
+      ]
+    },
+    "targets": [
+      [
+        51,
+        1
+      ]
+    ],
+    "branches": [
+      [
+        [
+          53,
+          1
+        ]
+      ],
+      [
+        [
+          53,
+          7
+        ],
+        [
+          62,
+          9
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          24,
+          1
+        ]
+      ]
+    ],
+    "branchCoverage": {
+      "kind": "constraint-choice-set",
+      "constraint": {
+        "kind": "cell",
+        "cell": 53,
+        "choices": [
+          [
+            53,
+            1
+          ],
+          [
+            53,
+            7
+          ]
+        ]
+      }
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "frames": [
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        0,
+        6,
+        1,
+        1
+      ],
+      [
+        0,
+        8,
+        1,
+        1
+      ],
+      [
+        2,
+        6,
+        1,
+        1
+      ],
+      [
+        5,
+        8,
+        1,
+        1
+      ],
+      [
+        6,
+        8,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        8
+      ],
+      [
+        0,
+        6,
+        3
+      ],
+      [
+        0,
+        6,
+        5
+      ],
+      [
+        0,
+        8,
+        8
+      ],
+      [
+        0,
+        8,
+        9
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        2,
+        6,
+        5
+      ],
+      [
+        5,
+        8,
+        1
+      ],
+      [
+        5,
+        8,
+        7
+      ],
+      [
+        6,
+        8,
+        7
+      ],
+      [
+        6,
+        8,
+        9
+      ]
+    ],
+    "id": "example-2",
+    "animation": "example-2.svg",
+    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
+    "sourceFamily": "0273421a49aa0ac7",
+    "solutionCount": 1,
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEAcgBAIEkVcGAANAACABYChUQlhxljAARQAAVCGAYAAGUEAAAJJgQFAELMxl",
+    "scenarioSHA256": "26a0648eb974821fb09228c08a47561d408654dd143baed9b7374abb7f75e3f6"
+  },
+  {
+    "slug": "xy-chain",
+    "grid": "500709010030005090700008400958006000142003900673002000307000820005267000200380070",
+    "pattern": {
+      "kind": "xy-chain",
+      "digit": 6,
+      "cells": [
+        2,
+        9,
+        63,
+        70,
+        34,
+        30,
+        21
+      ],
+      "values": [
+        6,
+        4,
+        8,
+        4,
+        3,
+        4,
+        1,
+        6
+      ],
+      "links": [
+        {
+          "unit": "box",
+          "unitIndex": 0
+        },
+        {
+          "unit": "column",
+          "unitIndex": 0
+        },
+        {
+          "unit": "row",
+          "unitIndex": 7
+        },
+        {
+          "unit": "column",
+          "unitIndex": 7
+        },
+        {
+          "unit": "row",
+          "unitIndex": 3
+        },
+        {
+          "unit": "column",
+          "unitIndex": 3
+        }
+      ]
+    },
+    "targets": [
+      [
+        19,
+        6
+      ],
+      [
+        20,
+        6
+      ]
+    ],
+    "branches": [
+      [
+        [
+          2,
+          4
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          63,
+          4
+        ],
+        [
+          70,
+          3
+        ],
+        [
+          34,
+          4
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          21,
+          6
+        ]
+      ],
+      [
+        [
+          2,
+          6
+        ]
+      ]
+    ],
+    "branchCoverage": {
+      "kind": "constraint-choice-set",
+      "constraint": {
+        "kind": "cell",
+        "cell": 2,
+        "choices": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      }
+    },
+    "branchOutcomes": [
+      {
+        "kind": "valid"
+      },
+      {
+        "kind": "valid"
+      }
+    ],
+    "frames": [
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        7,
+        1,
+        1
+      ],
+      [
+        7,
+        0,
+        1,
+        1
+      ],
+      [
+        7,
+        7,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        6
+      ],
+      [
+        1,
+        0,
+        4
+      ],
+      [
+        1,
+        0,
+        8
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        3,
+        6
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        3,
+        3,
+        4
+      ],
+      [
+        3,
+        7,
+        3
+      ],
+      [
+        3,
+        7,
+        4
+      ],
+      [
+        7,
+        0,
+        4
+      ],
+      [
+        7,
+        0,
+        8
+      ],
+      [
+        7,
+        7,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ]
+    ],
+    "id": "example-3",
+    "animation": "example-3.svg",
+    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
+    "sourceFamily": "2adb547d05135417",
+    "solutionCount": 1,
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUAcJAQAwAFCQcAAIQAlYAGAAFCADkAZzACAAMHAAggAFJnAAIAOABwB5uk9A",
+    "scenarioSHA256": "7721f630546dde96a4d0f079b9820125873eb0a3d4db4eaf0e89f970e8984257"
+  }
+]

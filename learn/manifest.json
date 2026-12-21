@@ -699,6 +699,23 @@
       ]
     },
     {
+      "slug": "xy-chain",
+      "title": "XY-Chain: follow linked two-note cells",
+      "description": "Follow both digits in one cell through linked two-note cells and cross out the notes both copies rule out.",
+      "published": "2026-12-21",
+      "examples": [
+        {
+          "id": "example-1"
+        },
+        {
+          "id": "example-2"
+        },
+        {
+          "id": "example-3"
+        }
+      ]
+    },
+    {
       "slug": "brute-force",
       "title": "Brute Force: explore a choice, follow it, and backtrack",
       "description": "When nothing is forced, try a guess and follow it. If it breaks a rule, back up and cross that guess out.",
