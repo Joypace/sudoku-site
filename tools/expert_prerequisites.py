@@ -18,6 +18,7 @@ multicoloring=_load('multicoloring')
 sue=_load('sue_de_coq')
 xchain=_load('x_chain')
 xychain=_load('xy_chain')
+aic=_load('aic')
 
 def emit(name,targets,cells=(),digits=(),unit=None,**details):
  return ordinary.witness(name,unit,cells,digits,targets,**details)
@@ -158,7 +159,7 @@ def rectangles(grid,cs):
     targets={(i,d)for d in cs[i]-{x}}|{(j,x)for j in b.PEERS[i]if x in cs.get(j,())}
     yield emit('bug-plus-one',targets,cs,[x],placement=[i,x])
 
-def deductions(grid,cs,*,unique=False,include_x=False,include_xy=False,deadline=None):
+def deductions(grid,cs,*,unique=False,include_x=False,include_xy=False,include_aic=False,deadline=None):
  yield from ordinary.rectangle_simpler_deductions(grid,cs)
  yield from fish(cs)
  yield from colors_and_turbot(cs)
@@ -173,18 +174,24 @@ def deductions(grid,cs,*,unique=False,include_x=False,include_xy=False,deadline=
   for item in xychain.earlier_deductions(cs,base=b,deadline=deadline):
    p=item['pattern'];yield emit('xy-chain',item['targets'],p['cells'],p['values'],pattern=p)
 
+ if include_aic:
+  for item in aic.earlier_deductions(cs,base=b,deadline=deadline):yield emit('aic',item['targets'],[i for i,d in item['nodes']],[d for i,d in item['nodes']],nodes=item['nodes'])
+
 def audit(example,*,catalogue,unique_root,max_seconds=60,technique='sue-de-coq'):
  b._require(type(example)is dict and type(example.get('grid'))is str and re.fullmatch('[0-9]{81}',example['grid']),'Exact original grid required for earlier-rule audit');raw=example.get('targets');b._require(type(raw)is list and raw,'Nonempty original targets required');typed=[b._choice(q)for q in raw];b._require(len(typed)==len(set(typed)),'Distinct original targets required')
  deadline=time.monotonic()+max_seconds;text=example['grid'];unique_root(text);rank={x['slug']:i for i,x in enumerate(catalogue['techniques'])};grid=list(map(int,text));cs={i:set(v)for i,v in b._candidates(grid).items()};wanted=set(map(tuple,example['targets']));steps=[]
  b._require(technique in rank,'Unknown catalogue technique');b._require(all(d in cs.get(i,())for i,d in wanted),'Every target must initially be available')
  for _ in range(729):
   if time.monotonic()>deadline:raise TimeoutError('Earlier-rule audit deadline exhausted; no qualification')
-  choices=[w for w in deductions(grid,cs,unique=True,include_x=rank[technique]>rank['x-chain'],include_xy=rank[technique]>rank['xy-chain'],deadline=deadline)if rank[w['technique']]<rank[technique]]
-  if time.monotonic()>deadline:raise TimeoutError('Earlier-rule audit deadline exhausted; no qualification')
-  if not choices:return {'state':'PASS','scope':'Deterministic fixed point of earlier catalogue profiles: ordinary rules, finned/sashimi basic fish sizes2..4, complete coloring components, remote pairs, full-pair UR1/2/4/5/6/Hidden, published UR3 virtual-pair profile and BUG+1','steps':steps}
-  for w in choices:
+  choices=[]
+  for w in deductions(grid,cs,unique=True,include_x=rank[technique]>rank['x-chain'],include_xy=rank[technique]>rank['xy-chain'],include_aic=rank[technique]>rank['aic'],deadline=deadline):
+   if time.monotonic()>deadline:raise TimeoutError('Earlier-rule audit deadline exhausted; no qualification')
+   if rank[w['technique']]>=rank[technique]:continue
    hit=wanted&set(map(tuple,w['eliminations']))
    if hit:return {'state':'REJECT','witness':w,'matchingTargets':[list(q)for q in sorted(hit)],'precedingSteps':steps}
+   choices.append(w)
+  if time.monotonic()>deadline:raise TimeoutError('Earlier-rule audit deadline exhausted; no qualification')
+  if not choices:return {'state':'PASS','scope':'Deterministic fixed point of earlier bounded catalogue profiles','steps':steps}
   choices.sort(key=lambda w:(rank[w['technique']],str(w['unit']),w['cells'],w['digits']))
   w=choices[0];steps.append(ordinary.observed_witness(grid,cs,w));ordinary.apply_deduction(grid,cs,w)
  raise ValueError('Earlier-technique fixed-point bound exhausted; no pass')
