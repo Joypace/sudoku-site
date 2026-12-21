@@ -31,7 +31,6 @@ def earlier_deductions(cs,*,base,deadline):
      targets=b._common(cs,[cells[0],cells[-1]],focus);key=(focus,tuple(sorted(targets)))
      if len(cells)>=4 and targets and len({tuple(sorted(cs[i]))for i in cells})>1 and key not in seen:
       seen.add(key);yield {'pattern':{'kind':'xy-chain','digit':focus,'cells':cells,'values':values,'links':links},'targets':targets}
-     return
     if len(cells)>=8:return
     for j in sorted((two&b.PEERS[cells[-1]])-set(cells)):
      if values[-1]not in cs[j]:continue

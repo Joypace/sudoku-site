@@ -28,4 +28,9 @@ class XYChain(unittest.TestCase):
  def test_digit_five_is_a_mathematical_rule_but_not_a_gesture_recipe(self):
   e=copy.deepcopy(self.cases()[0]['example']);old=e['pattern']['digit'];swap=lambda v:5 if v==old else old if v==5 else v;e['grid']=''.join(str(swap(int(v)))for v in e['grid']);e['pattern']['digit']=5;e['pattern']['values']=list(map(swap,e['pattern']['values']));e['targets']=[[i,swap(v)]for i,v in e['targets']];cs=b._candidates(list(map(int,e['grid'])));targets,_,_=x.derive(e['pattern'],cs,base=b);self.assertEqual(targets,set(map(tuple,e['targets'])));self.assertTrue(any(set(map(tuple,e['targets']))<=v['targets']for v in x.earlier_deductions(cs,base=b,deadline=time.monotonic()+5)));e['branches']=[[[i,swap(v)]for i,v in branch]for branch in e['branches']]
   with self.assertRaisesRegex(ValueError,'Recording cannot'):x.recording_limits(e,base=b)
+ def test_earlier_chain_continues_after_intermediate_focus(self):
+  cs={0:{1,2},9:{1,2},10:{1,3},13:{3,4},22:{1,4},4:{1,5,6}}
+  self.assertTrue(any((4,1)in row['targets']for row in x.earlier_deductions(cs,base=b,deadline=time.monotonic()+2)))
+  with self.assertRaises(TimeoutError):list(x.earlier_deductions(cs,base=b,deadline=time.monotonic()-1))
 if __name__=='__main__':unittest.main()
+
