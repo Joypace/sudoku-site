@@ -40,4 +40,10 @@ class GroupedAIC(unittest.TestCase):
  def test_own_rule_is_not_used_against_its_examples(self):
   catalogue=json.loads((ROOT/'learn/curriculum.json').read_bytes())
   for c in self.cases():self.assertEqual(owner._expert_prior.audit(c['example'],catalogue=catalogue,unique_root=owner.unique_solution,technique='grouped-aic')['state'],'PASS')
+ def test_actual_native_export_cannot_skip_the_earlier_technique_guard(self):
+  from unittest.mock import patch
+  e=json.loads((ROOT/'learn/grouped-aic/examples.json').read_bytes())[0]
+  with patch.object(owner._expert_prior,'require_suitable',side_effect=ValueError('GROUPED-EARLIER-GUARD'))as guard:
+   with self.assertRaisesRegex(ValueError,'GROUPED-EARLIER-GUARD'):owner.check_svg(ROOT/'learn/grouped-aic/example-1.svg',ROOT/'learn/grouped-aic/example-1.json',e)
+   guard.assert_called_once()
 if __name__=='__main__':unittest.main()
