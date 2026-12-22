@@ -35,8 +35,7 @@ def validate(e,*,base):
 def validate_story(data,example,*,common,base,valid_copy):
  valid_copy.validate_story(data,example,common=common,base=base)
 
-def earlier_deductions(cs,*,base,deadline):
- """Bounded mixed4..6pair literal chains; UI restrictions never filter mathematics."""
+def _graphs(cs,*,base):
  b=base;strong={}
  def add(a,z):strong.setdefault(a,set()).add(z);strong.setdefault(z,set()).add(a)
  for i,ds in cs.items():
@@ -46,7 +45,13 @@ def earlier_deductions(cs,*,base,deadline):
    places=sorted(b._live(cs,u,d))
    if len(places)==2:add((places[0],d),(places[1],d))
  def sees(a,z):return a!=z and(a[0]==z[0]or a[1]==z[1]and z[0]in b.PEERS[a[0]])
- weak={a:{z for z in strong if sees(a,z)}for a in strong};seen=set()
+ weak={a:{z for z in strong if sees(a,z)}for a in strong}
+ return strong,weak
+
+
+def earlier_deductions(cs,*,base,deadline):
+ """Bounded mixed4..6pair literal chains; UI restrictions never filter mathematics."""
+ b=base;strong,weak=_graphs(cs,base=b);seen=set()
  def walk(path):
   if time.monotonic()>deadline:raise TimeoutError('Earlier AIC enumeration deadline; no qualification')
   if len(path)>=8 and len(path)%2==0 and path[0][1]==path[-1][1]and path[0][0]!=path[-1][0]:
