@@ -733,23 +733,6 @@
       ]
     },
     {
-      "slug": "grouped-aic",
-      "title": "Grouped AIC: link a pair of places",
-      "description": "Treat two places for a digit as a pair, then test every starting place to find notes none of them allows.",
-      "published": "2026-12-21",
-      "examples": [
-        {
-          "id": "example-1"
-        },
-        {
-          "id": "example-2"
-        },
-        {
-          "id": "example-3"
-        }
-      ]
-    },
-    {
       "slug": "brute-force",
       "title": "Brute Force: explore a choice, follow it, and backtrack",
       "description": "When nothing is forced, try a guess and follow it. If it breaks a rule, back up and cross that guess out.",
