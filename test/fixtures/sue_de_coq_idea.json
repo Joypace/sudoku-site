@@ -1,0 +1,7354 @@
+{
+  "coreEvidenceSHA256": "bb5cb1fac5742f2a73726f49b805b30c03d47ccdc7cae4118ea46ea087796682",
+  "cases": [
+    {
+      "example": {
+        "id": "example-1",
+        "slug": "sue-de-coq",
+        "grid": "510003280020500390030000705271968453384000900956300870865439127742001039193070048",
+        "pattern": {
+          "kind": "sue-de-coq-basic",
+          "line": {
+            "kind": "column",
+            "index": 5
+          },
+          "box": 1,
+          "intersection": [
+            14,
+            23
+          ],
+          "lineCell": 50,
+          "boxCell": 3,
+          "digits": [
+            2,
+            4,
+            6,
+            7
+          ],
+          "lineDigits": [
+            2,
+            4
+          ],
+          "boxDigits": [
+            6,
+            7
+          ],
+          "residualDigits": []
+        },
+        "targets": [
+          [
+            41,
+            2
+          ],
+          [
+            77,
+            2
+          ],
+          [
+            21,
+            6
+          ]
+        ],
+        "branches": [
+          [
+            [
+              14,
+              4
+            ],
+            [
+              23,
+              2
+            ]
+          ],
+          [
+            [
+              14,
+              7
+            ],
+            [
+              23,
+              6
+            ]
+          ]
+        ],
+        "branchCoverage": {
+          "kind": "sue-de-coq-two-pair-refutations",
+          "sharedCells": [
+            14,
+            23
+          ],
+          "linePair": [
+            2,
+            4
+          ],
+          "boxPair": [
+            6,
+            7
+          ]
+        },
+        "frames": [
+          [
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            5,
+            9,
+            1
+          ],
+          [
+            1,
+            5,
+            1,
+            1
+          ],
+          [
+            2,
+            5,
+            1,
+            1
+          ],
+          [
+            5,
+            5,
+            1,
+            1
+          ]
+        ],
+        "labels": [
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            1,
+            5,
+            7
+          ],
+          [
+            2,
+            5,
+            2
+          ],
+          [
+            2,
+            5,
+            4
+          ],
+          [
+            2,
+            5,
+            6
+          ],
+          [
+            5,
+            5,
+            2
+          ],
+          [
+            5,
+            5,
+            4
+          ]
+        ],
+        "branchOutcomes": [
+          {
+            "kind": "empty-outside-cell",
+            "cell": 50,
+            "warnings": {
+              "valid": false,
+              "singles": 10,
+              "uniqueness": 0,
+              "warningCells": 0,
+              "starving": 1,
+              "crowded": 0,
+              "conflict": 0,
+              "conflictGroups": 0,
+              "starvingConstraints": [
+                [
+                  0,
+                  5,
+                  5
+                ]
+              ],
+              "crowdedConstraints": [],
+              "emptyCells": [
+                50
+              ]
+            }
+          },
+          {
+            "kind": "empty-outside-cell",
+            "cell": 3,
+            "warnings": {
+              "valid": false,
+              "singles": 9,
+              "uniqueness": 0,
+              "warningCells": 0,
+              "starving": 1,
+              "crowded": 0,
+              "conflict": 0,
+              "conflictGroups": 0,
+              "starvingConstraints": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "crowdedConstraints": [],
+              "emptyCells": [
+                3
+              ]
+            }
+          }
+        ],
+        "animation": "example-1.svg",
+        "origin": "A shipped-library position",
+        "sourceFamily": "4a4c5f66e7680a5a",
+        "solutionCount": 1,
+        "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUQADKAAgUAOQAwAAcFJxloRTOEAAkAlWMAhwhlQ5EndCABA5GTBwBICdeQOg"
+      },
+      "scenario": {
+        "schema": 1,
+        "title": "Sue de Coq example 1: one number from each pair",
+        "grid": "510003280020500390030000705271968453384000900956300870865439127742001039193070048",
+        "style": "chill",
+        "setup": [],
+        "camera": {
+          "targets": [
+            {
+              "part": "tray"
+            },
+            {
+              "part": "board"
+            },
+            {
+              "part": "panel-row"
+            }
+          ],
+          "padding": 0.04
+        },
+        "frames": [
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 2
+            },
+            "time": 5100,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 2
+            },
+            "count": 1,
+            "time": 5600
+          },
+          {
+            "do": "depart",
+            "time": 6100,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 6300
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                5
+              ]
+            },
+            "time": 8350,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                5
+              ]
+            },
+            "time": 8850
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                5
+              ],
+              "offset": [
+                -1.2,
+                0.0
+              ]
+            },
+            "time": 8930,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 4,
+            "time": 9450
+          },
+          {
+            "do": "up",
+            "time": 10150
+          },
+          {
+            "do": "depart",
+            "time": 10650,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 10850
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ]
+            },
+            "time": 12950,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ]
+            },
+            "time": 13450
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ],
+              "offset": [
+                0.0,
+                -1.2
+              ]
+            },
+            "time": 13530,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 2,
+            "time": 14050
+          },
+          {
+            "do": "up",
+            "time": 14750
+          },
+          {
+            "do": "depart",
+            "time": 15250,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 15450
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "time": 19550,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "count": 1,
+            "time": 20050
+          },
+          {
+            "do": "depart",
+            "time": 20550,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 20750
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 3
+            },
+            "time": 22700,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 3
+            },
+            "count": 1,
+            "time": 23200
+          },
+          {
+            "do": "depart",
+            "time": 23700,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 23900
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                5
+              ]
+            },
+            "time": 25950,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                5
+              ]
+            },
+            "time": 26450
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                5
+              ],
+              "offset": [
+                -1.2,
+                1.2
+              ]
+            },
+            "time": 26530,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 7,
+            "time": 27050
+          },
+          {
+            "do": "up",
+            "time": 27750
+          },
+          {
+            "do": "depart",
+            "time": 28250,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 28450
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ]
+            },
+            "time": 30550,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ]
+            },
+            "time": 31050
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ],
+              "offset": [
+                1.2,
+                0.0
+              ]
+            },
+            "time": 31130,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 6,
+            "time": 31650
+          },
+          {
+            "do": "up",
+            "time": 32350
+          },
+          {
+            "do": "depart",
+            "time": 32850,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 33050
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "time": 37150,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "count": 1,
+            "time": 37650
+          },
+          {
+            "do": "depart",
+            "time": 38150,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 38350
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                4,
+                5
+              ]
+            },
+            "time": 43400,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                4,
+                5
+              ]
+            },
+            "time": 43900,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                4,
+                5
+              ],
+              "offset": [
+                0.0,
+                -1.617
+              ]
+            },
+            "time": 43940,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 44590
+          },
+          {
+            "do": "depart",
+            "time": 45100,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 45300
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                5
+              ]
+            },
+            "time": 46900,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                5
+              ]
+            },
+            "time": 47400,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                5
+              ],
+              "offset": [
+                0.0,
+                -1.617
+              ]
+            },
+            "time": 47440,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 48090
+          },
+          {
+            "do": "depart",
+            "time": 48600,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 48800
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                3
+              ]
+            },
+            "time": 50400,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                3
+              ]
+            },
+            "time": 50900,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                3
+              ],
+              "offset": [
+                1.617,
+                0.0
+              ]
+            },
+            "time": 50940,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 51590
+          },
+          {
+            "do": "depart",
+            "time": 52100,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 52300
+          }
+        ],
+        "presentation": {
+          "duration": 55900,
+          "captions": [
+            {
+              "text": "Copy the original to test a pair in the shared cells.",
+              "start": 3300,
+              "end": 5100,
+              "target": {
+                "part": "slot",
+                "slot": 2
+              }
+            },
+            {
+              "text": "Put 4 in row 2, column 6.",
+              "start": 6450,
+              "end": 8350,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  5
+                ]
+              }
+            },
+            {
+              "text": "Put 2 in row 3, column 6.",
+              "start": 11050,
+              "end": 12950,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  5
+                ]
+              }
+            },
+            {
+              "text": "Row 6, column 6 has neither 2 nor 4 left.",
+              "start": 15650,
+              "end": 18650,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  5,
+                  5
+                ]
+              }
+            },
+            {
+              "text": "Copy the original to test a pair in the shared cells.",
+              "start": 20900,
+              "end": 22700,
+              "target": {
+                "part": "slot",
+                "slot": 3
+              }
+            },
+            {
+              "text": "Put 7 in row 2, column 6.",
+              "start": 24050,
+              "end": 25950,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  5
+                ]
+              }
+            },
+            {
+              "text": "Put 6 in row 3, column 6.",
+              "start": 28650,
+              "end": 30550,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  5
+                ]
+              }
+            },
+            {
+              "text": "Row 1, column 4 has neither 6 nor 7 left.",
+              "start": 33250,
+              "end": 36250,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "text": "The shared cells must take one number from each pair.",
+              "start": 38500,
+              "end": 42000,
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              }
+            },
+            {
+              "text": "Cross out 2 in row 5, column 6.",
+              "start": 42000,
+              "end": 43400,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  4,
+                  5
+                ],
+                "note": 2
+              }
+            },
+            {
+              "text": "Cross out 2 in row 9, column 6.",
+              "start": 45500,
+              "end": 46900,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  5
+                ],
+                "note": 2
+              }
+            },
+            {
+              "text": "Cross out 6 in row 3, column 4.",
+              "start": 49000,
+              "end": 50400,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  3
+                ],
+                "note": 6
+              }
+            },
+            {
+              "text": "Each pair is used up in its own line or box.",
+              "start": 52500,
+              "end": 55500,
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              }
+            }
+          ],
+          "focus": [
+            {
+              "start": 3300,
+              "duration": 1800,
+              "shape": "rect",
+              "target": {
+                "part": "slot",
+                "slot": 2
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 6450,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  5
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 11050,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  5
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 15650,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  5,
+                  5
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 20900,
+              "duration": 1800,
+              "shape": "rect",
+              "target": {
+                "part": "slot",
+                "slot": 3
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 24050,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  5
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 28650,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  5
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 33250,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  3
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 38500,
+              "duration": 3500,
+              "shape": "rect",
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 42000,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  4,
+                  5
+                ],
+                "note": 2
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 45500,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  5
+                ],
+                "note": 2
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 49000,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  3
+                ],
+                "note": 6
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 52500,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              },
+              "from": 6,
+              "to": 2
+            }
+          ],
+          "choiceReveal": {
+            "start": 500,
+            "frames": [
+              [
+                0,
+                3,
+                1,
+                1
+              ],
+              [
+                0,
+                3,
+                3,
+                3
+              ],
+              [
+                0,
+                5,
+                9,
+                1
+              ],
+              [
+                1,
+                5,
+                1,
+                1
+              ],
+              [
+                2,
+                5,
+                1,
+                1
+              ],
+              [
+                5,
+                5,
+                1,
+                1
+              ]
+            ],
+            "labels": [
+              [
+                0,
+                3,
+                6
+              ],
+              [
+                0,
+                3,
+                7
+              ],
+              [
+                1,
+                5,
+                4
+              ],
+              [
+                1,
+                5,
+                6
+              ],
+              [
+                1,
+                5,
+                7
+              ],
+              [
+                2,
+                5,
+                2
+              ],
+              [
+                2,
+                5,
+                4
+              ],
+              [
+                2,
+                5,
+                6
+              ],
+              [
+                5,
+                5,
+                2
+              ],
+              [
+                5,
+                5,
+                4
+              ]
+            ]
+          },
+          "bubbleSize": {
+            "maxWidth": 240,
+            "minHeight": 38
+          },
+          "trialFrames": [
+            19300,
+            36900
+          ]
+        },
+        "expected": {
+          "initialStatus": "dilemma",
+          "boards": 3,
+          "validSlots": [
+            0
+          ],
+          "overlays": [],
+          "slotFills": [
+            [
+              1,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              5,
+              2
+            ],
+            [
+              2,
+              1,
+              5,
+              7
+            ],
+            [
+              2,
+              2,
+              5,
+              6
+            ]
+          ],
+          "fills": [
+            [
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              3
+            ],
+            [
+              0,
+              6,
+              2
+            ],
+            [
+              0,
+              7,
+              8
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              1,
+              6,
+              3
+            ],
+            [
+              1,
+              7,
+              9
+            ],
+            [
+              1,
+              8,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              2,
+              5,
+              0
+            ],
+            [
+              2,
+              6,
+              7
+            ],
+            [
+              2,
+              7,
+              0
+            ],
+            [
+              2,
+              8,
+              5
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              7
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              3,
+              3,
+              9
+            ],
+            [
+              3,
+              4,
+              6
+            ],
+            [
+              3,
+              5,
+              8
+            ],
+            [
+              3,
+              6,
+              4
+            ],
+            [
+              3,
+              7,
+              5
+            ],
+            [
+              3,
+              8,
+              3
+            ],
+            [
+              4,
+              0,
+              3
+            ],
+            [
+              4,
+              1,
+              8
+            ],
+            [
+              4,
+              2,
+              4
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              4,
+              5,
+              0
+            ],
+            [
+              4,
+              6,
+              9
+            ],
+            [
+              4,
+              7,
+              0
+            ],
+            [
+              4,
+              8,
+              0
+            ],
+            [
+              5,
+              0,
+              9
+            ],
+            [
+              5,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              6
+            ],
+            [
+              5,
+              3,
+              3
+            ],
+            [
+              5,
+              4,
+              0
+            ],
+            [
+              5,
+              5,
+              0
+            ],
+            [
+              5,
+              6,
+              8
+            ],
+            [
+              5,
+              7,
+              7
+            ],
+            [
+              5,
+              8,
+              0
+            ],
+            [
+              6,
+              0,
+              8
+            ],
+            [
+              6,
+              1,
+              6
+            ],
+            [
+              6,
+              2,
+              5
+            ],
+            [
+              6,
+              3,
+              4
+            ],
+            [
+              6,
+              4,
+              3
+            ],
+            [
+              6,
+              5,
+              9
+            ],
+            [
+              6,
+              6,
+              1
+            ],
+            [
+              6,
+              7,
+              2
+            ],
+            [
+              6,
+              8,
+              7
+            ],
+            [
+              7,
+              0,
+              7
+            ],
+            [
+              7,
+              1,
+              4
+            ],
+            [
+              7,
+              2,
+              2
+            ],
+            [
+              7,
+              3,
+              0
+            ],
+            [
+              7,
+              4,
+              0
+            ],
+            [
+              7,
+              5,
+              1
+            ],
+            [
+              7,
+              6,
+              0
+            ],
+            [
+              7,
+              7,
+              3
+            ],
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              8,
+              0,
+              1
+            ],
+            [
+              8,
+              1,
+              9
+            ],
+            [
+              8,
+              2,
+              3
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              8,
+              4,
+              7
+            ],
+            [
+              8,
+              5,
+              0
+            ],
+            [
+              8,
+              6,
+              0
+            ],
+            [
+              8,
+              7,
+              4
+            ],
+            [
+              8,
+              8,
+              8
+            ]
+          ],
+          "notes": [
+            [
+              0,
+              2,
+              7,
+              true
+            ],
+            [
+              0,
+              2,
+              9,
+              true
+            ],
+            [
+              0,
+              3,
+              6,
+              true
+            ],
+            [
+              0,
+              3,
+              7,
+              true
+            ],
+            [
+              0,
+              4,
+              4,
+              true
+            ],
+            [
+              0,
+              4,
+              9,
+              true
+            ],
+            [
+              0,
+              8,
+              4,
+              true
+            ],
+            [
+              0,
+              8,
+              6,
+              true
+            ],
+            [
+              1,
+              0,
+              4,
+              true
+            ],
+            [
+              1,
+              0,
+              6,
+              true
+            ],
+            [
+              1,
+              2,
+              7,
+              true
+            ],
+            [
+              1,
+              2,
+              8,
+              true
+            ],
+            [
+              1,
+              4,
+              1,
+              true
+            ],
+            [
+              1,
+              4,
+              4,
+              true
+            ],
+            [
+              1,
+              4,
+              8,
+              true
+            ],
+            [
+              1,
+              5,
+              4,
+              true
+            ],
+            [
+              1,
+              5,
+              6,
+              true
+            ],
+            [
+              1,
+              5,
+              7,
+              true
+            ],
+            [
+              1,
+              8,
+              1,
+              true
+            ],
+            [
+              1,
+              8,
+              4,
+              true
+            ],
+            [
+              1,
+              8,
+              6,
+              true
+            ],
+            [
+              2,
+              0,
+              4,
+              true
+            ],
+            [
+              2,
+              0,
+              6,
+              true
+            ],
+            [
+              2,
+              2,
+              8,
+              true
+            ],
+            [
+              2,
+              2,
+              9,
+              true
+            ],
+            [
+              2,
+              3,
+              1,
+              true
+            ],
+            [
+              2,
+              3,
+              2,
+              true
+            ],
+            [
+              2,
+              3,
+              6,
+              false
+            ],
+            [
+              2,
+              3,
+              8,
+              true
+            ],
+            [
+              2,
+              4,
+              1,
+              true
+            ],
+            [
+              2,
+              4,
+              2,
+              true
+            ],
+            [
+              2,
+              4,
+              4,
+              true
+            ],
+            [
+              2,
+              4,
+              8,
+              true
+            ],
+            [
+              2,
+              4,
+              9,
+              true
+            ],
+            [
+              2,
+              5,
+              2,
+              true
+            ],
+            [
+              2,
+              5,
+              4,
+              true
+            ],
+            [
+              2,
+              5,
+              6,
+              true
+            ],
+            [
+              2,
+              7,
+              1,
+              true
+            ],
+            [
+              2,
+              7,
+              6,
+              true
+            ],
+            [
+              4,
+              3,
+              1,
+              true
+            ],
+            [
+              4,
+              3,
+              2,
+              true
+            ],
+            [
+              4,
+              3,
+              7,
+              true
+            ],
+            [
+              4,
+              4,
+              1,
+              true
+            ],
+            [
+              4,
+              4,
+              2,
+              true
+            ],
+            [
+              4,
+              4,
+              5,
+              true
+            ],
+            [
+              4,
+              5,
+              2,
+              false
+            ],
+            [
+              4,
+              5,
+              5,
+              true
+            ],
+            [
+              4,
+              5,
+              7,
+              true
+            ],
+            [
+              4,
+              7,
+              1,
+              true
+            ],
+            [
+              4,
+              7,
+              6,
+              true
+            ],
+            [
+              4,
+              8,
+              1,
+              true
+            ],
+            [
+              4,
+              8,
+              2,
+              true
+            ],
+            [
+              4,
+              8,
+              6,
+              true
+            ],
+            [
+              5,
+              4,
+              1,
+              true
+            ],
+            [
+              5,
+              4,
+              2,
+              true
+            ],
+            [
+              5,
+              4,
+              4,
+              true
+            ],
+            [
+              5,
+              5,
+              2,
+              true
+            ],
+            [
+              5,
+              5,
+              4,
+              true
+            ],
+            [
+              5,
+              8,
+              1,
+              true
+            ],
+            [
+              5,
+              8,
+              2,
+              true
+            ],
+            [
+              7,
+              3,
+              6,
+              true
+            ],
+            [
+              7,
+              3,
+              8,
+              true
+            ],
+            [
+              7,
+              4,
+              5,
+              true
+            ],
+            [
+              7,
+              4,
+              8,
+              true
+            ],
+            [
+              7,
+              6,
+              5,
+              true
+            ],
+            [
+              7,
+              6,
+              6,
+              true
+            ],
+            [
+              8,
+              3,
+              2,
+              true
+            ],
+            [
+              8,
+              3,
+              6,
+              true
+            ],
+            [
+              8,
+              5,
+              2,
+              false
+            ],
+            [
+              8,
+              5,
+              5,
+              true
+            ],
+            [
+              8,
+              5,
+              6,
+              true
+            ],
+            [
+              8,
+              6,
+              5,
+              true
+            ],
+            [
+              8,
+              6,
+              6,
+              true
+            ]
+          ],
+          "revealFrameCount": 6,
+          "revealLabelCount": 10,
+          "emptyCellWarnings": [
+            {
+              "slot": 1,
+              "cell": 50,
+              "state": {
+                "valid": false,
+                "singles": 10,
+                "uniqueness": 0,
+                "warningCells": 0,
+                "starving": 1,
+                "crowded": 0,
+                "conflict": 0,
+                "conflictGroups": 0,
+                "starvingConstraints": [
+                  [
+                    0,
+                    5,
+                    5
+                  ]
+                ],
+                "crowdedConstraints": [],
+                "emptyCells": [
+                  50
+                ]
+              }
+            },
+            {
+              "slot": 2,
+              "cell": 3,
+              "state": {
+                "valid": false,
+                "singles": 9,
+                "uniqueness": 0,
+                "warningCells": 0,
+                "starving": 1,
+                "crowded": 0,
+                "conflict": 0,
+                "conflictGroups": 0,
+                "starvingConstraints": [
+                  [
+                    0,
+                    0,
+                    3
+                  ]
+                ],
+                "crowdedConstraints": [],
+                "emptyCells": [
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "example-2",
+        "slug": "sue-de-coq",
+        "grid": "060000050000019240002700800924185060000372498387496125805001074000007580070000000",
+        "pattern": {
+          "kind": "sue-de-coq-basic",
+          "line": {
+            "kind": "column",
+            "index": 2
+          },
+          "box": 6,
+          "intersection": [
+            65,
+            74
+          ],
+          "lineCell": 38,
+          "boxCell": 55,
+          "digits": [
+            1,
+            3,
+            6,
+            9
+          ],
+          "lineDigits": [
+            1,
+            6
+          ],
+          "boxDigits": [
+            3,
+            9
+          ],
+          "residualDigits": []
+        },
+        "targets": [
+          [
+            2,
+            1
+          ],
+          [
+            64,
+            3
+          ],
+          [
+            64,
+            9
+          ]
+        ],
+        "branches": [
+          [
+            [
+              65,
+              1
+            ],
+            [
+              74,
+              6
+            ]
+          ],
+          [
+            [
+              65,
+              3
+            ],
+            [
+              74,
+              9
+            ]
+          ]
+        ],
+        "branchCoverage": {
+          "kind": "sue-de-coq-two-pair-refutations",
+          "sharedCells": [
+            65,
+            74
+          ],
+          "linePair": [
+            1,
+            6
+          ],
+          "boxPair": [
+            3,
+            9
+          ]
+        },
+        "frames": [
+          [
+            0,
+            2,
+            9,
+            1
+          ],
+          [
+            4,
+            2,
+            1,
+            1
+          ],
+          [
+            6,
+            0,
+            3,
+            3
+          ],
+          [
+            6,
+            1,
+            1,
+            1
+          ],
+          [
+            7,
+            2,
+            1,
+            1
+          ],
+          [
+            8,
+            2,
+            1,
+            1
+          ]
+        ],
+        "labels": [
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            2,
+            6
+          ],
+          [
+            6,
+            1,
+            3
+          ],
+          [
+            6,
+            1,
+            9
+          ],
+          [
+            7,
+            2,
+            1
+          ],
+          [
+            7,
+            2,
+            3
+          ],
+          [
+            7,
+            2,
+            6
+          ],
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            2,
+            1
+          ],
+          [
+            8,
+            2,
+            3
+          ],
+          [
+            8,
+            2,
+            6
+          ],
+          [
+            8,
+            2,
+            9
+          ]
+        ],
+        "branchOutcomes": [
+          {
+            "kind": "empty-outside-cell",
+            "cell": 38,
+            "warnings": {
+              "valid": false,
+              "singles": 3,
+              "uniqueness": 0,
+              "warningCells": 0,
+              "starving": 1,
+              "crowded": 0,
+              "conflict": 0,
+              "conflictGroups": 0,
+              "starvingConstraints": [
+                [
+                  0,
+                  4,
+                  2
+                ]
+              ],
+              "crowdedConstraints": [],
+              "emptyCells": [
+                38
+              ]
+            }
+          },
+          {
+            "kind": "empty-outside-cell",
+            "cell": 55,
+            "warnings": {
+              "valid": false,
+              "singles": 3,
+              "uniqueness": 0,
+              "warningCells": 0,
+              "starving": 1,
+              "crowded": 0,
+              "conflict": 0,
+              "conflictGroups": 0,
+              "starvingConstraints": [
+                [
+                  0,
+                  6,
+                  1
+                ]
+              ],
+              "crowdedConstraints": [],
+              "emptyCells": [
+                55
+              ]
+            }
+          }
+        ],
+        "animation": "example-2.svg",
+        "origin": "A shipped-library position with one clue removed",
+        "sourceFamily": "1f69e1edae6da007",
+        "solutionCount": 1,
+        "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBgAABQAAAZJAACcAgAkkGFBgAANySYOHSWElgFABB0AAAHWABwAAAAAE0nXl"
+      },
+      "scenario": {
+        "schema": 1,
+        "title": "Sue de Coq example 2: one number from each pair",
+        "grid": "060000050000019240002700800924185060000372498387496125805001074000007580070000000",
+        "style": "chill",
+        "setup": [],
+        "camera": {
+          "targets": [
+            {
+              "part": "tray"
+            },
+            {
+              "part": "board"
+            },
+            {
+              "part": "panel-row"
+            }
+          ],
+          "padding": 0.04
+        },
+        "frames": [
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 2
+            },
+            "time": 5100,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 2
+            },
+            "count": 1,
+            "time": 5600
+          },
+          {
+            "do": "depart",
+            "time": 6100,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 6300
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                2
+              ]
+            },
+            "time": 8350,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                2
+              ]
+            },
+            "time": 8850
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                2
+              ],
+              "offset": [
+                -1.2,
+                -1.2
+              ]
+            },
+            "time": 8930,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 1,
+            "time": 9450
+          },
+          {
+            "do": "up",
+            "time": 10150
+          },
+          {
+            "do": "depart",
+            "time": 10650,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 10850
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                2
+              ]
+            },
+            "time": 12950,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                2
+              ]
+            },
+            "time": 13450
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                2
+              ],
+              "offset": [
+                1.2,
+                0.0
+              ]
+            },
+            "time": 13530,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 6,
+            "time": 14050
+          },
+          {
+            "do": "up",
+            "time": 14750
+          },
+          {
+            "do": "depart",
+            "time": 15250,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 15450
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "time": 19550,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "count": 1,
+            "time": 20050
+          },
+          {
+            "do": "depart",
+            "time": 20550,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 20750
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 3
+            },
+            "time": 22700,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 3
+            },
+            "count": 1,
+            "time": 23200
+          },
+          {
+            "do": "depart",
+            "time": 23700,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 23900
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                2
+              ]
+            },
+            "time": 25950,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                2
+              ]
+            },
+            "time": 26450
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                2
+              ],
+              "offset": [
+                1.2,
+                -1.2
+              ]
+            },
+            "time": 26530,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 3,
+            "time": 27050
+          },
+          {
+            "do": "up",
+            "time": 27750
+          },
+          {
+            "do": "depart",
+            "time": 28250,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 28450
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                2
+              ]
+            },
+            "time": 30550,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                2
+              ]
+            },
+            "time": 31050
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                2
+              ],
+              "offset": [
+                1.2,
+                1.2
+              ]
+            },
+            "time": 31130,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 9,
+            "time": 31650
+          },
+          {
+            "do": "up",
+            "time": 32350
+          },
+          {
+            "do": "depart",
+            "time": 32850,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 33050
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "time": 37150,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "count": 1,
+            "time": 37650
+          },
+          {
+            "do": "depart",
+            "time": 38150,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 38350
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                2
+              ]
+            },
+            "time": 43400,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                2
+              ]
+            },
+            "time": 43900,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                2
+              ],
+              "offset": [
+                -1.1433916651786473,
+                -1.1433916651786473
+              ]
+            },
+            "time": 43940,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 44590
+          },
+          {
+            "do": "depart",
+            "time": 45100,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 45300
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                1
+              ]
+            },
+            "time": 46900,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                1
+              ]
+            },
+            "time": 47400,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                1
+              ],
+              "offset": [
+                1.1433916651786473,
+                -1.1433916651786473
+              ]
+            },
+            "time": 47440,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 48090
+          },
+          {
+            "do": "depart",
+            "time": 48600,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 48800
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                1
+              ]
+            },
+            "time": 50400,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                1
+              ]
+            },
+            "time": 50900,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                7,
+                1
+              ],
+              "offset": [
+                1.1433916651786473,
+                1.1433916651786473
+              ]
+            },
+            "time": 50940,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 51590
+          },
+          {
+            "do": "depart",
+            "time": 52100,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 52300
+          }
+        ],
+        "presentation": {
+          "duration": 55900,
+          "captions": [
+            {
+              "text": "Copy the original to test a pair in the shared cells.",
+              "start": 3300,
+              "end": 5100,
+              "target": {
+                "part": "slot",
+                "slot": 2
+              }
+            },
+            {
+              "text": "Put 1 in row 8, column 3.",
+              "start": 6450,
+              "end": 8350,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  2
+                ]
+              }
+            },
+            {
+              "text": "Put 6 in row 9, column 3.",
+              "start": 11050,
+              "end": 12950,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  2
+                ]
+              }
+            },
+            {
+              "text": "Row 5, column 3 has neither 1 nor 6 left.",
+              "start": 15650,
+              "end": 18650,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  4,
+                  2
+                ]
+              }
+            },
+            {
+              "text": "Copy the original to test a pair in the shared cells.",
+              "start": 20900,
+              "end": 22700,
+              "target": {
+                "part": "slot",
+                "slot": 3
+              }
+            },
+            {
+              "text": "Put 3 in row 8, column 3.",
+              "start": 24050,
+              "end": 25950,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  2
+                ]
+              }
+            },
+            {
+              "text": "Put 9 in row 9, column 3.",
+              "start": 28650,
+              "end": 30550,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  2
+                ]
+              }
+            },
+            {
+              "text": "Row 7, column 2 has neither 3 nor 9 left.",
+              "start": 33250,
+              "end": 36250,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "text": "The shared cells must take one number from each pair.",
+              "start": 38500,
+              "end": 42000,
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    7,
+                    2
+                  ],
+                  [
+                    8,
+                    2
+                  ]
+                ]
+              }
+            },
+            {
+              "text": "Cross out 1 in row 1, column 3.",
+              "start": 42000,
+              "end": 43400,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  2
+                ],
+                "note": 1
+              }
+            },
+            {
+              "text": "Cross out 3 in row 8, column 2.",
+              "start": 45500,
+              "end": 46900,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  1
+                ],
+                "note": 3
+              }
+            },
+            {
+              "text": "Cross out 9 in row 8, column 2.",
+              "start": 49000,
+              "end": 50400,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  1
+                ],
+                "note": 9
+              }
+            },
+            {
+              "text": "Each pair is used up in its own line or box.",
+              "start": 52500,
+              "end": 55500,
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    7,
+                    2
+                  ],
+                  [
+                    8,
+                    2
+                  ]
+                ]
+              }
+            }
+          ],
+          "focus": [
+            {
+              "start": 3300,
+              "duration": 1800,
+              "shape": "rect",
+              "target": {
+                "part": "slot",
+                "slot": 2
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 6450,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  2
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 11050,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  2
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 15650,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  4,
+                  2
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 20900,
+              "duration": 1800,
+              "shape": "rect",
+              "target": {
+                "part": "slot",
+                "slot": 3
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 24050,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  2
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 28650,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  2
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 33250,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  6,
+                  1
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 38500,
+              "duration": 3500,
+              "shape": "rect",
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    7,
+                    2
+                  ],
+                  [
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 42000,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  2
+                ],
+                "note": 1
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 45500,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  1
+                ],
+                "note": 3
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 49000,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  1
+                ],
+                "note": 9
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 52500,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    7,
+                    2
+                  ],
+                  [
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "from": 6,
+              "to": 2
+            }
+          ],
+          "choiceReveal": {
+            "start": 500,
+            "frames": [
+              [
+                0,
+                2,
+                9,
+                1
+              ],
+              [
+                4,
+                2,
+                1,
+                1
+              ],
+              [
+                6,
+                0,
+                3,
+                3
+              ],
+              [
+                6,
+                1,
+                1,
+                1
+              ],
+              [
+                7,
+                2,
+                1,
+                1
+              ],
+              [
+                8,
+                2,
+                1,
+                1
+              ]
+            ],
+            "labels": [
+              [
+                4,
+                2,
+                1
+              ],
+              [
+                4,
+                2,
+                6
+              ],
+              [
+                6,
+                1,
+                3
+              ],
+              [
+                6,
+                1,
+                9
+              ],
+              [
+                7,
+                2,
+                1
+              ],
+              [
+                7,
+                2,
+                3
+              ],
+              [
+                7,
+                2,
+                6
+              ],
+              [
+                7,
+                2,
+                9
+              ],
+              [
+                8,
+                2,
+                1
+              ],
+              [
+                8,
+                2,
+                3
+              ],
+              [
+                8,
+                2,
+                6
+              ],
+              [
+                8,
+                2,
+                9
+              ]
+            ]
+          },
+          "bubbleSize": {
+            "maxWidth": 240,
+            "minHeight": 38
+          },
+          "trialFrames": [
+            19300,
+            36900
+          ]
+        },
+        "expected": {
+          "initialStatus": "dilemma",
+          "boards": 3,
+          "validSlots": [
+            0
+          ],
+          "overlays": [],
+          "slotFills": [
+            [
+              1,
+              7,
+              2,
+              1
+            ],
+            [
+              1,
+              8,
+              2,
+              6
+            ],
+            [
+              2,
+              7,
+              2,
+              3
+            ],
+            [
+              2,
+              8,
+              2,
+              9
+            ]
+          ],
+          "fills": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              6
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              7,
+              5
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              1
+            ],
+            [
+              1,
+              5,
+              9
+            ],
+            [
+              1,
+              6,
+              2
+            ],
+            [
+              1,
+              7,
+              4
+            ],
+            [
+              1,
+              8,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              3,
+              7
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              2,
+              5,
+              0
+            ],
+            [
+              2,
+              6,
+              8
+            ],
+            [
+              2,
+              7,
+              0
+            ],
+            [
+              2,
+              8,
+              0
+            ],
+            [
+              3,
+              0,
+              9
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              2,
+              4
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              4,
+              8
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              3,
+              6,
+              0
+            ],
+            [
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              8,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              3
+            ],
+            [
+              4,
+              4,
+              7
+            ],
+            [
+              4,
+              5,
+              2
+            ],
+            [
+              4,
+              6,
+              4
+            ],
+            [
+              4,
+              7,
+              9
+            ],
+            [
+              4,
+              8,
+              8
+            ],
+            [
+              5,
+              0,
+              3
+            ],
+            [
+              5,
+              1,
+              8
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              5,
+              3,
+              4
+            ],
+            [
+              5,
+              4,
+              9
+            ],
+            [
+              5,
+              5,
+              6
+            ],
+            [
+              5,
+              6,
+              1
+            ],
+            [
+              5,
+              7,
+              2
+            ],
+            [
+              5,
+              8,
+              5
+            ],
+            [
+              6,
+              0,
+              8
+            ],
+            [
+              6,
+              1,
+              0
+            ],
+            [
+              6,
+              2,
+              5
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              6,
+              4,
+              0
+            ],
+            [
+              6,
+              5,
+              1
+            ],
+            [
+              6,
+              6,
+              0
+            ],
+            [
+              6,
+              7,
+              7
+            ],
+            [
+              6,
+              8,
+              4
+            ],
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              7,
+              1,
+              0
+            ],
+            [
+              7,
+              2,
+              0
+            ],
+            [
+              7,
+              3,
+              0
+            ],
+            [
+              7,
+              4,
+              0
+            ],
+            [
+              7,
+              5,
+              7
+            ],
+            [
+              7,
+              6,
+              5
+            ],
+            [
+              7,
+              7,
+              8
+            ],
+            [
+              7,
+              8,
+              0
+            ],
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              8,
+              1,
+              7
+            ],
+            [
+              8,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              5,
+              0
+            ],
+            [
+              8,
+              6,
+              0
+            ],
+            [
+              8,
+              7,
+              0
+            ],
+            [
+              8,
+              8,
+              0
+            ]
+          ],
+          "notes": [
+            [
+              0,
+              0,
+              1,
+              true
+            ],
+            [
+              0,
+              0,
+              4,
+              true
+            ],
+            [
+              0,
+              0,
+              7,
+              true
+            ],
+            [
+              0,
+              2,
+              1,
+              false
+            ],
+            [
+              0,
+              2,
+              3,
+              true
+            ],
+            [
+              0,
+              2,
+              8,
+              true
+            ],
+            [
+              0,
+              2,
+              9,
+              true
+            ],
+            [
+              0,
+              3,
+              2,
+              true
+            ],
+            [
+              0,
+              3,
+              8,
+              true
+            ],
+            [
+              0,
+              4,
+              2,
+              true
+            ],
+            [
+              0,
+              4,
+              3,
+              true
+            ],
+            [
+              0,
+              4,
+              4,
+              true
+            ],
+            [
+              0,
+              5,
+              3,
+              true
+            ],
+            [
+              0,
+              5,
+              4,
+              true
+            ],
+            [
+              0,
+              5,
+              8,
+              true
+            ],
+            [
+              0,
+              6,
+              3,
+              true
+            ],
+            [
+              0,
+              6,
+              7,
+              true
+            ],
+            [
+              0,
+              6,
+              9,
+              true
+            ],
+            [
+              0,
+              8,
+              1,
+              true
+            ],
+            [
+              0,
+              8,
+              3,
+              true
+            ],
+            [
+              0,
+              8,
+              7,
+              true
+            ],
+            [
+              0,
+              8,
+              9,
+              true
+            ],
+            [
+              1,
+              0,
+              5,
+              true
+            ],
+            [
+              1,
+              0,
+              7,
+              true
+            ],
+            [
+              1,
+              1,
+              3,
+              true
+            ],
+            [
+              1,
+              1,
+              5,
+              true
+            ],
+            [
+              1,
+              2,
+              3,
+              true
+            ],
+            [
+              1,
+              2,
+              8,
+              true
+            ],
+            [
+              1,
+              3,
+              5,
+              true
+            ],
+            [
+              1,
+              3,
+              6,
+              true
+            ],
+            [
+              1,
+              3,
+              8,
+              true
+            ],
+            [
+              1,
+              8,
+              3,
+              true
+            ],
+            [
+              1,
+              8,
+              6,
+              true
+            ],
+            [
+              1,
+              8,
+              7,
+              true
+            ],
+            [
+              2,
+              0,
+              1,
+              true
+            ],
+            [
+              2,
+              0,
+              4,
+              true
+            ],
+            [
+              2,
+              0,
+              5,
+              true
+            ],
+            [
+              2,
+              1,
+              1,
+              true
+            ],
+            [
+              2,
+              1,
+              3,
+              true
+            ],
+            [
+              2,
+              1,
+              4,
+              true
+            ],
+            [
+              2,
+              1,
+              5,
+              true
+            ],
+            [
+              2,
+              1,
+              9,
+              true
+            ],
+            [
+              2,
+              4,
+              3,
+              true
+            ],
+            [
+              2,
+              4,
+              4,
+              true
+            ],
+            [
+              2,
+              4,
+              5,
+              true
+            ],
+            [
+              2,
+              4,
+              6,
+              true
+            ],
+            [
+              2,
+              5,
+              3,
+              true
+            ],
+            [
+              2,
+              5,
+              4,
+              true
+            ],
+            [
+              2,
+              7,
+              1,
+              true
+            ],
+            [
+              2,
+              7,
+              3,
+              true
+            ],
+            [
+              2,
+              8,
+              1,
+              true
+            ],
+            [
+              2,
+              8,
+              3,
+              true
+            ],
+            [
+              2,
+              8,
+              6,
+              true
+            ],
+            [
+              2,
+              8,
+              9,
+              true
+            ],
+            [
+              3,
+              6,
+              3,
+              true
+            ],
+            [
+              3,
+              6,
+              7,
+              true
+            ],
+            [
+              3,
+              8,
+              3,
+              true
+            ],
+            [
+              3,
+              8,
+              7,
+              true
+            ],
+            [
+              4,
+              0,
+              1,
+              true
+            ],
+            [
+              4,
+              0,
+              5,
+              true
+            ],
+            [
+              4,
+              0,
+              6,
+              true
+            ],
+            [
+              4,
+              1,
+              1,
+              true
+            ],
+            [
+              4,
+              1,
+              5,
+              true
+            ],
+            [
+              4,
+              2,
+              1,
+              true
+            ],
+            [
+              4,
+              2,
+              6,
+              true
+            ],
+            [
+              6,
+              1,
+              3,
+              true
+            ],
+            [
+              6,
+              1,
+              9,
+              true
+            ],
+            [
+              6,
+              3,
+              2,
+              true
+            ],
+            [
+              6,
+              3,
+              6,
+              true
+            ],
+            [
+              6,
+              3,
+              9,
+              true
+            ],
+            [
+              6,
+              4,
+              2,
+              true
+            ],
+            [
+              6,
+              4,
+              3,
+              true
+            ],
+            [
+              6,
+              4,
+              6,
+              true
+            ],
+            [
+              6,
+              6,
+              3,
+              true
+            ],
+            [
+              6,
+              6,
+              6,
+              true
+            ],
+            [
+              6,
+              6,
+              9,
+              true
+            ],
+            [
+              7,
+              0,
+              1,
+              true
+            ],
+            [
+              7,
+              0,
+              2,
+              true
+            ],
+            [
+              7,
+              0,
+              4,
+              true
+            ],
+            [
+              7,
+              0,
+              6,
+              true
+            ],
+            [
+              7,
+              1,
+              1,
+              true
+            ],
+            [
+              7,
+              1,
+              3,
+              false
+            ],
+            [
+              7,
+              1,
+              4,
+              true
+            ],
+            [
+              7,
+              1,
+              9,
+              false
+            ],
+            [
+              7,
+              2,
+              1,
+              true
+            ],
+            [
+              7,
+              2,
+              3,
+              true
+            ],
+            [
+              7,
+              2,
+              6,
+              true
+            ],
+            [
+              7,
+              2,
+              9,
+              true
+            ],
+            [
+              7,
+              3,
+              2,
+              true
+            ],
+            [
+              7,
+              3,
+              6,
+              true
+            ],
+            [
+              7,
+              3,
+              9,
+              true
+            ],
+            [
+              7,
+              4,
+              2,
+              true
+            ],
+            [
+              7,
+              4,
+              3,
+              true
+            ],
+            [
+              7,
+              4,
+              4,
+              true
+            ],
+            [
+              7,
+              4,
+              6,
+              true
+            ],
+            [
+              7,
+              8,
+              1,
+              true
+            ],
+            [
+              7,
+              8,
+              2,
+              true
+            ],
+            [
+              7,
+              8,
+              3,
+              true
+            ],
+            [
+              7,
+              8,
+              6,
+              true
+            ],
+            [
+              7,
+              8,
+              9,
+              true
+            ],
+            [
+              8,
+              0,
+              1,
+              true
+            ],
+            [
+              8,
+              0,
+              2,
+              true
+            ],
+            [
+              8,
+              0,
+              4,
+              true
+            ],
+            [
+              8,
+              0,
+              6,
+              true
+            ],
+            [
+              8,
+              2,
+              1,
+              true
+            ],
+            [
+              8,
+              2,
+              3,
+              true
+            ],
+            [
+              8,
+              2,
+              6,
+              true
+            ],
+            [
+              8,
+              2,
+              9,
+              true
+            ],
+            [
+              8,
+              3,
+              2,
+              true
+            ],
+            [
+              8,
+              3,
+              5,
+              true
+            ],
+            [
+              8,
+              3,
+              6,
+              true
+            ],
+            [
+              8,
+              3,
+              8,
+              true
+            ],
+            [
+              8,
+              3,
+              9,
+              true
+            ],
+            [
+              8,
+              4,
+              2,
+              true
+            ],
+            [
+              8,
+              4,
+              3,
+              true
+            ],
+            [
+              8,
+              4,
+              4,
+              true
+            ],
+            [
+              8,
+              4,
+              5,
+              true
+            ],
+            [
+              8,
+              4,
+              6,
+              true
+            ],
+            [
+              8,
+              5,
+              3,
+              true
+            ],
+            [
+              8,
+              5,
+              4,
+              true
+            ],
+            [
+              8,
+              5,
+              8,
+              true
+            ],
+            [
+              8,
+              6,
+              3,
+              true
+            ],
+            [
+              8,
+              6,
+              6,
+              true
+            ],
+            [
+              8,
+              6,
+              9,
+              true
+            ],
+            [
+              8,
+              7,
+              1,
+              true
+            ],
+            [
+              8,
+              7,
+              3,
+              true
+            ],
+            [
+              8,
+              8,
+              1,
+              true
+            ],
+            [
+              8,
+              8,
+              2,
+              true
+            ],
+            [
+              8,
+              8,
+              3,
+              true
+            ],
+            [
+              8,
+              8,
+              6,
+              true
+            ],
+            [
+              8,
+              8,
+              9,
+              true
+            ]
+          ],
+          "revealFrameCount": 6,
+          "revealLabelCount": 12,
+          "emptyCellWarnings": [
+            {
+              "slot": 1,
+              "cell": 38,
+              "state": {
+                "valid": false,
+                "singles": 3,
+                "uniqueness": 0,
+                "warningCells": 0,
+                "starving": 1,
+                "crowded": 0,
+                "conflict": 0,
+                "conflictGroups": 0,
+                "starvingConstraints": [
+                  [
+                    0,
+                    4,
+                    2
+                  ]
+                ],
+                "crowdedConstraints": [],
+                "emptyCells": [
+                  38
+                ]
+              }
+            },
+            {
+              "slot": 2,
+              "cell": 55,
+              "state": {
+                "valid": false,
+                "singles": 3,
+                "uniqueness": 0,
+                "warningCells": 0,
+                "starving": 1,
+                "crowded": 0,
+                "conflict": 0,
+                "conflictGroups": 0,
+                "starvingConstraints": [
+                  [
+                    0,
+                    6,
+                    1
+                  ]
+                ],
+                "crowdedConstraints": [],
+                "emptyCells": [
+                  55
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "example-3",
+        "slug": "sue-de-coq",
+        "grid": "000004320074010865003500400589060000030000580741852936090740053407030190300000000",
+        "pattern": {
+          "kind": "sue-de-coq-basic",
+          "line": {
+            "kind": "column",
+            "index": 3
+          },
+          "box": 1,
+          "intersection": [
+            3,
+            12
+          ],
+          "lineCell": 66,
+          "boxCell": 14,
+          "digits": [
+            2,
+            3,
+            6,
+            9
+          ],
+          "lineDigits": [
+            2,
+            6
+          ],
+          "boxDigits": [
+            3,
+            9
+          ],
+          "residualDigits": []
+        },
+        "targets": [
+          [
+            75,
+            2
+          ],
+          [
+            75,
+            6
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            22,
+            9
+          ],
+          [
+            23,
+            9
+          ]
+        ],
+        "branches": [
+          [
+            [
+              3,
+              6
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          [
+            [
+              3,
+              9
+            ],
+            [
+              12,
+              3
+            ]
+          ]
+        ],
+        "branchCoverage": {
+          "kind": "sue-de-coq-two-pair-refutations",
+          "sharedCells": [
+            3,
+            12
+          ],
+          "linePair": [
+            2,
+            6
+          ],
+          "boxPair": [
+            3,
+            9
+          ]
+        },
+        "frames": [
+          [
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            3,
+            9,
+            1
+          ],
+          [
+            1,
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            5,
+            1,
+            1
+          ],
+          [
+            7,
+            3,
+            1,
+            1
+          ]
+        ],
+        "labels": [
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            1,
+            3,
+            9
+          ],
+          [
+            1,
+            5,
+            3
+          ],
+          [
+            1,
+            5,
+            9
+          ],
+          [
+            7,
+            3,
+            2
+          ],
+          [
+            7,
+            3,
+            6
+          ]
+        ],
+        "branchOutcomes": [
+          {
+            "kind": "empty-outside-cell",
+            "cell": 66,
+            "warnings": {
+              "valid": false,
+              "singles": 4,
+              "uniqueness": 0,
+              "warningCells": 0,
+              "starving": 1,
+              "crowded": 0,
+              "conflict": 0,
+              "conflictGroups": 0,
+              "starvingConstraints": [
+                [
+                  0,
+                  7,
+                  3
+                ]
+              ],
+              "crowdedConstraints": [],
+              "emptyCells": [
+                66
+              ]
+            }
+          },
+          {
+            "kind": "empty-outside-cell",
+            "cell": 14,
+            "warnings": {
+              "valid": false,
+              "singles": 6,
+              "uniqueness": 0,
+              "warningCells": 0,
+              "starving": 1,
+              "crowded": 1,
+              "conflict": 0,
+              "conflictGroups": 0,
+              "starvingConstraints": [
+                [
+                  0,
+                  1,
+                  5
+                ]
+              ],
+              "crowdedConstraints": [
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              "emptyCells": [
+                14
+              ]
+            }
+          }
+        ],
+        "animation": "example-3.svg",
+        "origin": "A shipped-library position",
+        "sourceFamily": "existing-example-2",
+        "solutionCount": 1,
+        "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAAEMgB0AQhlADUAQAWJBgAAAwAAWAdBhSk2CQdABTQHAwGQMAAAAAAt8l7B"
+      },
+      "scenario": {
+        "schema": 1,
+        "title": "Sue de Coq example 3: one number from each pair",
+        "grid": "000004320074010865003500400589060000030000580741852936090740053407030190300000000",
+        "style": "chill",
+        "setup": [],
+        "camera": {
+          "targets": [
+            {
+              "part": "tray"
+            },
+            {
+              "part": "board"
+            },
+            {
+              "part": "panel-row"
+            }
+          ],
+          "padding": 0.04
+        },
+        "frames": [
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 2
+            },
+            "time": 5100,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 2
+            },
+            "count": 1,
+            "time": 5600
+          },
+          {
+            "do": "depart",
+            "time": 6100,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 6300
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                3
+              ]
+            },
+            "time": 8350,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                3
+              ]
+            },
+            "time": 8850
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                3
+              ],
+              "offset": [
+                1.2,
+                0.0
+              ]
+            },
+            "time": 8930,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 6,
+            "time": 9450
+          },
+          {
+            "do": "up",
+            "time": 10150
+          },
+          {
+            "do": "depart",
+            "time": 10650,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 10850
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                3
+              ]
+            },
+            "time": 12950,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                3
+              ]
+            },
+            "time": 13450
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                3
+              ],
+              "offset": [
+                0.0,
+                -1.2
+              ]
+            },
+            "time": 13530,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 2,
+            "time": 14050
+          },
+          {
+            "do": "up",
+            "time": 14750
+          },
+          {
+            "do": "depart",
+            "time": 15250,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 15450
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "time": 19550,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "count": 1,
+            "time": 20050
+          },
+          {
+            "do": "depart",
+            "time": 20550,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 20750
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 3
+            },
+            "time": 22700,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 3
+            },
+            "count": 1,
+            "time": 23200
+          },
+          {
+            "do": "depart",
+            "time": 23700,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 23900
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                3
+              ]
+            },
+            "time": 25950,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                3
+              ]
+            },
+            "time": 26450
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                3
+              ],
+              "offset": [
+                1.2,
+                1.2
+              ]
+            },
+            "time": 26530,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 9,
+            "time": 27050
+          },
+          {
+            "do": "up",
+            "time": 27750
+          },
+          {
+            "do": "depart",
+            "time": 28250,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 28450
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                3
+              ]
+            },
+            "time": 30550,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                3
+              ]
+            },
+            "time": 31050
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                1,
+                3
+              ],
+              "offset": [
+                1.2,
+                -1.2
+              ]
+            },
+            "time": 31130,
+            "ms": 450
+          },
+          {
+            "do": "ready",
+            "digit": 3,
+            "time": 31650
+          },
+          {
+            "do": "up",
+            "time": 32350
+          },
+          {
+            "do": "depart",
+            "time": 32850,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 33050
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "time": 40350,
+            "ms": 350
+          },
+          {
+            "do": "tap",
+            "at": {
+              "part": "slot",
+              "slot": 1
+            },
+            "count": 1,
+            "time": 40850
+          },
+          {
+            "do": "depart",
+            "time": 41350,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 41550
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                3
+              ]
+            },
+            "time": 46600,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                3
+              ]
+            },
+            "time": 47100,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                3
+              ],
+              "offset": [
+                0.0,
+                -1.617
+              ]
+            },
+            "time": 47140,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 47790
+          },
+          {
+            "do": "depart",
+            "time": 48300,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 48500
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                3
+              ]
+            },
+            "time": 50100,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                3
+              ]
+            },
+            "time": 50600,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                8,
+                3
+              ],
+              "offset": [
+                1.617,
+                0.0
+              ]
+            },
+            "time": 50640,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 51290
+          },
+          {
+            "do": "depart",
+            "time": 51800,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 52000
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                4
+              ]
+            },
+            "time": 53600,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                4
+              ]
+            },
+            "time": 54100,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                0,
+                4
+              ],
+              "offset": [
+                1.1433916651786473,
+                1.1433916651786473
+              ]
+            },
+            "time": 54140,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 54790
+          },
+          {
+            "do": "depart",
+            "time": 55300,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 55500
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                4
+              ]
+            },
+            "time": 57100,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                4
+              ]
+            },
+            "time": 57600,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                4
+              ],
+              "offset": [
+                1.1433916651786473,
+                1.1433916651786473
+              ]
+            },
+            "time": 57640,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 58290
+          },
+          {
+            "do": "depart",
+            "time": 58800,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 59000
+          },
+          {
+            "do": "hover",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ]
+            },
+            "time": 60600,
+            "ms": 350
+          },
+          {
+            "do": "down",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ]
+            },
+            "time": 61100,
+            "inputDelay": 440
+          },
+          {
+            "do": "move",
+            "at": {
+              "part": "cell",
+              "cell": [
+                2,
+                5
+              ],
+              "offset": [
+                1.1433916651786473,
+                1.1433916651786473
+              ]
+            },
+            "time": 61140,
+            "ms": 600
+          },
+          {
+            "do": "up",
+            "time": 61790
+          },
+          {
+            "do": "depart",
+            "time": 62300,
+            "ms": 200
+          },
+          {
+            "do": "hide",
+            "time": 62500
+          }
+        ],
+        "presentation": {
+          "duration": 66100,
+          "captions": [
+            {
+              "text": "Copy the original to test a pair in the shared cells.",
+              "start": 3300,
+              "end": 5100,
+              "target": {
+                "part": "slot",
+                "slot": 2
+              }
+            },
+            {
+              "text": "Put 6 in row 1, column 4.",
+              "start": 6450,
+              "end": 8350,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "text": "Put 2 in row 2, column 4.",
+              "start": 11050,
+              "end": 12950,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "text": "Row 8, column 4 has neither 2 nor 6 left.",
+              "start": 15650,
+              "end": 18650,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  3
+                ]
+              }
+            },
+            {
+              "text": "Copy the original to test a pair in the shared cells.",
+              "start": 20900,
+              "end": 22700,
+              "target": {
+                "part": "slot",
+                "slot": 3
+              }
+            },
+            {
+              "text": "Put 9 in row 1, column 4.",
+              "start": 24050,
+              "end": 25950,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "text": "Put 3 in row 2, column 4.",
+              "start": 28650,
+              "end": 30550,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "text": "Row 2, column 6 has neither 3 nor 9 left.",
+              "start": 33250,
+              "end": 36250,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  5
+                ]
+              }
+            },
+            {
+              "text": "This try also demands both 2 and 9 in row 2, column 1.",
+              "start": 36250,
+              "end": 39450,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  0
+                ]
+              }
+            },
+            {
+              "text": "The shared cells must take one number from each pair.",
+              "start": 41700,
+              "end": 45200,
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              }
+            },
+            {
+              "text": "Cross out 2 in row 9, column 4.",
+              "start": 45200,
+              "end": 46600,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  3
+                ],
+                "note": 2
+              }
+            },
+            {
+              "text": "Cross out 6 in row 9, column 4.",
+              "start": 48700,
+              "end": 50100,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  3
+                ],
+                "note": 6
+              }
+            },
+            {
+              "text": "Cross out 9 in row 1, column 5.",
+              "start": 52200,
+              "end": 53600,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  4
+                ],
+                "note": 9
+              }
+            },
+            {
+              "text": "Cross out 9 in row 3, column 5.",
+              "start": 55700,
+              "end": 57100,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  4
+                ],
+                "note": 9
+              }
+            },
+            {
+              "text": "Cross out 9 in row 3, column 6.",
+              "start": 59200,
+              "end": 60600,
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  5
+                ],
+                "note": 9
+              }
+            },
+            {
+              "text": "Each pair is used up in its own line or box.",
+              "start": 62700,
+              "end": 65700,
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "focus": [
+            {
+              "start": 3300,
+              "duration": 1800,
+              "shape": "rect",
+              "target": {
+                "part": "slot",
+                "slot": 2
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 6450,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  3
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 11050,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  3
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 15650,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  7,
+                  3
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 20900,
+              "duration": 1800,
+              "shape": "rect",
+              "target": {
+                "part": "slot",
+                "slot": 3
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 24050,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  3
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 28650,
+              "duration": 1900,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  3
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 33250,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  5
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 36250,
+              "duration": 3200,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  1,
+                  0
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 41700,
+              "duration": 3500,
+              "shape": "rect",
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 45200,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  3
+                ],
+                "note": 2
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 48700,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  8,
+                  3
+                ],
+                "note": 6
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 52200,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  0,
+                  4
+                ],
+                "note": 9
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 55700,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  4
+                ],
+                "note": 9
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 59200,
+              "duration": 1400,
+              "shape": "rect",
+              "target": {
+                "part": "cell",
+                "cell": [
+                  2,
+                  5
+                ],
+                "note": 9
+              },
+              "from": 6,
+              "to": 2
+            },
+            {
+              "start": 62700,
+              "duration": 3000,
+              "shape": "rect",
+              "target": {
+                "part": "cells",
+                "cells": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              },
+              "from": 6,
+              "to": 2
+            }
+          ],
+          "choiceReveal": {
+            "start": 500,
+            "frames": [
+              [
+                0,
+                3,
+                1,
+                1
+              ],
+              [
+                0,
+                3,
+                3,
+                3
+              ],
+              [
+                0,
+                3,
+                9,
+                1
+              ],
+              [
+                1,
+                3,
+                1,
+                1
+              ],
+              [
+                1,
+                5,
+                1,
+                1
+              ],
+              [
+                7,
+                3,
+                1,
+                1
+              ]
+            ],
+            "labels": [
+              [
+                0,
+                3,
+                6
+              ],
+              [
+                0,
+                3,
+                9
+              ],
+              [
+                1,
+                3,
+                2
+              ],
+              [
+                1,
+                3,
+                3
+              ],
+              [
+                1,
+                3,
+                9
+              ],
+              [
+                1,
+                5,
+                3
+              ],
+              [
+                1,
+                5,
+                9
+              ],
+              [
+                7,
+                3,
+                2
+              ],
+              [
+                7,
+                3,
+                6
+              ]
+            ]
+          },
+          "bubbleSize": {
+            "maxWidth": 240,
+            "minHeight": 38
+          },
+          "trialFrames": [
+            19300,
+            40100
+          ]
+        },
+        "expected": {
+          "initialStatus": "dilemma",
+          "boards": 3,
+          "validSlots": [
+            0
+          ],
+          "overlays": [],
+          "slotFills": [
+            [
+              1,
+              0,
+              3,
+              6
+            ],
+            [
+              1,
+              1,
+              3,
+              2
+            ],
+            [
+              2,
+              0,
+              3,
+              9
+            ],
+            [
+              2,
+              1,
+              3,
+              3
+            ]
+          ],
+          "fills": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              4
+            ],
+            [
+              0,
+              6,
+              3
+            ],
+            [
+              0,
+              7,
+              2
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              7
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              1
+            ],
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              1,
+              6,
+              8
+            ],
+            [
+              1,
+              7,
+              6
+            ],
+            [
+              1,
+              8,
+              5
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              2,
+              5,
+              0
+            ],
+            [
+              2,
+              6,
+              4
+            ],
+            [
+              2,
+              7,
+              0
+            ],
+            [
+              2,
+              8,
+              0
+            ],
+            [
+              3,
+              0,
+              5
+            ],
+            [
+              3,
+              1,
+              8
+            ],
+            [
+              3,
+              2,
+              9
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              6
+            ],
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              3,
+              6,
+              0
+            ],
+            [
+              3,
+              7,
+              0
+            ],
+            [
+              3,
+              8,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              3
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              4,
+              5,
+              0
+            ],
+            [
+              4,
+              6,
+              5
+            ],
+            [
+              4,
+              7,
+              8
+            ],
+            [
+              4,
+              8,
+              0
+            ],
+            [
+              5,
+              0,
+              7
+            ],
+            [
+              5,
+              1,
+              4
+            ],
+            [
+              5,
+              2,
+              1
+            ],
+            [
+              5,
+              3,
+              8
+            ],
+            [
+              5,
+              4,
+              5
+            ],
+            [
+              5,
+              5,
+              2
+            ],
+            [
+              5,
+              6,
+              9
+            ],
+            [
+              5,
+              7,
+              3
+            ],
+            [
+              5,
+              8,
+              6
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              6,
+              1,
+              9
+            ],
+            [
+              6,
+              2,
+              0
+            ],
+            [
+              6,
+              3,
+              7
+            ],
+            [
+              6,
+              4,
+              4
+            ],
+            [
+              6,
+              5,
+              0
+            ],
+            [
+              6,
+              6,
+              0
+            ],
+            [
+              6,
+              7,
+              5
+            ],
+            [
+              6,
+              8,
+              3
+            ],
+            [
+              7,
+              0,
+              4
+            ],
+            [
+              7,
+              1,
+              0
+            ],
+            [
+              7,
+              2,
+              7
+            ],
+            [
+              7,
+              3,
+              0
+            ],
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              7,
+              5,
+              0
+            ],
+            [
+              7,
+              6,
+              1
+            ],
+            [
+              7,
+              7,
+              9
+            ],
+            [
+              7,
+              8,
+              0
+            ],
+            [
+              8,
+              0,
+              3
+            ],
+            [
+              8,
+              1,
+              0
+            ],
+            [
+              8,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              5,
+              0
+            ],
+            [
+              8,
+              6,
+              0
+            ],
+            [
+              8,
+              7,
+              0
+            ],
+            [
+              8,
+              8,
+              0
+            ]
+          ],
+          "notes": [
+            [
+              0,
+              0,
+              1,
+              true
+            ],
+            [
+              0,
+              0,
+              6,
+              true
+            ],
+            [
+              0,
+              0,
+              8,
+              true
+            ],
+            [
+              0,
+              0,
+              9,
+              true
+            ],
+            [
+              0,
+              1,
+              1,
+              true
+            ],
+            [
+              0,
+              1,
+              5,
+              true
+            ],
+            [
+              0,
+              1,
+              6,
+              true
+            ],
+            [
+              0,
+              2,
+              5,
+              true
+            ],
+            [
+              0,
+              2,
+              6,
+              true
+            ],
+            [
+              0,
+              2,
+              8,
+              true
+            ],
+            [
+              0,
+              3,
+              6,
+              true
+            ],
+            [
+              0,
+              3,
+              9,
+              true
+            ],
+            [
+              0,
+              4,
+              7,
+              true
+            ],
+            [
+              0,
+              4,
+              8,
+              true
+            ],
+            [
+              0,
+              4,
+              9,
+              false
+            ],
+            [
+              0,
+              8,
+              1,
+              true
+            ],
+            [
+              0,
+              8,
+              7,
+              true
+            ],
+            [
+              0,
+              8,
+              9,
+              true
+            ],
+            [
+              1,
+              0,
+              2,
+              true
+            ],
+            [
+              1,
+              0,
+              9,
+              true
+            ],
+            [
+              1,
+              3,
+              2,
+              true
+            ],
+            [
+              1,
+              3,
+              3,
+              true
+            ],
+            [
+              1,
+              3,
+              9,
+              true
+            ],
+            [
+              1,
+              5,
+              3,
+              true
+            ],
+            [
+              1,
+              5,
+              9,
+              true
+            ],
+            [
+              2,
+              0,
+              1,
+              true
+            ],
+            [
+              2,
+              0,
+              2,
+              true
+            ],
+            [
+              2,
+              0,
+              6,
+              true
+            ],
+            [
+              2,
+              0,
+              8,
+              true
+            ],
+            [
+              2,
+              0,
+              9,
+              true
+            ],
+            [
+              2,
+              1,
+              1,
+              true
+            ],
+            [
+              2,
+              1,
+              2,
+              true
+            ],
+            [
+              2,
+              1,
+              6,
+              true
+            ],
+            [
+              2,
+              4,
+              2,
+              true
+            ],
+            [
+              2,
+              4,
+              7,
+              true
+            ],
+            [
+              2,
+              4,
+              8,
+              true
+            ],
+            [
+              2,
+              4,
+              9,
+              false
+            ],
+            [
+              2,
+              5,
+              6,
+              true
+            ],
+            [
+              2,
+              5,
+              7,
+              true
+            ],
+            [
+              2,
+              5,
+              8,
+              true
+            ],
+            [
+              2,
+              5,
+              9,
+              false
+            ],
+            [
+              2,
+              7,
+              1,
+              true
+            ],
+            [
+              2,
+              7,
+              7,
+              true
+            ],
+            [
+              2,
+              8,
+              1,
+              true
+            ],
+            [
+              2,
+              8,
+              7,
+              true
+            ],
+            [
+              2,
+              8,
+              9,
+              true
+            ],
+            [
+              3,
+              3,
+              1,
+              true
+            ],
+            [
+              3,
+              3,
+              3,
+              true
+            ],
+            [
+              3,
+              3,
+              4,
+              true
+            ],
+            [
+              3,
+              5,
+              1,
+              true
+            ],
+            [
+              3,
+              5,
+              3,
+              true
+            ],
+            [
+              3,
+              5,
+              7,
+              true
+            ],
+            [
+              3,
+              6,
+              2,
+              true
+            ],
+            [
+              3,
+              6,
+              7,
+              true
+            ],
+            [
+              3,
+              7,
+              1,
+              true
+            ],
+            [
+              3,
+              7,
+              4,
+              true
+            ],
+            [
+              3,
+              7,
+              7,
+              true
+            ],
+            [
+              3,
+              8,
+              1,
+              true
+            ],
+            [
+              3,
+              8,
+              2,
+              true
+            ],
+            [
+              3,
+              8,
+              4,
+              true
+            ],
+            [
+              3,
+              8,
+              7,
+              true
+            ],
+            [
+              4,
+              0,
+              2,
+              true
+            ],
+            [
+              4,
+              0,
+              6,
+              true
+            ],
+            [
+              4,
+              2,
+              2,
+              true
+            ],
+            [
+              4,
+              2,
+              6,
+              true
+            ],
+            [
+              4,
+              3,
+              1,
+              true
+            ],
+            [
+              4,
+              3,
+              4,
+              true
+            ],
+            [
+              4,
+              3,
+              9,
+              true
+            ],
+            [
+              4,
+              4,
+              7,
+              true
+            ],
+            [
+              4,
+              4,
+              9,
+              true
+            ],
+            [
+              4,
+              5,
+              1,
+              true
+            ],
+            [
+              4,
+              5,
+              7,
+              true
+            ],
+            [
+              4,
+              5,
+              9,
+              true
+            ],
+            [
+              4,
+              8,
+              1,
+              true
+            ],
+            [
+              4,
+              8,
+              2,
+              true
+            ],
+            [
+              4,
+              8,
+              4,
+              true
+            ],
+            [
+              4,
+              8,
+              7,
+              true
+            ],
+            [
+              6,
+              0,
+              1,
+              true
+            ],
+            [
+              6,
+              0,
+              2,
+              true
+            ],
+            [
+              6,
+              0,
+              6,
+              true
+            ],
+            [
+              6,
+              0,
+              8,
+              true
+            ],
+            [
+              6,
+              2,
+              2,
+              true
+            ],
+            [
+              6,
+              2,
+              6,
+              true
+            ],
+            [
+              6,
+              2,
+              8,
+              true
+            ],
+            [
+              6,
+              5,
+              1,
+              true
+            ],
+            [
+              6,
+              5,
+              6,
+              true
+            ],
+            [
+              6,
+              5,
+              8,
+              true
+            ],
+            [
+              6,
+              6,
+              2,
+              true
+            ],
+            [
+              6,
+              6,
+              6,
+              true
+            ],
+            [
+              7,
+              1,
+              2,
+              true
+            ],
+            [
+              7,
+              1,
+              5,
+              true
+            ],
+            [
+              7,
+              1,
+              6,
+              true
+            ],
+            [
+              7,
+              3,
+              2,
+              true
+            ],
+            [
+              7,
+              3,
+              6,
+              true
+            ],
+            [
+              7,
+              5,
+              5,
+              true
+            ],
+            [
+              7,
+              5,
+              6,
+              true
+            ],
+            [
+              7,
+              5,
+              8,
+              true
+            ],
+            [
+              7,
+              8,
+              2,
+              true
+            ],
+            [
+              7,
+              8,
+              8,
+              true
+            ],
+            [
+              8,
+              1,
+              1,
+              true
+            ],
+            [
+              8,
+              1,
+              2,
+              true
+            ],
+            [
+              8,
+              1,
+              5,
+              true
+            ],
+            [
+              8,
+              1,
+              6,
+              true
+            ],
+            [
+              8,
+              2,
+              2,
+              true
+            ],
+            [
+              8,
+              2,
+              5,
+              true
+            ],
+            [
+              8,
+              2,
+              6,
+              true
+            ],
+            [
+              8,
+              2,
+              8,
+              true
+            ],
+            [
+              8,
+              3,
+              1,
+              true
+            ],
+            [
+              8,
+              3,
+              2,
+              false
+            ],
+            [
+              8,
+              3,
+              6,
+              false
+            ],
+            [
+              8,
+              3,
+              9,
+              true
+            ],
+            [
+              8,
+              4,
+              2,
+              true
+            ],
+            [
+              8,
+              4,
+              8,
+              true
+            ],
+            [
+              8,
+              4,
+              9,
+              true
+            ],
+            [
+              8,
+              5,
+              1,
+              true
+            ],
+            [
+              8,
+              5,
+              5,
+              true
+            ],
+            [
+              8,
+              5,
+              6,
+              true
+            ],
+            [
+              8,
+              5,
+              8,
+              true
+            ],
+            [
+              8,
+              5,
+              9,
+              true
+            ],
+            [
+              8,
+              6,
+              2,
+              true
+            ],
+            [
+              8,
+              6,
+              6,
+              true
+            ],
+            [
+              8,
+              6,
+              7,
+              true
+            ],
+            [
+              8,
+              7,
+              4,
+              true
+            ],
+            [
+              8,
+              7,
+              7,
+              true
+            ],
+            [
+              8,
+              8,
+              2,
+              true
+            ],
+            [
+              8,
+              8,
+              4,
+              true
+            ],
+            [
+              8,
+              8,
+              7,
+              true
+            ],
+            [
+              8,
+              8,
+              8,
+              true
+            ]
+          ],
+          "revealFrameCount": 6,
+          "revealLabelCount": 9,
+          "emptyCellWarnings": [
+            {
+              "slot": 1,
+              "cell": 66,
+              "state": {
+                "valid": false,
+                "singles": 4,
+                "uniqueness": 0,
+                "warningCells": 0,
+                "starving": 1,
+                "crowded": 0,
+                "conflict": 0,
+                "conflictGroups": 0,
+                "starvingConstraints": [
+                  [
+                    0,
+                    7,
+                    3
+                  ]
+                ],
+                "crowdedConstraints": [],
+                "emptyCells": [
+                  66
+                ]
+              }
+            },
+            {
+              "slot": 2,
+              "cell": 14,
+              "state": {
+                "valid": false,
+                "singles": 6,
+                "uniqueness": 0,
+                "warningCells": 0,
+                "starving": 1,
+                "crowded": 1,
+                "conflict": 0,
+                "conflictGroups": 0,
+                "starvingConstraints": [
+                  [
+                    0,
+                    1,
+                    5
+                  ]
+                ],
+                "crowdedConstraints": [
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "emptyCells": [
+                  14
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
