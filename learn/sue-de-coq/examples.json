@@ -2,131 +2,121 @@
   {
     "id": "example-1",
     "slug": "sue-de-coq",
-    "grid": "008041056000065030050970401000450690000000005005697200503080000804700560000500009",
+    "grid": "510003280020500390030000705271968453384000900956300870865439127742001039193070048",
     "pattern": {
       "kind": "sue-de-coq-basic",
       "line": {
-        "kind": "row",
-        "index": 1
+        "kind": "column",
+        "index": 5
       },
-      "box": 2,
+      "box": 1,
       "intersection": [
-        15,
-        17
+        14,
+        23
       ],
-      "lineCell": 12,
-      "boxCell": 6,
+      "lineCell": 50,
+      "boxCell": 3,
       "digits": [
         2,
-        7,
-        8,
-        9
+        4,
+        6,
+        7
       ],
       "lineDigits": [
         2,
-        8
+        4
       ],
       "boxDigits": [
-        7,
-        9
+        6,
+        7
       ],
       "residualDigits": []
     },
     "targets": [
       [
-        9,
+        41,
         2
       ],
       [
-        10,
+        77,
         2
       ],
       [
-        11,
-        2
+        21,
+        6
       ]
     ],
     "branches": [
       [
         [
-          12,
+          14,
+          4
+        ],
+        [
+          23,
           2
         ]
       ],
       [
         [
-          12,
-          8
+          14,
+          7
         ],
         [
-          25,
-          8
-        ],
-        [
-          17,
-          2
+          23,
+          6
         ]
       ]
     ],
     "branchCoverage": {
-      "kind": "constraint-choice-set",
-      "constraint": {
-        "kind": "cell",
-        "cell": 12,
-        "choices": [
-          [
-            12,
-            2
-          ],
-          [
-            12,
-            8
-          ]
-        ]
-      }
+      "kind": "sue-de-coq-two-pair-refutations",
+      "sharedCells": [
+        14,
+        23
+      ],
+      "linePair": [
+        2,
+        4
+      ],
+      "boxPair": [
+        6,
+        7
+      ]
     },
-    "branchOutcomes": [
-      {
-        "kind": "valid"
-      },
-      {
-        "kind": "valid"
-      }
-    ],
     "frames": [
       [
         0,
-        6,
+        3,
         1,
         1
       ],
       [
         0,
-        6,
+        3,
         3,
         3
       ],
       [
-        1,
         0,
-        1,
-        9
-      ],
-      [
-        1,
-        3,
-        1,
+        5,
+        9,
         1
       ],
       [
         1,
-        6,
+        5,
         1,
         1
       ],
       [
+        2,
+        5,
         1,
-        8,
+        1
+      ],
+      [
+        5,
+        5,
         1,
         1
       ]
@@ -134,64 +124,359 @@
     "labels": [
       [
         0,
-        6,
-        7
+        3,
+        6
       ],
       [
         0,
-        6,
-        9
-      ],
-      [
-        1,
         3,
-        2
-      ],
-      [
-        1,
-        3,
-        8
-      ],
-      [
-        1,
-        6,
         7
       ],
       [
         1,
-        6,
-        8
+        5,
+        4
       ],
       [
         1,
-        6,
-        9
+        5,
+        6
       ],
       [
         1,
-        8,
-        2
-      ],
-      [
-        1,
-        8,
+        5,
         7
       ],
       [
-        1,
-        8,
-        8
+        2,
+        5,
+        2
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        2,
+        5,
+        6
+      ],
+      [
+        5,
+        5,
+        2
+      ],
+      [
+        5,
+        5,
+        4
       ]
     ],
+    "branchOutcomes": [
+      {
+        "kind": "empty-outside-cell",
+        "cell": 50,
+        "warnings": {
+          "valid": false,
+          "singles": 10,
+          "uniqueness": 0,
+          "warningCells": 0,
+          "starving": 1,
+          "crowded": 0,
+          "conflict": 0,
+          "conflictGroups": 0,
+          "starvingConstraints": [
+            [
+              0,
+              5,
+              5
+            ]
+          ],
+          "crowdedConstraints": [],
+          "emptyCells": [
+            50
+          ]
+        }
+      },
+      {
+        "kind": "empty-outside-cell",
+        "cell": 3,
+        "warnings": {
+          "valid": false,
+          "singles": 9,
+          "uniqueness": 0,
+          "warningCells": 0,
+          "starving": 1,
+          "crowded": 0,
+          "conflict": 0,
+          "conflictGroups": 0,
+          "starvingConstraints": [
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "crowdedConstraints": [],
+          "emptyCells": [
+            3
+          ]
+        }
+      }
+    ],
     "animation": "example-1.svg",
-    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
-    "sourceFamily": "cbcf130472a97ec3",
+    "origin": "A shipped-library position",
+    "sourceFamily": "4a4c5f66e7680a5a",
     "solutionCount": 1,
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAIBBBWAABlAwBQlwQBAARQaQAAAAAFAFaXIAUDCAAAgEcAVgAAUAAJAx797r",
-    "scenarioSHA256": "bab20a265af3025c99bd3bad8302487849157ead4a1198782b7fbeebf3bc3a07"
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUQADKAAgUAOQAwAAcFJxloRTOEAAkAlWMAhwhlQ5EndCABA5GTBwBICdeQOg",
+    "scenarioSHA256": "e3602c89c7ca06f55a934987473d19101247f65ee21fd67da75301847752a776"
   },
   {
     "id": "example-2",
+    "slug": "sue-de-coq",
+    "grid": "060000050000019240002700800924185060000372498387496125805001074000007580070000000",
+    "pattern": {
+      "kind": "sue-de-coq-basic",
+      "line": {
+        "kind": "column",
+        "index": 2
+      },
+      "box": 6,
+      "intersection": [
+        65,
+        74
+      ],
+      "lineCell": 38,
+      "boxCell": 55,
+      "digits": [
+        1,
+        3,
+        6,
+        9
+      ],
+      "lineDigits": [
+        1,
+        6
+      ],
+      "boxDigits": [
+        3,
+        9
+      ],
+      "residualDigits": []
+    },
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        64,
+        9
+      ]
+    ],
+    "branches": [
+      [
+        [
+          65,
+          1
+        ],
+        [
+          74,
+          6
+        ]
+      ],
+      [
+        [
+          65,
+          3
+        ],
+        [
+          74,
+          9
+        ]
+      ]
+    ],
+    "branchCoverage": {
+      "kind": "sue-de-coq-two-pair-refutations",
+      "sharedCells": [
+        65,
+        74
+      ],
+      "linePair": [
+        1,
+        6
+      ],
+      "boxPair": [
+        3,
+        9
+      ]
+    },
+    "frames": [
+      [
+        0,
+        2,
+        9,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        3,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1
+      ],
+      [
+        7,
+        2,
+        1,
+        1
+      ],
+      [
+        8,
+        2,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        2,
+        6
+      ],
+      [
+        6,
+        1,
+        3
+      ],
+      [
+        6,
+        1,
+        9
+      ],
+      [
+        7,
+        2,
+        1
+      ],
+      [
+        7,
+        2,
+        3
+      ],
+      [
+        7,
+        2,
+        6
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        2,
+        1
+      ],
+      [
+        8,
+        2,
+        3
+      ],
+      [
+        8,
+        2,
+        6
+      ],
+      [
+        8,
+        2,
+        9
+      ]
+    ],
+    "branchOutcomes": [
+      {
+        "kind": "empty-outside-cell",
+        "cell": 38,
+        "warnings": {
+          "valid": false,
+          "singles": 3,
+          "uniqueness": 0,
+          "warningCells": 0,
+          "starving": 1,
+          "crowded": 0,
+          "conflict": 0,
+          "conflictGroups": 0,
+          "starvingConstraints": [
+            [
+              0,
+              4,
+              2
+            ]
+          ],
+          "crowdedConstraints": [],
+          "emptyCells": [
+            38
+          ]
+        }
+      },
+      {
+        "kind": "empty-outside-cell",
+        "cell": 55,
+        "warnings": {
+          "valid": false,
+          "singles": 3,
+          "uniqueness": 0,
+          "warningCells": 0,
+          "starving": 1,
+          "crowded": 0,
+          "conflict": 0,
+          "conflictGroups": 0,
+          "starvingConstraints": [
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "crowdedConstraints": [],
+          "emptyCells": [
+            55
+          ]
+        }
+      }
+    ],
+    "animation": "example-2.svg",
+    "origin": "A shipped-library position with one clue removed",
+    "sourceFamily": "1f69e1edae6da007",
+    "solutionCount": 1,
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABBgAABQAAAZJAACcAgAkkGFBgAANySYOHSWElgFABB0AAAHWABwAAAAAE0nXl",
+    "scenarioSHA256": "e8fe5da3d412d1ab343fc23eccfa18a023357048362ea337ab90b5b72a945883"
+  },
+  {
+    "id": "example-3",
     "slug": "sue-de-coq",
     "grid": "000004320074010865003500400589060000030000580741852936090740053407030190300000000",
     "pattern": {
@@ -225,6 +510,14 @@
     },
     "targets": [
       [
+        75,
+        2
+      ],
+      [
+        75,
+        6
+      ],
+      [
         4,
         9
       ],
@@ -235,104 +528,45 @@
       [
         23,
         9
-      ],
-      [
-        75,
-        2
-      ],
-      [
-        75,
-        6
       ]
     ],
     "branches": [
       [
         [
-          12,
-          2
-        ],
-        [
-          14,
-          3
-        ],
-        [
-          66,
-          6
-        ],
-        [
-          3,
-          9
-        ]
-      ],
-      [
-        [
-          12,
-          3
-        ],
-        [
-          14,
-          9
-        ],
-        [
           3,
           6
         ],
         [
-          66,
+          12,
           2
         ]
       ],
       [
         [
-          12,
+          3,
           9
         ],
         [
-          3,
-          6
-        ],
-        [
-          14,
+          12,
           3
-        ],
-        [
-          66,
-          2
         ]
       ]
     ],
     "branchCoverage": {
-      "kind": "constraint-choice-set",
-      "constraint": {
-        "kind": "cell",
-        "cell": 12,
-        "choices": [
-          [
-            12,
-            2
-          ],
-          [
-            12,
-            3
-          ],
-          [
-            12,
-            9
-          ]
-        ]
-      }
+      "kind": "sue-de-coq-two-pair-refutations",
+      "sharedCells": [
+        3,
+        12
+      ],
+      "linePair": [
+        2,
+        6
+      ],
+      "boxPair": [
+        3,
+        9
+      ]
     },
-    "branchOutcomes": [
-      {
-        "kind": "valid"
-      },
-      {
-        "kind": "valid"
-      },
-      {
-        "kind": "valid"
-      }
-    ],
     "frames": [
       [
         0,
@@ -418,327 +652,69 @@
         6
       ]
     ],
-    "animation": "example-2.svg",
-    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
-    "sourceFamily": "0c2ceabe0c3bb9cc",
-    "solutionCount": 1,
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAAEMgB0AQhlADUAQAWJBgAAAwAAWAdBhSk2CQdABTQHAwGQMAAAAAAt8l7B",
-    "scenarioSHA256": "10495e01e15dc101a71ba6c9fd3418f47d53b9eecdf9f94ee5605d684337df0b"
-  },
-  {
-    "id": "example-3",
-    "slug": "sue-de-coq",
-    "grid": "130600045459000006680040010514306080023000061068000403370802694290060008846009072",
-    "pattern": {
-      "kind": "sue-de-coq-basic",
-      "line": {
-        "kind": "row",
-        "index": 1
-      },
-      "box": 1,
-      "intersection": [
-        12,
-        13,
-        14
-      ],
-      "lineCell": 16,
-      "boxCell": 5,
-      "digits": [
-        1,
-        2,
-        3,
-        7,
-        8
-      ],
-      "lineDigits": [
-        2,
-        3
-      ],
-      "boxDigits": [
-        7,
-        8
-      ],
-      "residualDigits": [
-        1
-      ]
-    },
-    "targets": [
-      [
-        4,
-        7
-      ],
-      [
-        4,
-        8
-      ],
-      [
-        15,
-        2
-      ],
-      [
-        15,
-        3
-      ],
-      [
-        21,
-        7
-      ],
-      [
-        23,
-        7
-      ]
-    ],
-    "branches": [
-      [
-        [
-          12,
-          1
-        ],
-        [
-          75,
-          5
-        ],
-        [
-          23,
-          5
-        ],
-        [
-          24,
-          3
-        ],
-        [
-          16,
-          2
-        ],
-        [
-          33,
-          2
-        ],
-        [
-          52,
-          5
-        ],
-        [
-          40,
-          5
-        ],
-        [
-          41,
-          8
-        ],
-        [
-          5,
-          7
-        ],
-        [
-          14,
-          3
-        ],
-        [
-          13,
-          8
-        ]
-      ],
-      [
-        [
-          12,
-          2
-        ],
-        [
-          16,
-          3
-        ],
-        [
-          23,
-          3
-        ],
-        [
-          21,
-          5
-        ],
-        [
-          4,
-          9
-        ]
-      ],
-      [
-        [
-          12,
-          7
-        ],
-        [
-          5,
-          8
-        ],
-        [
-          15,
-          8
-        ]
-      ]
-    ],
-    "branchCoverage": {
-      "kind": "constraint-choice-set",
-      "constraint": {
-        "kind": "cell",
-        "cell": 12,
-        "choices": [
-          [
-            12,
-            1
-          ],
-          [
-            12,
-            2
-          ],
-          [
-            12,
-            7
-          ]
-        ]
-      }
-    },
     "branchOutcomes": [
       {
-        "kind": "valid"
+        "kind": "empty-outside-cell",
+        "cell": 66,
+        "warnings": {
+          "valid": false,
+          "singles": 4,
+          "uniqueness": 0,
+          "warningCells": 0,
+          "starving": 1,
+          "crowded": 0,
+          "conflict": 0,
+          "conflictGroups": 0,
+          "starvingConstraints": [
+            [
+              0,
+              7,
+              3
+            ]
+          ],
+          "crowdedConstraints": [],
+          "emptyCells": [
+            66
+          ]
+        }
       },
       {
-        "kind": "valid"
-      },
-      {
-        "kind": "valid"
+        "kind": "empty-outside-cell",
+        "cell": 14,
+        "warnings": {
+          "valid": false,
+          "singles": 6,
+          "uniqueness": 0,
+          "warningCells": 0,
+          "starving": 1,
+          "crowded": 1,
+          "conflict": 0,
+          "conflictGroups": 0,
+          "starvingConstraints": [
+            [
+              0,
+              1,
+              5
+            ]
+          ],
+          "crowdedConstraints": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "emptyCells": [
+            14
+          ]
+        }
       }
     ],
-    "frames": [
-      [
-        0,
-        3,
-        3,
-        3
-      ],
-      [
-        0,
-        5,
-        1,
-        1
-      ],
-      [
-        1,
-        0,
-        1,
-        9
-      ],
-      [
-        1,
-        3,
-        1,
-        1
-      ],
-      [
-        1,
-        4,
-        1,
-        1
-      ],
-      [
-        1,
-        5,
-        1,
-        1
-      ],
-      [
-        1,
-        7,
-        1,
-        1
-      ]
-    ],
-    "labels": [
-      [
-        0,
-        5,
-        7
-      ],
-      [
-        0,
-        5,
-        8
-      ],
-      [
-        1,
-        3,
-        1
-      ],
-      [
-        1,
-        3,
-        2
-      ],
-      [
-        1,
-        3,
-        7
-      ],
-      [
-        1,
-        4,
-        1
-      ],
-      [
-        1,
-        4,
-        2
-      ],
-      [
-        1,
-        4,
-        3
-      ],
-      [
-        1,
-        4,
-        7
-      ],
-      [
-        1,
-        4,
-        8
-      ],
-      [
-        1,
-        5,
-        1
-      ],
-      [
-        1,
-        5,
-        3
-      ],
-      [
-        1,
-        5,
-        7
-      ],
-      [
-        1,
-        5,
-        8
-      ],
-      [
-        1,
-        7,
-        2
-      ],
-      [
-        1,
-        7,
-        3
-      ]
-    ],
     "animation": "example-3.svg",
-    "origin": "Sudoku Let\u2019s Try shipped library puzzle",
-    "sourceFamily": "3df6958da604d0ca",
+    "origin": "A shipped-library position",
+    "sourceFamily": "existing-example-2",
     "solutionCount": 1,
-    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEwYABFRZAAAGaABAAQUUMGCAAjAABhBoAAQDNwgCaUKQBgAIhGAJByDQOef4",
-    "scenarioSHA256": "919cffba4df98a7bede8943b3d90bc5afc78547eb585a1611e32fff2f41b382b"
+    "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAAEMgB0AQhlADUAQAWJBgAAAwAAWAdBhSk2CQdABTQHAwGQMAAAAAAt8l7B",
+    "scenarioSHA256": "3ee88cdac7ee0b70d3913cf9fc1dd07d3a5eb1ecdfe4238d72354394b321da65"
   }
 ]

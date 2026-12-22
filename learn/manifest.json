@@ -667,7 +667,7 @@
     {
       "slug": "sue-de-coq",
       "title": "Sue de Coq: two pairs across a line and a box",
-      "description": "Compare every choice in one cell and see how two pairs reserve notes across a line and a box.",
+      "description": "See why two shared cells take one number from each pair, using two failed copied-board tests and the App\u2019s own warnings.",
       "published": "2026-12-20",
       "examples": [
         {

@@ -23,7 +23,8 @@ def derive(e,*,base,sue):
   b._require(type(raw)is list and len(raw)==2,'Only the two named shared-cell fills are allowed');branch=[b._choice(q)for q in raw];b._require([i for i,d in branch]==shared and {d for i,d in branch}==set(p[name+'Digits']),'Fill both numbers of this pair in the two shared cells');state=g.copy()
   for k,(i,d)in enumerate(branch):
    b._require(sue._wheel_ok(i,d),'No five or offscreen guess');current=b._candidates(state);b._require(d in current.get(i,()),'Both fills must be actual available choices');state[i]=d
-   if k==0:b._consistent(state,b._candidates(state))
+   if k==0:
+    b._consistent(state,b._candidates(state));b._require(warning_state(state,base=b)['valid'],'The first fill must remain valid; this copy demonstrates the completed bad pair')
   w=warning_state(state,base=b);empty=p[name+'Cell'];b._require(w['emptyCells']==[empty]and w['starvingConstraints']==[[0,empty//9,empty%9]],'The named outside cell must have no digit left, not a different unexplained starvation');outcomes.append({'kind':'empty-outside-cell','cell':empty,'warnings':w})
  b._require(all(sue._wheel_ok(i,d)for i,d in targets),'Do not strike five or offscreen notes');return targets,frames,labels,outcomes
 

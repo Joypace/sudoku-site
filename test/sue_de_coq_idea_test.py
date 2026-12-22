@@ -48,6 +48,12 @@ class SueIdea(unittest.TestCase):
   with self.assertRaises(ValueError):self.check(e)
   e=copy.deepcopy(self.cases()[0]['example']);e['branches'][0][0][1]=5
   with self.assertRaises(ValueError):self.check(e)
+ def test_the_actual_svg_owner_always_checks_simpler_techniques(self):
+  from unittest.mock import patch
+  e=json.loads((ROOT/'learn/sue-de-coq/examples.json').read_bytes())[0]
+  with patch.object(v._expert_prior,'require_suitable',side_effect=ValueError('OWNING-SIMPLER-GUARD'))as guard:
+   with self.assertRaisesRegex(ValueError,'OWNING-SIMPLER-GUARD'):v.check_svg(ROOT/'learn/sue-de-coq/example-1.svg',ROOT/'learn/sue-de-coq/example-1.json',e)
+   guard.assert_called_once()
  def test_additional_clash_is_exactly_declared_not_silently_ignored(self):
   c=self.cases()[2];w=c['example']['branchOutcomes'][1]['warnings'];self.assertEqual(w['crowdedConstraints'],[[0,1,0]]);self.assertEqual(w['emptyCells'],[14]);e=copy.deepcopy(c['example']);e['branchOutcomes'][1]['warnings']['crowded']=0;e['branchOutcomes'][1]['warnings']['crowdedConstraints']=[]
   with self.assertRaises(ValueError):self.check(e)

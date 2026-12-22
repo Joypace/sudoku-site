@@ -1,5 +1,4 @@
-"""Basic Sue de Coq counting and actual-single copies; native qualification is separate."""
-import re
+"""Sue de Coq counting and pair refutations; ordinary copy helper for chain lessons."""
 from copy import deepcopy
 from itertools import combinations
 
@@ -37,17 +36,25 @@ def enumerate_patterns(cs,*,base):
 
 def _wheel_ok(i,d):return d!=5 and not(i%9==0 and d in(1,4,7))and not(i%9==8 and d in(3,6,9))
 
+_IDEA = None
+def _idea():
+ global _IDEA
+ if _IDEA is None:
+  import importlib.util
+  from pathlib import Path
+  spec=importlib.util.spec_from_file_location('_sue_de_coq_idea',Path(__file__).with_name('sue_de_coq_idea.py'))
+  _IDEA=importlib.util.module_from_spec(spec);spec.loader.exec_module(_IDEA)
+ return _IDEA
+
+def _roles():
+ from types import SimpleNamespace
+ return SimpleNamespace(derive=derive,_wheel_ok=_wheel_ok)
+
 def validate(e,*,base):
- b=base
- try:
-  b._require(type(e)is dict and e.get('slug','sue-de-coq')=='sue-de-coq','Wrong Sue de Coq namespace');text=e['grid'];b._require(type(text)is str and re.fullmatch('[0-9]{81}',text),'Exact starting grid required');grid=list(map(int,text));cs=b._candidates(grid);b._consistent(grid,cs);b._require(not b._forced(grid,cs),'Start at zero ordinary singles')
-  targets,frames,labels=derive(e['pattern'],cs,base=b);raw=[b._choice(q)for q in e['targets']];b._require(len(raw)==len(set(raw))and set(raw)==targets,'Keep all and only all Sue de Coq targets');b._appearance(e['frames'],frames,4,'Sue de Coq frames');b._appearance(e['labels'],labels,3,'Sue de Coq labels')
-  cover=e['branchCoverage'];b._require(cover.get('kind')=='constraint-choice-set'and cover.get('constraint',{}).get('kind')=='cell','One complete in-pattern cell choice required');cell=cover['constraint']['cell'];b._require(cell in set(e['pattern']['intersection'])|{e['pattern']['lineCell'],e['pattern']['boxCell']},'The first choice must belong to the named Sue de Coq pattern');b._constraint_choice_branches(e,grid,cs,targets)
-  b._require(all(_wheel_ok(i,d)for i,d in targets|{b._choice(branch[0])for branch in e['branches']}),'Recording cannot guess/strike 5 or use forbidden edge wheels')
-  b._require(e['branchOutcomes']==[{'kind':'valid'}for _ in e['branches']],'Only actually valid forced-fill copies are admitted in this profile')
- except(KeyError,TypeError,IndexError,AttributeError)as ex:raise ValueError('Malformed Sue de Coq example')from ex
+ return _idea().validate(e,base=base,sue=_roles())
 
 def validate_story(data,e,*,common,base):
+ if e.get('slug')=='sue-de-coq':return _idea().validate_story(data,e,base=base,sue=_roles())
  checks=data.get('expected',{});notes=checks.get('notes');fills=checks.get('fills')
  base._require(type(notes)is list and all(type(q)is list and len(q)==4 and all(type(v)is int for v in q[:3])and type(q[3])is bool for q in notes),'Typed note coordinates and boolean flags required');base._require(type(fills)is list and all(type(q)is list and len(q)==3 and all(type(v)is int for v in q)for q in fills),'Typed original fill coordinates and digits required')
  grid=list(map(int,e['grid']));cs=base._candidates(grid);removed=set(map(tuple,e['targets']));expected_notes=[[i//9,i%9,d,(i,d)not in removed]for i in sorted(cs)for d in sorted(cs[i])];checks=data.get('expected',{})

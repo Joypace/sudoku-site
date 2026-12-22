@@ -234,8 +234,9 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='xy-wing':_lesson_suitability.require_xy_wing_suitable(example)
   if example.get('slug')=='unique-rectangle-type-6':_rectangle6.require_suitable(example,suitability=_lesson_suitability)
   if example.get('slug')=='hidden-rectangle':_lesson_suitability.require_rectangle_suitable(example,'Hidden Rectangle')
-  if example.get('slug')=='sue-de-coq':_expert_prior.require_suitable(example,unique_solution)
   if example.get('slug')in('x-chain','xy-chain','aic'):_expert_prior.require_suitable(example,unique_solution)
+
+ if example.get('slug')=='sue-de-coq':_expert_prior.require_suitable(example,unique_solution)
 
 def validate(root):
  directory=root/'learn'
