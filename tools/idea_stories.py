@@ -1,0 +1,135 @@
+"""Technique-first Multi-coloring and BUG+1 animations.
+
+The published scenario must equal what these builders derive from the proved case.
+"""
+import json,math,importlib.util
+from pathlib import Path
+
+def _sibling(name):
+ spec=importlib.util.spec_from_file_location('_idea_'+name,Path(__file__).with_name(name+'.py'))
+ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+multicoloring_idea=_sibling('multicoloring_idea');bug_pairing=_sibling('bug_pairing')
+
+def cell(index,**extra):return {'part':'cell','cell':[index//9,index%9],**extra}
+class Motion:
+ def __init__(self):self.now=500;self.frames=[];self.captions=[];self.focus=[]
+ def cue(self,text,target,duration=2000):
+  self.captions.append({'text':text,'start':self.now,'end':self.now+duration,'target':target});
+  # a group gets one box per cell, never one rectangle that swallows its neighbours
+  for one in([{'part':'cell','cell':q}for q in target['cells']]if target['part']=='cells'else[target]):self.focus.append({'start':self.now,'duration':duration,'shape':'rect','target':one,'from':6,'to':2})
+  self.now+=duration
+ def tap(self,target,count=1):
+  self.frames.extend([{'do':'hover','at':target,'time':self.now,'ms':350},{'do':'tap','at':target,'count':count,'time':self.now+500},{'do':'depart','time':self.now+1000,'ms':200},{'do':'hide','time':self.now+1200}]);self.now+=1350
+ def fill(self,index,digit):
+  r,c=divmod(digit-1,3);dx,dy=c-1,r-1
+  if digit==5:raise ValueError('Outer-digit wheel recipe required')
+  self.frames.extend([{'do':'hover','at':cell(index),'time':self.now,'ms':350},{'do':'down','at':cell(index),'time':self.now+500},{'do':'move','at':cell(index,offset=[1.2*dx,1.2*dy]),'time':self.now+580,'ms':450},{'do':'ready','digit':digit,'time':self.now+1100},{'do':'up','time':self.now+1800},{'do':'depart','time':self.now+2300,'ms':200},{'do':'hide','time':self.now+2500}]);self.now+=2700
+ def overlay(self,slot):
+  self.frames.extend([{'do':'hover','at':{'part':'slot','slot':slot},'time':self.now,'ms':400},{'do':'down','at':{'part':'slot','slot':slot},'time':self.now+550},{'do':'move','at':{'part':'slot','slot':1},'time':self.now+800,'ms':750},{'do':'up','time':self.now+1700},{'do':'depart','time':self.now+2100,'ms':200},{'do':'hide','time':self.now+2300}]);self.now+=2500
+ def strike(self,index,digit):
+  r,c=divmod(digit-1,3);dx,dy=c-1,r-1;scale=1.617/(math.sqrt(2) if dx and dy else 1)
+  self.frames.extend([{'do':'hover','at':cell(index),'time':self.now,'ms':350},{'do':'down','at':cell(index),'time':self.now+500,'inputDelay':440},{'do':'move','at':cell(index,offset=[scale*dx,scale*dy]),'time':self.now+540,'ms':600},{'do':'up','time':self.now+1190},{'do':'depart','time':self.now+1700,'ms':200},{'do':'hide','time':self.now+1900}]);self.now+=2100
+
+name=lambda i:f'row {i//9+1}, column {i%9+1}'
+short=lambda i:f'row {i//9+1} column {i%9+1}'
+group=lambda qs:{'part':'cells','cells':[[i//9,i%9]for i in sorted(qs)]}
+BOARD={'part':'board'}
+def slot(n):return {'part':'slot','slot':n}
+def join(qs):
+ s=[name(i)for i in qs];return s[0]if len(s)==1 else '; '.join(s[:-1])+' and '+s[-1]
+def pack(title,grid,m,expected,reveal=None):
+ pres={'duration':m.now+400,'captions':m.captions,'focus':m.focus,'bubbleSize':{'maxWidth':240,'minHeight':38}}
+ if reveal:
+  frames,labels=reveal;pres['choiceReveal']={'start':500,'frames':frames,'labels':labels}
+  expected={**expected,'revealFrameCount':len(frames),'revealLabelCount':len(labels)}
+ if pres['duration']>80000:pres['captureFrameMs']=80
+ return {'schema':1,'title':title,'grid':grid,'style':'chill','setup':[],'camera':{'targets':[{'part':'tray'},{'part':'board'},{'part':'panel-row'}],'padding':.04},'frames':m.frames,'presentation':pres,'expected':expected}
+
+def multi(e,n,*,b,prior):
+ p=e['pattern'];d=p['digit'];m=Motion();m.now=2900;a,z=e['touch'];A,B=p['components']
+ if e['preparation']:
+  m.cue('First, tidy the notes with easier steps.',BOARD,2400)
+  for w in e['preparation']:
+   qs=[i for i,x in w['eliminations']];digits=' and '.join(map(str,sorted({x for i,x in w['eliminations']})))
+   m.cue(f'Remove {digits} here.',group(qs),1100)
+   for i,x in w['eliminations']:m.strike(i,x)
+ for c,label,halves in((A,'Chain A',('A blue','A orange')),(B,'Chain B',('B purple','B green'))):
+  m.cue(f'{label}: cells linked by two-place {d}s.',group(c['cells']),2800)
+  for q,colour in zip(c['colors'],halves):m.cue(f'{colour}: this cell alone.'if len(q)==1 else f'{colour}: all of these are {d}, or none are.',group(q),2800)
+ m.cue(f'These two see each other. They cannot both be {d}.',group([a,z]),3200)
+ warnings=[]
+ for k,c in enumerate(e['ideaCopies']):
+  if k:m.tap(slot(1))
+  m.cue('Copy the puzzle.',slot(k+2),1200);m.tap(slot(k+2))
+  kind=c['assumption']['kind'];i,q=c['assumption']['choice']
+  if kind=='fill':m.cue(f'Suppose {short(i)} IS {d}.',cell(i),2400);m.fill(i,d)
+  else:m.cue(f'Now suppose {short(i)} is NOT {d}.',cell(i),2400);m.strike(i,d)
+  for link in c['links']:
+   j,q=link['choice'];other=next(x for x in link['edge']if x!=j)
+   m.cue(f'Its partner is out, so {short(j)} is {q}.',group([other,j]),2400);m.tap(cell(j),2)
+  if not c['outcome']['state']['valid']:
+   x,y=[q[0]for q in c['outcome']['witnesses'][0]['choices']]
+   m.cue(f'Now both {short(x)} and {short(y)} need {d}. They share a box. Impossible.',group([x,y]),4200);m.now+=900;warnings.append(m.now-200)
+  else:m.cue('See which notes this copy rules out.',group([i for i,x in e['targets']]),2600)
+ m.tap(slot(1))
+ for k in range(len(e['ideaCopies'])):m.overlay(k+2)
+ why='Both cases rule these out.'if p['rule']=='type1'else'That whole colour is impossible.'
+ m.cue(why,group([i for i,x in e['targets']]),2600)
+ for i,x in e['targets']:m.cue(f'Cross out {x} in {short(i)}.',cell(i),1400);m.strike(i,x)
+ m.cue('Keep the other notes.',BOARD,2600)
+ initial=multicoloring_idea.validate_preparation(e,b=b,prior=prior);natural=b._candidates(list(map(int,e['grid'])));removed=set(map(tuple,e['targets']))
+ notes=[[i//9,i%9,x,x in initial[i]and(i,x)not in removed]for i in sorted(natural)for x in sorted(natural[i])]
+ count=len(e['ideaCopies'])
+ expected={'initialStatus':'dilemma','boards':count+1,'overlays':[[k,0]for k in range(1,count+1)],'validSlots':[0]+[k for k,c in enumerate(e['ideaCopies'],1)if c['outcome']['state']['valid']],
+  'slotFills':[[k,i//9,i%9,x]for k,c in enumerate(e['ideaCopies'],1)for i,x in c['fills']],
+  'fills':[[i//9,i%9,0]for i in sorted({i for c in e['ideaCopies']for i,x in c['fills']})],'notes':notes,
+  'crowdedWarnings':[{'slot':k,'constraints':c['outcome']['state']['crowdedConstraints']}for k,c in enumerate(e['ideaCopies'],1)if not c['outcome']['state']['valid']]}
+ data=pack(f'Multi-coloring example {n}',e['grid'],m,expected,(e['frames'],e['labels']))
+ if warnings:data['presentation']['warningFrames']=warnings
+ return data
+
+def practice(e,*,b):
+ info=bug_pairing.illustration(e,base=b);cells=info['cells'];m=Motion();warnings=[]
+ m.cue('A practice board. It is a DIFFERENT puzzle with two answers.',BOARD,3600)
+ m.cue('Every empty cell has just two notes.',group(cells),3200)
+ for k,branch in enumerate(e['copies']):
+  if k:m.tap(slot(1))
+  m.cue('Copy the board.',slot(k+2),1200);m.tap(slot(k+2))
+  for s,(i,x) in enumerate(branch):
+   if s==0:m.cue(f'{"Try"if k==0 else"Now try the other note,"} {x} in {short(i)}.',cell(i),2200);m.fill(i,x)
+   else:
+    if s==1:m.cue('The rest follow.',group(cells),1800)
+    m.tap(cell(i),2)
+  m.cue('Full, with no rule broken. The app flags these four: they could swap.'if k==0 else'Also full. All four swapped. So two answers.',group(cells),3400);m.now+=900;warnings.append(m.now-200)
+ m.tap(slot(1))
+ expected={'initialStatus':'dilemma','boards':3,'overlays':[],'validSlots':[0],
+  'slotFills':[[k,i//9,i%9,x]for k,br in enumerate(e['copies'],1)for i,x in br],'fills':[[i//9,i%9,0]for i in cells],'notes':[],
+  'uniquenessWarnings':[{'slot':k,'cells':cells}for k in(1,2)]}
+ data=pack('BUG+1 practice board',e['grid'],m,expected);data['presentation']['warningFrames']=warnings;return data
+
+def real(e,n,*,b):
+ p=e['pattern'];odd,d=p['cell'],p['digit'];g=list(map(int,e['grid']));cs=b._candidates(g);m=Motion();m.now=2900
+ others=sorted(cs[odd]-{d})
+ m.cue('Every empty cell has two notes, except this one.',cell(odd),3200)
+ for unit,label in((range(odd//9*9,odd//9*9+9),'row'),(range(odd%9,81,9),'column'),([(odd//27*3+r)*9+odd%9//3*3+c for r in range(3)for c in range(3)],'box')):
+  live=[i for i in unit if d in cs.get(i,())];assert len(live)==3
+  m.cue(f'{d} fits three places in this {label}. The other digits fit two.',group(live),3200)
+ m.cue(f'Without this {d}, the notes would pair up and give two answers.',cell(odd),3800)
+ m.cue('Copy the puzzle.',slot(2),1200);m.tap(slot(2))
+ m.cue(f'So put {d} in {short(odd)}.',cell(odd),2200);m.fill(odd,d)
+ m.cue('No warning. The pairing is broken.',cell(odd),3000)
+ m.tap(slot(1));m.overlay(2)
+ for i,x in e['targets']:m.cue(f'Cross out {x} in {short(i)}.',cell(i),1500);m.strike(i,x)
+ m.cue(f'Only {d} is left there.',cell(odd),2600)
+ expected={'initialStatus':'dilemma','boards':2,'overlays':[[1,0]],'validSlots':[0,1],'slotFills':[[1,odd//9,odd%9,d]],
+  'fills':[[odd//9,odd%9,0]],'notes':[[odd//9,odd%9,x,x==d]for x in sorted(cs[odd])]}
+ return pack(f'BUG+1 example {n}',e['grid'],m,expected,(e['frames'],e['labels']))
+
+
+def validate_story(data,e,*,base,prior):
+ n=int(e['id'].rsplit('-',1)[1])
+ if e['slug']=='multi-coloring':expected=multi(e,n,b=base,prior=prior)
+ elif e.get('kind')=='different-puzzle-pure-bug-pairing-illustration':expected=practice(e,b=base)
+ else:expected=real(e,n-1,b=base)
+ canonical=lambda q:json.dumps(q,sort_keys=True,separators=(',',':'))
+ if canonical(data)!=canonical(expected):raise ValueError('Animation does not match the proved idea case')

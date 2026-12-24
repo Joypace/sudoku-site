@@ -7,7 +7,7 @@ import intermediate_proofs as b
 import validate_lessons as owner
 d=owner._expert_prior
 class EarlierRules(unittest.TestCase):
- def example(self,slug):return json.loads((SITE/'learn'/slug/'examples.json').read_bytes())[0]
+ def example(self,slug):return next(e for e in json.loads((SITE/'learn'/slug/'examples.json').read_bytes()) if 'targets' in e)
  def test_regular_and_sashimi_fish_match_existing_profiles_and_local_assignments(self):
   for slug in ['finned-x-wing','finned-swordfish','finned-jellyfish','sashimi-x-wing','sashimi-swordfish','sashimi-jellyfish']:
    e=self.example(slug);p=e['pattern'];cs=b._candidates(list(map(int,e['grid'])));found=[w for w in d.fish(cs)if w['technique']==slug and w['digits']==[p['digit']]and w['baseUnits']==sorted(p['bases'])and w['coverUnits']==sorted(p['covers'])and w['orientation']==p['orientation']];self.assertEqual(len(found),1,slug);w=found[0];self.assertEqual(set(map(tuple,w['eliminations'])),set(map(tuple,e['targets'])))

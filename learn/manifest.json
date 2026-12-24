@@ -514,7 +514,7 @@
     {
       "slug": "multi-coloring",
       "title": "Multi-Coloring: two connected groups, one shared conclusion",
-      "description": "Two separate chains of the same digit touch each other. Following both cases shows a cell that loses the digit whichever way the chains go.",
+      "description": "Join two chains of the same digit where they touch, and see which notes can never be true.",
       "published": "2026-11-28",
       "examples": [
         {
@@ -650,7 +650,7 @@
     {
       "slug": "bug-plus-one",
       "title": "BUG+1: the extra candidate breaks the two-choice trap",
-      "description": "Every empty cell has two notes except one cell with three. That cell must take the digit that would otherwise leave the puzzle with two answers.",
+      "description": "See why two notes everywhere would give two answers, so the one extra note must be used.",
       "published": "2026-11-27",
       "examples": [
         {
@@ -661,6 +661,9 @@
         },
         {
           "id": "example-3"
+        },
+        {
+          "id": "example-4"
         }
       ]
     },

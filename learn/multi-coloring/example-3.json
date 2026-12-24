@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "title": "Multi-Coloring example 3",
-  "grid": "638500002904086000100900000540091007810050429090800510005000701001020000409000208",
+  "title": "Multi-coloring example 3",
+  "grid": "017000083380740050050008007804090060960007010501003000100000000008910504005800201",
   "style": "chill",
   "setup": [],
   "camera": {
@@ -22,10 +22,1229 @@
     {
       "do": "hover",
       "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          2
+        ]
+      },
+      "time": 6400,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          2
+        ]
+      },
+      "time": 6900,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          2
+        ],
+        "offset": [
+          1.1433916651786473,
+          1.1433916651786473
+        ]
+      },
+      "time": 6940,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 7590
+    },
+    {
+      "do": "depart",
+      "time": 8100,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 8300
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ]
+      },
+      "time": 9600,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ]
+      },
+      "time": 10100,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ],
+        "offset": [
+          -1.1433916651786473,
+          1.1433916651786473
+        ]
+      },
+      "time": 10140,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 10790
+    },
+    {
+      "do": "depart",
+      "time": 11300,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 11500
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          1
+        ]
+      },
+      "time": 11700,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          1
+        ]
+      },
+      "time": 12200,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          1
+        ],
+        "offset": [
+          -1.1433916651786473,
+          1.1433916651786473
+        ]
+      },
+      "time": 12240,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 12890
+    },
+    {
+      "do": "depart",
+      "time": 13400,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 13600
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          1
+        ]
+      },
+      "time": 13800,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          1
+        ]
+      },
+      "time": 14300,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          1
+        ],
+        "offset": [
+          -1.1433916651786473,
+          1.1433916651786473
+        ]
+      },
+      "time": 14340,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 14990
+    },
+    {
+      "do": "depart",
+      "time": 15500,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 15700
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          2
+        ]
+      },
+      "time": 17000,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          2
+        ]
+      },
+      "time": 17500,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          2
+        ],
+        "offset": [
+          1.617,
+          0.0
+        ]
+      },
+      "time": 17540,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 18190
+    },
+    {
+      "do": "depart",
+      "time": 18700,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 18900
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          3
+        ]
+      },
+      "time": 19100,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          3
+        ]
+      },
+      "time": 19600,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          3
+        ],
+        "offset": [
+          1.617,
+          0.0
+        ]
+      },
+      "time": 19640,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 20290
+    },
+    {
+      "do": "depart",
+      "time": 20800,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 21000
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          4
+        ]
+      },
+      "time": 21200,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          4
+        ]
+      },
+      "time": 21700,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          4
+        ],
+        "offset": [
+          1.617,
+          0.0
+        ]
+      },
+      "time": 21740,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 22390
+    },
+    {
+      "do": "depart",
+      "time": 22900,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 23100
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          5
+        ]
+      },
+      "time": 23300,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          5
+        ]
+      },
+      "time": 23800,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          5
+        ],
+        "offset": [
+          1.617,
+          0.0
+        ]
+      },
+      "time": 23840,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 24490
+    },
+    {
+      "do": "depart",
+      "time": 25000,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 25200
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          1,
+          2
+        ]
+      },
+      "time": 26500,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          1,
+          2
+        ]
+      },
+      "time": 27000,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          1,
+          2
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 27040,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 27690
+    },
+    {
+      "do": "depart",
+      "time": 28200,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 28400
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          2
+        ]
+      },
+      "time": 28600,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          2
+        ]
+      },
+      "time": 29100,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          2
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 29140,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 29790
+    },
+    {
+      "do": "depart",
+      "time": 30300,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 30500
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "time": 31800,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "time": 32300,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          0,
+          0
+        ],
+        "offset": [
+          1.617,
+          0.0
+        ]
+      },
+      "time": 32340,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 32990
+    },
+    {
+      "do": "depart",
+      "time": 33500,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 33700
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "time": 33900,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "time": 34400,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          0
+        ],
+        "offset": [
+          1.617,
+          0.0
+        ]
+      },
+      "time": 34440,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 35090
+    },
+    {
+      "do": "depart",
+      "time": 35600,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 35800
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ]
+      },
+      "time": 37100,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ]
+      },
+      "time": 37600,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 37640,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 38290
+    },
+    {
+      "do": "depart",
+      "time": 38800,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 39000
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ]
+      },
+      "time": 39200,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ]
+      },
+      "time": 39700,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          6,
+          1
+        ],
+        "offset": [
+          1.1433916651786473,
+          -1.1433916651786473
+        ]
+      },
+      "time": 39740,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 40390
+    },
+    {
+      "do": "depart",
+      "time": 40900,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 41100
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          0
+        ]
+      },
+      "time": 41300,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          0
+        ]
+      },
+      "time": 41800,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          0
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 41840,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 42490
+    },
+    {
+      "do": "depart",
+      "time": 43000,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 43200
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          1
+        ]
+      },
+      "time": 43400,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          1
+        ]
+      },
+      "time": 43900,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          1
+        ],
+        "offset": [
+          1.1433916651786473,
+          -1.1433916651786473
+        ]
+      },
+      "time": 43940,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 44590
+    },
+    {
+      "do": "depart",
+      "time": 45100,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 45300
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          7
+        ]
+      },
+      "time": 46600,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          7
+        ]
+      },
+      "time": 47100,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          7
+        ],
+        "offset": [
+          1.1433916651786473,
+          1.1433916651786473
+        ]
+      },
+      "time": 47140,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 47790
+    },
+    {
+      "do": "depart",
+      "time": 48300,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 48500
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          5,
+          7
+        ]
+      },
+      "time": 48700,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          5,
+          7
+        ]
+      },
+      "time": 49200,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          5,
+          7
+        ],
+        "offset": [
+          -1.1433916651786473,
+          1.1433916651786473
+        ]
+      },
+      "time": 49240,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 49890
+    },
+    {
+      "do": "depart",
+      "time": 50400,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 50600
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          5,
+          7
+        ]
+      },
+      "time": 50800,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          5,
+          7
+        ]
+      },
+      "time": 51300,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          5,
+          7
+        ],
+        "offset": [
+          1.1433916651786473,
+          1.1433916651786473
+        ]
+      },
+      "time": 51340,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 51990
+    },
+    {
+      "do": "depart",
+      "time": 52500,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 52700
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          3
+        ]
+      },
+      "time": 54000,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          3
+        ]
+      },
+      "time": 54500,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          3
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 54540,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 55190
+    },
+    {
+      "do": "depart",
+      "time": 55700,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 55900
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          4
+        ]
+      },
+      "time": 56100,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          4
+        ]
+      },
+      "time": 56600,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          4
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 56640,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 57290
+    },
+    {
+      "do": "depart",
+      "time": 57800,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 58000
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          6
+        ]
+      },
+      "time": 58200,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          6
+        ]
+      },
+      "time": 58700,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          2,
+          6
+        ],
+        "offset": [
+          -1.617,
+          0.0
+        ]
+      },
+      "time": 58740,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 59390
+    },
+    {
+      "do": "depart",
+      "time": 59900,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 60100
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          1
+        ]
+      },
+      "time": 61400,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          1
+        ]
+      },
+      "time": 61900,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          3,
+          1
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 61940,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 62590
+    },
+    {
+      "do": "depart",
+      "time": 63100,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 63300
+    },
+    {
+      "do": "hover",
+      "at": {
         "part": "slot",
         "slot": 2
       },
-      "time": 4700,
+      "time": 84700,
       "ms": 350
     },
     {
@@ -35,27 +1254,27 @@
         "slot": 2
       },
       "count": 1,
-      "time": 5200
+      "time": 85200
     },
     {
       "do": "depart",
-      "time": 5700,
+      "time": 85700,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 5900
+      "time": 85900
     },
     {
       "do": "hover",
       "at": {
         "part": "cell",
         "cell": [
-          3,
-          2
+          5,
+          1
         ]
       },
-      "time": 7550,
+      "time": 88450,
       "ms": 350
     },
     {
@@ -63,233 +1282,56 @@
       "at": {
         "part": "cell",
         "cell": [
-          3,
-          2
+          5,
+          1
         ]
       },
-      "time": 8050
+      "time": 88950
     },
     {
       "do": "move",
       "at": {
         "part": "cell",
         "cell": [
-          3,
-          2
+          5,
+          1
         ],
         "offset": [
           0.0,
           -1.2
         ]
       },
-      "time": 8130,
+      "time": 89030,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 2,
-      "time": 8650
+      "time": 89550
     },
     {
       "do": "up",
-      "time": 9350
+      "time": 90250
     },
     {
       "do": "depart",
-      "time": 9850,
+      "time": 90750,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 10050
+      "time": 90950
     },
     {
       "do": "hover",
       "at": {
         "part": "cell",
         "cell": [
-          1,
-          3
-        ]
-      },
-      "time": 12250,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          1,
-          3
-        ]
-      },
-      "count": 2,
-      "time": 12750
-    },
-    {
-      "do": "depart",
-      "time": 13250,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 13450
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          2,
-          1
-        ]
-      },
-      "time": 15600,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          2,
-          1
-        ]
-      },
-      "count": 2,
-      "time": 16100
-    },
-    {
-      "do": "depart",
-      "time": 16600,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 16800
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "time": 16950,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "count": 1,
-      "time": 17450
-    },
-    {
-      "do": "depart",
-      "time": 17950,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 18150
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 3
-      },
-      "time": 19700,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "slot",
-        "slot": 3
-      },
-      "count": 1,
-      "time": 20200
-    },
-    {
-      "do": "depart",
-      "time": 20700,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 20900
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
+          6,
           2
         ]
       },
-      "time": 22550,
-      "ms": 350
-    },
-    {
-      "do": "down",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          2
-        ]
-      },
-      "time": 23050
-    },
-    {
-      "do": "move",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          2
-        ],
-        "offset": [
-          1.2,
-          -1.2
-        ]
-      },
-      "time": 23130,
-      "ms": 450
-    },
-    {
-      "do": "ready",
-      "digit": 3,
-      "time": 23650
-    },
-    {
-      "do": "up",
-      "time": 24350
-    },
-    {
-      "do": "depart",
-      "time": 24850,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 25050
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          3
-        ]
-      },
-      "time": 27250,
+      "time": 93550,
       "ms": 350
     },
     {
@@ -297,32 +1339,32 @@
       "at": {
         "part": "cell",
         "cell": [
-          3,
-          3
+          6,
+          2
         ]
       },
       "count": 2,
-      "time": 27750
+      "time": 94050
     },
     {
       "do": "depart",
-      "time": 28250,
+      "time": 94550,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 28450
+      "time": 94750
     },
     {
       "do": "hover",
       "at": {
         "part": "cell",
         "cell": [
-          2,
+          7,
           5
         ]
       },
-      "time": 30600,
+      "time": 97300,
       "ms": 350
     },
     {
@@ -330,87 +1372,21 @@
       "at": {
         "part": "cell",
         "cell": [
-          2,
+          7,
           5
         ]
       },
       "count": 2,
-      "time": 31100
+      "time": 97800
     },
     {
       "do": "depart",
-      "time": 31600,
+      "time": 98300,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 31800
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          1,
-          1
-        ]
-      },
-      "time": 33950,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          1,
-          1
-        ]
-      },
-      "count": 2,
-      "time": 34450
-    },
-    {
-      "do": "depart",
-      "time": 34950,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 35150
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          5,
-          2
-        ]
-      },
-      "time": 37300,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          5,
-          2
-        ]
-      },
-      "count": 2,
-      "time": 37800
-    },
-    {
-      "do": "depart",
-      "time": 38300,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 38500
+      "time": 98500
     },
     {
       "do": "hover",
@@ -418,7 +1394,7 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 38650,
+      "time": 103750,
       "ms": 350
     },
     {
@@ -428,259 +1404,16 @@
         "slot": 1
       },
       "count": 1,
-      "time": 39150
+      "time": 104250
     },
     {
       "do": "depart",
-      "time": 39650,
+      "time": 104750,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 39850
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "time": 41400,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "count": 1,
-      "time": 41900
-    },
-    {
-      "do": "depart",
-      "time": 42400,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 42600
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          2
-        ]
-      },
-      "time": 44250,
-      "ms": 350
-    },
-    {
-      "do": "down",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          2
-        ]
-      },
-      "time": 44750
-    },
-    {
-      "do": "move",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          2
-        ],
-        "offset": [
-          1.2,
-          0.0
-        ]
-      },
-      "time": 44830,
-      "ms": 450
-    },
-    {
-      "do": "ready",
-      "digit": 6,
-      "time": 45350
-    },
-    {
-      "do": "up",
-      "time": 46050
-    },
-    {
-      "do": "depart",
-      "time": 46550,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 46750
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          3
-        ]
-      },
-      "time": 48950,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          3,
-          3
-        ]
-      },
-      "count": 2,
-      "time": 49450
-    },
-    {
-      "do": "depart",
-      "time": 49950,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 50150
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          2,
-          5
-        ]
-      },
-      "time": 52300,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          2,
-          5
-        ]
-      },
-      "count": 2,
-      "time": 52800
-    },
-    {
-      "do": "depart",
-      "time": 53300,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 53500
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          1,
-          1
-        ]
-      },
-      "time": 55650,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          1,
-          1
-        ]
-      },
-      "count": 2,
-      "time": 56150
-    },
-    {
-      "do": "depart",
-      "time": 56650,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 56850
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          5,
-          2
-        ]
-      },
-      "time": 59000,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          5,
-          2
-        ]
-      },
-      "count": 2,
-      "time": 59500
-    },
-    {
-      "do": "depart",
-      "time": 60000,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 60200
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "time": 60350,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "count": 1,
-      "time": 60850
-    },
-    {
-      "do": "depart",
-      "time": 61350,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 61550
+      "time": 104950
     },
     {
       "do": "hover",
@@ -688,7 +1421,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 62900,
+      "time": 105100,
       "ms": 400
     },
     {
@@ -697,7 +1430,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 63450
+      "time": 105650
     },
     {
       "do": "move",
@@ -705,99 +1438,21 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 63700,
+      "time": 105900,
       "ms": 750
     },
     {
       "do": "up",
-      "time": 64600
+      "time": 106800
     },
     {
       "do": "depart",
-      "time": 65000,
+      "time": 107200,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 65200
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 3
-      },
-      "time": 66600,
-      "ms": 400
-    },
-    {
-      "do": "down",
-      "at": {
-        "part": "slot",
-        "slot": 3
-      },
-      "time": 67150
-    },
-    {
-      "do": "move",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "time": 67400,
-      "ms": 750
-    },
-    {
-      "do": "up",
-      "time": 68300
-    },
-    {
-      "do": "depart",
-      "time": 68700,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 68900
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "time": 70300,
-      "ms": 400
-    },
-    {
-      "do": "down",
-      "at": {
-        "part": "slot",
-        "slot": 4
-      },
-      "time": 70850
-    },
-    {
-      "do": "move",
-      "at": {
-        "part": "slot",
-        "slot": 1
-      },
-      "time": 71100,
-      "ms": 750
-    },
-    {
-      "do": "up",
-      "time": 72000
-    },
-    {
-      "do": "depart",
-      "time": 72400,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 72600
+      "time": 107400
     },
     {
       "do": "hover",
@@ -805,10 +1460,10 @@
         "part": "cell",
         "cell": [
           5,
-          0
+          1
         ]
       },
-      "time": 76800,
+      "time": 111600,
       "ms": 350
     },
     {
@@ -817,10 +1472,10 @@
         "part": "cell",
         "cell": [
           5,
-          0
+          1
         ]
       },
-      "time": 77300,
+      "time": 112100,
       "inputDelay": 440
     },
     {
@@ -829,28 +1484,28 @@
         "part": "cell",
         "cell": [
           5,
-          0
+          1
         ],
         "offset": [
           0.0,
           -1.617
         ]
       },
-      "time": 77340,
+      "time": 112140,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 77990
+      "time": 112790
     },
     {
       "do": "depart",
-      "time": 78500,
+      "time": 113300,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 78700
+      "time": 113500
     },
     {
       "do": "hover",
@@ -858,10 +1513,10 @@
         "part": "cell",
         "cell": [
           6,
-          1
+          2
         ]
       },
-      "time": 80100,
+      "time": 115100,
       "ms": 350
     },
     {
@@ -870,10 +1525,10 @@
         "part": "cell",
         "cell": [
           6,
-          1
+          2
         ]
       },
-      "time": 80600,
+      "time": 115600,
       "inputDelay": 440
     },
     {
@@ -882,338 +1537,603 @@
         "part": "cell",
         "cell": [
           6,
-          1
+          2
         ],
         "offset": [
           0.0,
           -1.617
         ]
       },
-      "time": 80640,
+      "time": 115640,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 81290
+      "time": 116290
     },
     {
       "do": "depart",
-      "time": 81800,
+      "time": 116800,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 82000
+      "time": 117000
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          5
+        ]
+      },
+      "time": 118600,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          5
+        ]
+      },
+      "time": 119100,
+      "inputDelay": 440
+    },
+    {
+      "do": "move",
+      "at": {
+        "part": "cell",
+        "cell": [
+          7,
+          5
+        ],
+        "offset": [
+          0.0,
+          -1.617
+        ]
+      },
+      "time": 119140,
+      "ms": 600
+    },
+    {
+      "do": "up",
+      "time": 119790
+    },
+    {
+      "do": "depart",
+      "time": 120300,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 120500
     }
   ],
   "presentation": {
-    "duration": 85600,
+    "duration": 123700,
     "captions": [
       {
-        "text": "Separate strong-link groups interact through peer conflicts.",
-        "start": 500,
-        "end": 3300,
+        "text": "First, tidy the notes with easier steps.",
+        "start": 2900,
+        "end": 5300,
         "target": {
-          "part": "cell",
-          "cell": [
-            6,
-            1
+          "part": "board"
+        }
+      },
+      {
+        "text": "Remove 9 here.",
+        "start": 5300,
+        "end": 6400,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              6,
+              2
+            ]
           ]
         }
       },
       {
-        "text": "Copy the original to try one possible choice.",
-        "start": 3300,
-        "end": 4700,
+        "text": "Remove 7 here.",
+        "start": 8500,
+        "end": 9600,
         "target": {
-          "part": "slot",
-          "slot": 2
-        }
-      },
-      {
-        "text": "Try 2 at r4c3.",
-        "start": 6050,
-        "end": 7550,
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            2
+          "part": "cells",
+          "cells": [
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
           ]
         }
       },
       {
-        "text": "Now r2c4 must be 2.",
-        "start": 10250,
-        "end": 12250,
+        "text": "Remove 6 here.",
+        "start": 15900,
+        "end": 17000,
         "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            3
+          "part": "cells",
+          "cells": [
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ]
           ]
         }
       },
       {
-        "text": "Now r3c2 must be 2.",
-        "start": 13600,
-        "end": 15600,
+        "text": "Remove 2 here.",
+        "start": 25400,
+        "end": 26500,
         "target": {
-          "part": "cell",
-          "cell": [
-            2,
-            1
+          "part": "cells",
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
           ]
         }
       },
       {
-        "text": "Copy the original to try one possible choice.",
-        "start": 18300,
-        "end": 19700,
+        "text": "Remove 6 here.",
+        "start": 30700,
+        "end": 31800,
         "target": {
-          "part": "slot",
-          "slot": 3
-        }
-      },
-      {
-        "text": "Try 3 at r4c3.",
-        "start": 21050,
-        "end": 22550,
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            2
+          "part": "cells",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
           ]
         }
       },
       {
-        "text": "Now r4c4 must be 2.",
-        "start": 25250,
-        "end": 27250,
+        "text": "Remove 2 and 3 here.",
+        "start": 36000,
+        "end": 37100,
         "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            3
+          "part": "cells",
+          "cells": [
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1
+            ]
           ]
         }
       },
       {
-        "text": "Now r3c6 must be 2.",
-        "start": 28600,
-        "end": 30600,
+        "text": "Remove 7 and 9 here.",
+        "start": 45500,
+        "end": 46600,
         "target": {
-          "part": "cell",
-          "cell": [
-            2,
-            5
+          "part": "cells",
+          "cells": [
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              7
+            ]
           ]
         }
       },
       {
-        "text": "Now r2c2 must be 2.",
-        "start": 31950,
-        "end": 33950,
+        "text": "Remove 2 and 4 here.",
+        "start": 52900,
+        "end": 54000,
         "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            1
+          "part": "cells",
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ]
           ]
         }
       },
       {
-        "text": "Now r6c3 must be 2.",
-        "start": 35300,
-        "end": 37300,
+        "text": "Remove 2 here.",
+        "start": 60300,
+        "end": 61400,
         "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            2
+          "part": "cells",
+          "cells": [
+            [
+              3,
+              1
+            ]
           ]
         }
       },
       {
-        "text": "Copy the original to try one possible choice.",
-        "start": 40000,
-        "end": 41400,
+        "text": "Chain A: cells linked by two-place 2s.",
+        "start": 63500,
+        "end": 66300,
         "target": {
-          "part": "slot",
-          "slot": 4
-        }
-      },
-      {
-        "text": "Try 6 at r4c3.",
-        "start": 42750,
-        "end": 44250,
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            2
+          "part": "cells",
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              5
+            ]
           ]
         }
       },
       {
-        "text": "Now r4c4 must be 2.",
-        "start": 46950,
-        "end": 48950,
+        "text": "A blue: all of these are 2, or none are.",
+        "start": 66300,
+        "end": 69100,
         "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            3
+          "part": "cells",
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              7,
+              1
+            ]
           ]
         }
       },
       {
-        "text": "Now r3c6 must be 2.",
-        "start": 50300,
-        "end": 52300,
-        "target": {
-          "part": "cell",
-          "cell": [
-            2,
-            5
-          ]
-        }
-      },
-      {
-        "text": "Now r2c2 must be 2.",
-        "start": 53650,
-        "end": 55650,
-        "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            1
-          ]
-        }
-      },
-      {
-        "text": "Now r6c3 must be 2.",
-        "start": 57000,
-        "end": 59000,
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            2
-          ]
-        }
-      },
-      {
-        "text": "Overlay this try on the original.",
-        "start": 61700,
-        "end": 62900,
-        "target": {
-          "part": "slot",
-          "slot": 2
-        }
-      },
-      {
-        "text": "Overlay this try on the original.",
-        "start": 65400,
-        "end": 66600,
-        "target": {
-          "part": "slot",
-          "slot": 3
-        }
-      },
-      {
-        "text": "Overlay this try on the original.",
+        "text": "A orange: all of these are 2, or none are.",
         "start": 69100,
-        "end": 70300,
-        "target": {
-          "part": "slot",
-          "slot": 4
-        }
-      },
-      {
-        "text": "Every possible choice excludes these same notes.",
-        "start": 72800,
-        "end": 75600,
+        "end": 71900,
         "target": {
           "part": "cells",
           "cells": [
             [
               5,
-              0
+              1
             ],
             [
               6,
-              1
+              2
+            ],
+            [
+              7,
+              5
             ]
           ]
         }
       },
       {
-        "text": "Remove 2 at r6c1.",
-        "start": 75600,
-        "end": 76800,
+        "text": "Chain B: cells linked by two-place 2s.",
+        "start": 71900,
+        "end": 74700,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "text": "B purple: all of these are 2, or none are.",
+        "start": 74700,
+        "end": 77500,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "text": "B green: all of these are 2, or none are.",
+        "start": 77500,
+        "end": 80300,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "text": "These two see each other. They cannot both be 2.",
+        "start": 80300,
+        "end": 83500,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Copy the puzzle.",
+        "start": 83500,
+        "end": 84700,
+        "target": {
+          "part": "slot",
+          "slot": 2
+        }
+      },
+      {
+        "text": "Suppose row 6 column 2 IS 2.",
+        "start": 86050,
+        "end": 88450,
         "target": {
           "part": "cell",
           "cell": [
             5,
-            0
-          ],
-          "note": 2
-        }
-      },
-      {
-        "text": "Remove 2 at r7c2.",
-        "start": 78900,
-        "end": 80100,
-        "target": {
-          "part": "cell",
-          "cell": [
-            6,
             1
-          ],
-          "note": 2
+          ]
         }
       },
       {
-        "text": "Keep only the eliminations shared by every trial.",
-        "start": 82200,
-        "end": 85200,
+        "text": "Its partner is out, so row 7 column 3 is 2.",
+        "start": 91150,
+        "end": 93550,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              4,
+              2
+            ],
+            [
+              6,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Its partner is out, so row 8 column 6 is 2.",
+        "start": 94900,
+        "end": 97300,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Now both row 2 column 9 and row 3 column 8 need 2. They share a box. Impossible.",
+        "start": 98650,
+        "end": 102850,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "text": "That whole colour is impossible.",
+        "start": 107600,
+        "end": 110200,
         "target": {
           "part": "cells",
           "cells": [
             [
               5,
-              0
+              1
             ],
             [
               6,
-              1
+              2
+            ],
+            [
+              7,
+              5
             ]
           ]
+        }
+      },
+      {
+        "text": "Cross out 2 in row 6 column 2.",
+        "start": 110200,
+        "end": 111600,
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        }
+      },
+      {
+        "text": "Cross out 2 in row 7 column 3.",
+        "start": 113700,
+        "end": 115100,
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        }
+      },
+      {
+        "text": "Cross out 2 in row 8 column 6.",
+        "start": 117200,
+        "end": 118600,
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "text": "Keep the other notes.",
+        "start": 120700,
+        "end": 123300,
+        "target": {
+          "part": "board"
         }
       }
     ],
     "focus": [
       {
-        "start": 3300,
-        "duration": 1400,
+        "start": 2900,
+        "duration": 2400,
         "shape": "rect",
         "target": {
-          "part": "slot",
-          "slot": 2
+          "part": "board"
         },
         "from": 6,
         "to": 2
       },
       {
-        "start": 6050,
-        "duration": 1500,
+        "start": 5300,
+        "duration": 1100,
         "shape": "rect",
         "target": {
           "part": "cell",
           "cell": [
-            3,
+            6,
             2
           ]
         },
@@ -1221,323 +2141,893 @@
         "to": 2
       },
       {
-        "start": 10250,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            3
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 13600,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            2,
-            1
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 18300,
-        "duration": 1400,
-        "shape": "rect",
-        "target": {
-          "part": "slot",
-          "slot": 3
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 21050,
-        "duration": 1500,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            2
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 25250,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            3
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 28600,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            2,
-            5
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 31950,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            1
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 35300,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            2
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 40000,
-        "duration": 1400,
-        "shape": "rect",
-        "target": {
-          "part": "slot",
-          "slot": 4
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 42750,
-        "duration": 1500,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            2
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 46950,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            3
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 50300,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            2,
-            5
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 53650,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            1
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 57000,
-        "duration": 2000,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            2
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 61700,
-        "duration": 1200,
-        "shape": "rect",
-        "target": {
-          "part": "slot",
-          "slot": 2
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 65400,
-        "duration": 1200,
-        "shape": "rect",
-        "target": {
-          "part": "slot",
-          "slot": 3
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 69100,
-        "duration": 1200,
-        "shape": "rect",
-        "target": {
-          "part": "slot",
-          "slot": 4
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 72800,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cells",
-          "cells": [
-            [
-              5,
-              0
-            ],
-            [
-              6,
-              1
-            ]
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 75600,
-        "duration": 1200,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            0
-          ],
-          "note": 2
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 78900,
-        "duration": 1200,
+        "start": 8500,
+        "duration": 1100,
         "shape": "rect",
         "target": {
           "part": "cell",
           "cell": [
             6,
             1
-          ],
-          "note": 2
+          ]
         },
         "from": 6,
         "to": 2
       },
       {
-        "start": 82200,
-        "duration": 3000,
+        "start": 8500,
+        "duration": 1100,
         "shape": "rect",
         "target": {
-          "part": "cells",
-          "cells": [
-            [
-              5,
-              0
-            ],
-            [
-              6,
-              1
-            ]
+          "part": "cell",
+          "cell": [
+            7,
+            1
           ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 8500,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            8,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 15900,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 15900,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            3
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 15900,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 15900,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 25400,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 25400,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 30700,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 30700,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 36000,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 36000,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 36000,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 36000,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            8,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 45500,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 45500,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 45500,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 52900,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            3
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 52900,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 52900,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            6
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 60300,
+        "duration": 1100,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 63500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 63500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 63500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 63500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 63500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 66300,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 66300,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 69100,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 69100,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 69100,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 71900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 71900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 71900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 71900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 71900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 71900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 74700,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 74700,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 74700,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 77500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 77500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 77500,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 80300,
+        "duration": 3200,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 80300,
+        "duration": 3200,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 83500,
+        "duration": 1200,
+        "shape": "rect",
+        "target": {
+          "part": "slot",
+          "slot": 2
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 86050,
+        "duration": 2400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 91150,
+        "duration": 2400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 91150,
+        "duration": 2400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 94900,
+        "duration": 2400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 94900,
+        "duration": 2400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 98650,
+        "duration": 4200,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 98650,
+        "duration": 4200,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            2,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 107600,
+        "duration": 2600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 107600,
+        "duration": 2600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 107600,
+        "duration": 2600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 110200,
+        "duration": 1400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 113700,
+        "duration": 1400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 117200,
+        "duration": 1400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 120700,
+        "duration": 2600,
+        "shape": "rect",
+        "target": {
+          "part": "board"
         },
         "from": 6,
         "to": 2
       }
     ],
+    "bubbleSize": {
+      "maxWidth": 240,
+      "minHeight": 38
+    },
     "choiceReveal": {
       "start": 500,
       "frames": [
         [
           0,
           0,
-          9,
-          1
-        ],
-        [
-          0,
-          3,
           3,
           3
         ],
         [
           0,
-          3,
+          0,
           9,
           1
         ],
         [
           0,
-          5,
+          1,
+          9,
+          1
+        ],
+        [
+          0,
+          2,
+          9,
+          1
+        ],
+        [
+          0,
+          6,
+          3,
+          3
+        ],
+        [
+          0,
+          7,
           9,
           1
         ],
@@ -1548,239 +3038,1081 @@
           9
         ],
         [
-          3,
+          2,
           0,
           1,
           9
         ],
         [
           3,
-          3,
+          0,
           3,
           3
         ],
         [
           6,
           0,
-          1,
-          9
-        ],
-        [
-          6,
-          0,
           3,
           3
+        ],
+        [
+          7,
+          0,
+          1,
+          9
         ]
       ],
       "labels": [
         [
-          1,
-          1,
-          2
-        ],
-        [
-          1,
-          3,
-          2
-        ],
-        [
-          2,
-          5,
-          2
-        ],
-        [
-          3,
-          2,
-          2
-        ],
-        [
-          3,
-          3,
-          2
-        ],
-        [
-          5,
+          0,
           0,
           2
         ],
         [
-          5,
+          1,
           5,
           2
         ],
         [
-          6,
+          1,
+          8,
+          2
+        ],
+        [
+          2,
           0,
           2
         ],
         [
-          6,
+          2,
+          7,
+          2
+        ],
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          5,
           1,
+          2
+        ],
+        [
+          5,
+          7,
+          2
+        ],
+        [
+          6,
+          2,
+          2
+        ],
+        [
+          7,
+          1,
+          2
+        ],
+        [
+          7,
+          5,
           2
         ]
       ]
     },
-    "bubbleSize": {
-      "maxWidth": 240,
-      "minHeight": 38
-    },
-    "captureFrameMs": 80
+    "captureFrameMs": 80,
+    "warningFrames": [
+      103550
+    ]
   },
   "expected": {
     "initialStatus": "dilemma",
-    "boards": 4,
+    "boards": 2,
     "overlays": [
       [
         1,
         0
-      ],
-      [
-        2,
-        0
-      ],
-      [
-        3,
-        0
       ]
     ],
     "validSlots": [
-      0,
-      1,
-      2,
-      3
+      0
     ],
     "slotFills": [
       [
         1,
-        3,
-        2,
-        2
-      ],
-      [
-        1,
-        1,
-        3,
-        2
-      ],
-      [
-        1,
-        2,
-        1,
-        2
-      ],
-      [
-        2,
-        3,
-        2,
-        3
-      ],
-      [
-        2,
-        3,
-        3,
-        2
-      ],
-      [
-        2,
-        2,
         5,
-        2
-      ],
-      [
-        2,
-        1,
         1,
         2
       ],
       [
+        1,
+        6,
         2,
+        2
+      ],
+      [
+        1,
+        7,
         5,
-        2,
-        2
-      ],
-      [
-        3,
-        3,
-        2,
-        6
-      ],
-      [
-        3,
-        3,
-        3,
-        2
-      ],
-      [
-        3,
-        2,
-        5,
-        2
-      ],
-      [
-        3,
-        1,
-        1,
-        2
-      ],
-      [
-        3,
-        5,
-        2,
         2
       ]
     ],
     "fills": [
       [
-        1,
-        1,
-        0
-      ],
-      [
-        1,
-        3,
-        0
-      ],
-      [
-        2,
-        1,
-        0
-      ],
-      [
-        2,
         5,
+        1,
         0
       ],
       [
-        3,
+        6,
         2,
         0
       ],
       [
-        3,
-        3,
-        0
-      ],
-      [
+        7,
         5,
-        2,
         0
       ]
     ],
     "notes": [
       [
-        5,
+        0,
         0,
         2,
+        true
+      ],
+      [
+        0,
+        0,
+        4,
+        true
+      ],
+      [
+        0,
+        0,
+        6,
         false
+      ],
+      [
+        0,
+        3,
+        2,
+        true
+      ],
+      [
+        0,
+        3,
+        5,
+        true
+      ],
+      [
+        0,
+        3,
+        6,
+        true
+      ],
+      [
+        0,
+        4,
+        2,
+        true
+      ],
+      [
+        0,
+        4,
+        5,
+        true
+      ],
+      [
+        0,
+        4,
+        6,
+        true
+      ],
+      [
+        0,
+        5,
+        2,
+        true
+      ],
+      [
+        0,
+        5,
+        5,
+        true
+      ],
+      [
+        0,
+        5,
+        6,
+        true
+      ],
+      [
+        0,
+        5,
+        9,
+        true
+      ],
+      [
+        0,
+        6,
+        4,
+        true
+      ],
+      [
+        0,
+        6,
+        6,
+        true
+      ],
+      [
+        0,
+        6,
+        9,
+        true
+      ],
+      [
+        1,
+        2,
+        2,
+        false
+      ],
+      [
+        1,
+        2,
+        6,
+        true
+      ],
+      [
+        1,
+        2,
+        9,
+        true
+      ],
+      [
+        1,
+        5,
+        1,
+        true
+      ],
+      [
+        1,
+        5,
+        2,
+        true
+      ],
+      [
+        1,
+        5,
+        6,
+        true
+      ],
+      [
+        1,
+        5,
+        9,
+        true
+      ],
+      [
+        1,
+        6,
+        1,
+        true
+      ],
+      [
+        1,
+        6,
+        6,
+        true
+      ],
+      [
+        1,
+        6,
+        9,
+        true
+      ],
+      [
+        1,
+        8,
+        2,
+        true
+      ],
+      [
+        1,
+        8,
+        6,
+        true
+      ],
+      [
+        1,
+        8,
+        9,
+        true
+      ],
+      [
+        2,
+        0,
+        2,
+        true
+      ],
+      [
+        2,
+        0,
+        4,
+        true
+      ],
+      [
+        2,
+        0,
+        6,
+        false
+      ],
+      [
+        2,
+        2,
+        2,
+        false
+      ],
+      [
+        2,
+        2,
+        6,
+        true
+      ],
+      [
+        2,
+        2,
+        9,
+        true
+      ],
+      [
+        2,
+        3,
+        1,
+        true
+      ],
+      [
+        2,
+        3,
+        2,
+        false
+      ],
+      [
+        2,
+        3,
+        3,
+        true
+      ],
+      [
+        2,
+        3,
+        6,
+        true
+      ],
+      [
+        2,
+        4,
+        2,
+        false
+      ],
+      [
+        2,
+        4,
+        3,
+        true
+      ],
+      [
+        2,
+        4,
+        6,
+        true
+      ],
+      [
+        2,
+        6,
+        1,
+        true
+      ],
+      [
+        2,
+        6,
+        4,
+        false
+      ],
+      [
+        2,
+        6,
+        6,
+        true
+      ],
+      [
+        2,
+        6,
+        9,
+        true
+      ],
+      [
+        2,
+        7,
+        2,
+        true
+      ],
+      [
+        2,
+        7,
+        4,
+        true
+      ],
+      [
+        2,
+        7,
+        9,
+        false
+      ],
+      [
+        3,
+        1,
+        2,
+        false
+      ],
+      [
+        3,
+        1,
+        3,
+        true
+      ],
+      [
+        3,
+        1,
+        7,
+        true
+      ],
+      [
+        3,
+        3,
+        1,
+        true
+      ],
+      [
+        3,
+        3,
+        2,
+        true
+      ],
+      [
+        3,
+        3,
+        5,
+        true
+      ],
+      [
+        3,
+        5,
+        1,
+        true
+      ],
+      [
+        3,
+        5,
+        2,
+        true
+      ],
+      [
+        3,
+        5,
+        5,
+        true
+      ],
+      [
+        3,
+        6,
+        3,
+        true
+      ],
+      [
+        3,
+        6,
+        7,
+        true
+      ],
+      [
+        3,
+        8,
+        2,
+        true
+      ],
+      [
+        3,
+        8,
+        5,
+        true
+      ],
+      [
+        4,
+        2,
+        2,
+        true
+      ],
+      [
+        4,
+        2,
+        3,
+        true
+      ],
+      [
+        4,
+        3,
+        2,
+        true
+      ],
+      [
+        4,
+        3,
+        4,
+        true
+      ],
+      [
+        4,
+        3,
+        5,
+        true
+      ],
+      [
+        4,
+        4,
+        2,
+        true
+      ],
+      [
+        4,
+        4,
+        5,
+        true
+      ],
+      [
+        4,
+        4,
+        8,
+        true
+      ],
+      [
+        4,
+        6,
+        3,
+        true
+      ],
+      [
+        4,
+        6,
+        4,
+        true
+      ],
+      [
+        4,
+        6,
+        8,
+        true
+      ],
+      [
+        4,
+        8,
+        2,
+        true
+      ],
+      [
+        4,
+        8,
+        5,
+        true
+      ],
+      [
+        4,
+        8,
+        8,
+        true
+      ],
+      [
+        5,
+        1,
+        2,
+        false
+      ],
+      [
+        5,
+        1,
+        7,
+        true
+      ],
+      [
+        5,
+        3,
+        2,
+        true
+      ],
+      [
+        5,
+        3,
+        4,
+        true
+      ],
+      [
+        5,
+        3,
+        6,
+        true
+      ],
+      [
+        5,
+        4,
+        2,
+        true
+      ],
+      [
+        5,
+        4,
+        6,
+        true
+      ],
+      [
+        5,
+        4,
+        8,
+        true
+      ],
+      [
+        5,
+        6,
+        4,
+        true
+      ],
+      [
+        5,
+        6,
+        7,
+        true
+      ],
+      [
+        5,
+        6,
+        8,
+        true
+      ],
+      [
+        5,
+        6,
+        9,
+        true
+      ],
+      [
+        5,
+        7,
+        2,
+        true
+      ],
+      [
+        5,
+        7,
+        4,
+        true
+      ],
+      [
+        5,
+        7,
+        7,
+        false
+      ],
+      [
+        5,
+        7,
+        9,
+        false
+      ],
+      [
+        5,
+        8,
+        2,
+        true
+      ],
+      [
+        5,
+        8,
+        8,
+        true
+      ],
+      [
+        5,
+        8,
+        9,
+        true
       ],
       [
         6,
         1,
         2,
         false
+      ],
+      [
+        6,
+        1,
+        3,
+        false
+      ],
+      [
+        6,
+        1,
+        4,
+        true
+      ],
+      [
+        6,
+        1,
+        7,
+        false
+      ],
+      [
+        6,
+        1,
+        9,
+        true
+      ],
+      [
+        6,
+        2,
+        2,
+        false
+      ],
+      [
+        6,
+        2,
+        3,
+        true
+      ],
+      [
+        6,
+        2,
+        6,
+        false
+      ],
+      [
+        6,
+        2,
+        9,
+        false
+      ],
+      [
+        6,
+        3,
+        2,
+        true
+      ],
+      [
+        6,
+        3,
+        3,
+        true
+      ],
+      [
+        6,
+        3,
+        4,
+        true
+      ],
+      [
+        6,
+        3,
+        5,
+        true
+      ],
+      [
+        6,
+        3,
+        6,
+        false
+      ],
+      [
+        6,
+        4,
+        2,
+        true
+      ],
+      [
+        6,
+        4,
+        3,
+        true
+      ],
+      [
+        6,
+        4,
+        5,
+        true
+      ],
+      [
+        6,
+        4,
+        6,
+        false
+      ],
+      [
+        6,
+        4,
+        7,
+        true
+      ],
+      [
+        6,
+        5,
+        2,
+        true
+      ],
+      [
+        6,
+        5,
+        4,
+        true
+      ],
+      [
+        6,
+        5,
+        5,
+        true
+      ],
+      [
+        6,
+        5,
+        6,
+        false
+      ],
+      [
+        6,
+        6,
+        3,
+        true
+      ],
+      [
+        6,
+        6,
+        6,
+        true
+      ],
+      [
+        6,
+        6,
+        7,
+        true
+      ],
+      [
+        6,
+        6,
+        8,
+        true
+      ],
+      [
+        6,
+        6,
+        9,
+        true
+      ],
+      [
+        6,
+        7,
+        3,
+        true
+      ],
+      [
+        6,
+        7,
+        7,
+        true
+      ],
+      [
+        6,
+        7,
+        9,
+        true
+      ],
+      [
+        6,
+        8,
+        6,
+        true
+      ],
+      [
+        6,
+        8,
+        8,
+        true
+      ],
+      [
+        6,
+        8,
+        9,
+        true
+      ],
+      [
+        7,
+        0,
+        2,
+        false
+      ],
+      [
+        7,
+        0,
+        6,
+        true
+      ],
+      [
+        7,
+        0,
+        7,
+        true
+      ],
+      [
+        7,
+        1,
+        2,
+        true
+      ],
+      [
+        7,
+        1,
+        3,
+        true
+      ],
+      [
+        7,
+        1,
+        7,
+        false
+      ],
+      [
+        7,
+        5,
+        2,
+        false
+      ],
+      [
+        7,
+        5,
+        6,
+        true
+      ],
+      [
+        7,
+        7,
+        3,
+        true
+      ],
+      [
+        7,
+        7,
+        7,
+        true
+      ],
+      [
+        8,
+        0,
+        4,
+        true
+      ],
+      [
+        8,
+        0,
+        6,
+        true
+      ],
+      [
+        8,
+        0,
+        7,
+        true
+      ],
+      [
+        8,
+        1,
+        3,
+        false
+      ],
+      [
+        8,
+        1,
+        4,
+        true
+      ],
+      [
+        8,
+        1,
+        7,
+        false
+      ],
+      [
+        8,
+        1,
+        9,
+        true
+      ],
+      [
+        8,
+        4,
+        3,
+        true
+      ],
+      [
+        8,
+        4,
+        6,
+        true
+      ],
+      [
+        8,
+        4,
+        7,
+        true
+      ],
+      [
+        8,
+        5,
+        4,
+        true
+      ],
+      [
+        8,
+        5,
+        6,
+        true
+      ],
+      [
+        8,
+        7,
+        3,
+        true
+      ],
+      [
+        8,
+        7,
+        7,
+        true
+      ],
+      [
+        8,
+        7,
+        9,
+        true
       ]
     ],
-    "revealFrameCount": 9,
-    "revealLabelCount": 9
+    "crowdedWarnings": [
+      {
+        "slot": 1,
+        "constraints": [
+          [
+            3,
+            2,
+            1
+          ]
+        ]
+      }
+    ],
+    "revealFrameCount": 11,
+    "revealLabelCount": 11
   }
 }
