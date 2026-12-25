@@ -22,10 +22,40 @@
     {
       "do": "hover",
       "at": {
+        "part": "chip",
+        "digit": 2
+      },
+      "time": 2900,
+      "ms": 350
+    },
+    {
+      "do": "down",
+      "at": {
+        "part": "chip",
+        "digit": 2
+      },
+      "time": 3400
+    },
+    {
+      "do": "up",
+      "time": 39100
+    },
+    {
+      "do": "depart",
+      "time": 39300,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 39500
+    },
+    {
+      "do": "hover",
+      "at": {
         "part": "slot",
         "slot": 2
       },
-      "time": 24100,
+      "time": 41000,
       "ms": 350
     },
     {
@@ -35,16 +65,16 @@
         "slot": 2
       },
       "count": 1,
-      "time": 24600
+      "time": 41500
     },
     {
       "do": "depart",
-      "time": 25100,
+      "time": 42000,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 25300
+      "time": 42200
     },
     {
       "do": "hover",
@@ -55,7 +85,7 @@
           6
         ]
       },
-      "time": 27850,
+      "time": 44750,
       "ms": 350
     },
     {
@@ -67,7 +97,7 @@
           6
         ]
       },
-      "time": 28350
+      "time": 45250
     },
     {
       "do": "move",
@@ -82,26 +112,26 @@
           -1.2
         ]
       },
-      "time": 28430,
+      "time": 45330,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 2,
-      "time": 28950
+      "time": 45850
     },
     {
       "do": "up",
-      "time": 29650
+      "time": 46550
     },
     {
       "do": "depart",
-      "time": 30150,
+      "time": 47050,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 30350
+      "time": 47250
     },
     {
       "do": "hover",
@@ -112,7 +142,7 @@
           3
         ]
       },
-      "time": 32950,
+      "time": 49850,
       "ms": 350
     },
     {
@@ -125,16 +155,16 @@
         ]
       },
       "count": 2,
-      "time": 33450
+      "time": 50350
     },
     {
       "do": "depart",
-      "time": 33950,
+      "time": 50850,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 34150
+      "time": 51050
     },
     {
       "do": "hover",
@@ -145,7 +175,7 @@
           4
         ]
       },
-      "time": 36700,
+      "time": 53600,
       "ms": 350
     },
     {
@@ -158,16 +188,16 @@
         ]
       },
       "count": 2,
-      "time": 37200
+      "time": 54100
     },
     {
       "do": "depart",
-      "time": 37700,
+      "time": 54600,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 37900
+      "time": 54800
     },
     {
       "do": "hover",
@@ -178,7 +208,7 @@
           8
         ]
       },
-      "time": 40450,
+      "time": 57350,
       "ms": 350
     },
     {
@@ -191,16 +221,16 @@
         ]
       },
       "count": 2,
-      "time": 40950
+      "time": 57850
     },
     {
       "do": "depart",
-      "time": 41450,
+      "time": 58350,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 41650
+      "time": 58550
     },
     {
       "do": "hover",
@@ -208,7 +238,7 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 44400,
+      "time": 61300,
       "ms": 350
     },
     {
@@ -218,16 +248,16 @@
         "slot": 1
       },
       "count": 1,
-      "time": 44900
+      "time": 61800
     },
     {
       "do": "depart",
-      "time": 45400,
+      "time": 62300,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 45600
+      "time": 62500
     },
     {
       "do": "hover",
@@ -235,7 +265,7 @@
         "part": "slot",
         "slot": 3
       },
-      "time": 46950,
+      "time": 63850,
       "ms": 350
     },
     {
@@ -245,16 +275,16 @@
         "slot": 3
       },
       "count": 1,
-      "time": 47450
+      "time": 64350
     },
     {
       "do": "depart",
-      "time": 47950,
+      "time": 64850,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 48150
+      "time": 65050
     },
     {
       "do": "hover",
@@ -265,7 +295,7 @@
           4
         ]
       },
-      "time": 51500,
+      "time": 68400,
       "ms": 350
     },
     {
@@ -277,7 +307,7 @@
           4
         ]
       },
-      "time": 52000
+      "time": 68900
     },
     {
       "do": "move",
@@ -292,26 +322,26 @@
           -1.2
         ]
       },
-      "time": 52080,
+      "time": 68980,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 2,
-      "time": 52600
+      "time": 69500
     },
     {
       "do": "up",
-      "time": 53300
+      "time": 70200
     },
     {
       "do": "depart",
-      "time": 53800,
+      "time": 70700,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 54000
+      "time": 70900
     },
     {
       "do": "hover",
@@ -322,7 +352,7 @@
           2
         ]
       },
-      "time": 56600,
+      "time": 73500,
       "ms": 350
     },
     {
@@ -335,16 +365,16 @@
         ]
       },
       "count": 2,
-      "time": 57100
+      "time": 74000
     },
     {
       "do": "depart",
-      "time": 57600,
+      "time": 74500,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 57800
+      "time": 74700
     },
     {
       "do": "hover",
@@ -352,7 +382,7 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 60550,
+      "time": 77450,
       "ms": 350
     },
     {
@@ -362,16 +392,16 @@
         "slot": 1
       },
       "count": 1,
-      "time": 61050
+      "time": 77950
     },
     {
       "do": "depart",
-      "time": 61550,
+      "time": 78450,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 61750
+      "time": 78650
     },
     {
       "do": "hover",
@@ -379,7 +409,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 61900,
+      "time": 78800,
       "ms": 400
     },
     {
@@ -388,7 +418,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 62450
+      "time": 79350
     },
     {
       "do": "move",
@@ -396,21 +426,21 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 62700,
+      "time": 79600,
       "ms": 750
     },
     {
       "do": "up",
-      "time": 63600
+      "time": 80500
     },
     {
       "do": "depart",
-      "time": 64000,
+      "time": 80900,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 64200
+      "time": 81100
     },
     {
       "do": "hover",
@@ -418,7 +448,7 @@
         "part": "slot",
         "slot": 3
       },
-      "time": 64400,
+      "time": 81300,
       "ms": 400
     },
     {
@@ -427,7 +457,7 @@
         "part": "slot",
         "slot": 3
       },
-      "time": 64950
+      "time": 81850
     },
     {
       "do": "move",
@@ -435,21 +465,21 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 65200,
+      "time": 82100,
       "ms": 750
     },
     {
       "do": "up",
-      "time": 66100
+      "time": 83000
     },
     {
       "do": "depart",
-      "time": 66500,
+      "time": 83400,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 66700
+      "time": 83600
     },
     {
       "do": "hover",
@@ -460,7 +490,7 @@
           1
         ]
       },
-      "time": 70900,
+      "time": 87800,
       "ms": 350
     },
     {
@@ -472,7 +502,7 @@
           1
         ]
       },
-      "time": 71400,
+      "time": 88300,
       "inputDelay": 440
     },
     {
@@ -488,21 +518,21 @@
           -1.617
         ]
       },
-      "time": 71440,
+      "time": 88340,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 72090
+      "time": 88990
     },
     {
       "do": "depart",
-      "time": 72600,
+      "time": 89500,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 72800
+      "time": 89700
     },
     {
       "do": "hover",
@@ -513,7 +543,7 @@
           2
         ]
       },
-      "time": 74400,
+      "time": 91300,
       "ms": 350
     },
     {
@@ -525,7 +555,7 @@
           2
         ]
       },
-      "time": 74900,
+      "time": 91800,
       "inputDelay": 440
     },
     {
@@ -541,30 +571,39 @@
           -1.617
         ]
       },
-      "time": 74940,
+      "time": 91840,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 75590
+      "time": 92490
     },
     {
       "do": "depart",
-      "time": 76100,
+      "time": 93000,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 76300
+      "time": 93200
     }
   ],
   "presentation": {
-    "duration": 79500,
+    "duration": 96400,
     "captions": [
       {
-        "text": "Chain A: cells linked by two-place 2s.",
+        "text": "Hold 2 to light up every place it can go.",
         "start": 2900,
-        "end": 5700,
+        "end": 5500,
+        "target": {
+          "part": "chip",
+          "digit": 2
+        }
+      },
+      {
+        "text": "Chain A: each line joins the only two places for 2 in a row, column or box.",
+        "start": 5500,
+        "end": 8900,
         "target": {
           "part": "cells",
           "cells": [
@@ -592,9 +631,39 @@
         }
       },
       {
-        "text": "A blue: all of these are 2, or none are.",
-        "start": 5700,
-        "end": 8500,
+        "text": "Of two cells a line joins, exactly one is 2. So each step flips.",
+        "start": 8900,
+        "end": 12300,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Take every other cell. Group 1 of chain A: these.",
+        "start": 12300,
+        "end": 15100,
         "target": {
           "part": "cells",
           "cells": [
@@ -610,9 +679,9 @@
         }
       },
       {
-        "text": "A orange: all of these are 2, or none are.",
-        "start": 8500,
-        "end": 11300,
+        "text": "The cells in between are group 2: these.",
+        "start": 15100,
+        "end": 17900,
         "target": {
           "part": "cells",
           "cells": [
@@ -632,9 +701,39 @@
         }
       },
       {
-        "text": "Chain B: cells linked by two-place 2s.",
-        "start": 11300,
-        "end": 14100,
+        "text": "One group of chain A is 2. The other group is not.",
+        "start": 17900,
+        "end": 20700,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Chain B: each line joins the only two places for 2 in a row, column or box.",
+        "start": 20700,
+        "end": 24100,
         "target": {
           "part": "cells",
           "cells": [
@@ -654,9 +753,31 @@
         }
       },
       {
-        "text": "B purple: all of these are 2, or none are.",
-        "start": 14100,
-        "end": 16900,
+        "text": "Of two cells a line joins, exactly one is 2. So each step flips.",
+        "start": 24100,
+        "end": 27500,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              1,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Take every other cell. Group 1 of chain B: these.",
+        "start": 27500,
+        "end": 30300,
         "target": {
           "part": "cells",
           "cells": [
@@ -672,9 +793,9 @@
         }
       },
       {
-        "text": "B green: this cell alone.",
-        "start": 16900,
-        "end": 19700,
+        "text": "The cells in between are group 2: this one.",
+        "start": 30300,
+        "end": 33100,
         "target": {
           "part": "cells",
           "cells": [
@@ -686,9 +807,31 @@
         }
       },
       {
-        "text": "These two see each other. They cannot both be 2.",
-        "start": 19700,
-        "end": 22900,
+        "text": "One group of chain B is 2. The other group is not.",
+        "start": 33100,
+        "end": 35900,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              1,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "text": "These two see each other. At most one is 2, maybe neither.",
+        "start": 35900,
+        "end": 39100,
         "target": {
           "part": "cells",
           "cells": [
@@ -705,8 +848,8 @@
       },
       {
         "text": "Copy the puzzle.",
-        "start": 22900,
-        "end": 24100,
+        "start": 39800,
+        "end": 41000,
         "target": {
           "part": "slot",
           "slot": 2
@@ -714,8 +857,8 @@
       },
       {
         "text": "Suppose row 1 column 7 IS 2.",
-        "start": 25450,
-        "end": 27850,
+        "start": 42350,
+        "end": 44750,
         "target": {
           "part": "cells",
           "cells": [
@@ -728,8 +871,8 @@
       },
       {
         "text": "Its partner is out, so row 2 column 4 is 2.",
-        "start": 30550,
-        "end": 32950,
+        "start": 47450,
+        "end": 49850,
         "target": {
           "part": "cells",
           "cells": [
@@ -746,8 +889,8 @@
       },
       {
         "text": "Its partner is out, so row 4 column 5 is 2.",
-        "start": 34300,
-        "end": 36700,
+        "start": 51200,
+        "end": 53600,
         "target": {
           "part": "cells",
           "cells": [
@@ -764,8 +907,8 @@
       },
       {
         "text": "Its partner is out, so row 5 column 9 is 2.",
-        "start": 38050,
-        "end": 40450,
+        "start": 54950,
+        "end": 57350,
         "target": {
           "part": "cells",
           "cells": [
@@ -782,8 +925,8 @@
       },
       {
         "text": "See which notes this copy rules out.",
-        "start": 41800,
-        "end": 44400,
+        "start": 58700,
+        "end": 61300,
         "target": {
           "part": "cells",
           "cells": [
@@ -800,8 +943,8 @@
       },
       {
         "text": "Copy the puzzle.",
-        "start": 45750,
-        "end": 46950,
+        "start": 62650,
+        "end": 63850,
         "target": {
           "part": "slot",
           "slot": 3
@@ -809,8 +952,8 @@
       },
       {
         "text": "If not, its partner is. Fill 2 in row 1 column 5.",
-        "start": 48300,
-        "end": 51500,
+        "start": 65200,
+        "end": 68400,
         "target": {
           "part": "cells",
           "cells": [
@@ -827,8 +970,8 @@
       },
       {
         "text": "Its partner is out, so row 4 column 3 is 2.",
-        "start": 54200,
-        "end": 56600,
+        "start": 71100,
+        "end": 73500,
         "target": {
           "part": "cells",
           "cells": [
@@ -845,8 +988,8 @@
       },
       {
         "text": "See which notes this copy rules out.",
-        "start": 57950,
-        "end": 60550,
+        "start": 74850,
+        "end": 77450,
         "target": {
           "part": "cells",
           "cells": [
@@ -863,8 +1006,8 @@
       },
       {
         "text": "Both cases rule these out.",
-        "start": 66900,
-        "end": 69500,
+        "start": 83800,
+        "end": 86400,
         "target": {
           "part": "cells",
           "cells": [
@@ -881,8 +1024,8 @@
       },
       {
         "text": "Cross out 2 in row 5 column 2.",
-        "start": 69500,
-        "end": 70900,
+        "start": 86400,
+        "end": 87800,
         "target": {
           "part": "cell",
           "cell": [
@@ -893,8 +1036,8 @@
       },
       {
         "text": "Cross out 2 in row 5 column 3.",
-        "start": 73000,
-        "end": 74400,
+        "start": 89900,
+        "end": 91300,
         "target": {
           "part": "cell",
           "cell": [
@@ -905,8 +1048,8 @@
       },
       {
         "text": "Keep the other notes.",
-        "start": 76500,
-        "end": 79100,
+        "start": 93400,
+        "end": 96000,
         "target": {
           "part": "board"
         }
@@ -915,6 +1058,157 @@
     "focus": [
       {
         "start": 2900,
+        "duration": 2600,
+        "shape": "rect",
+        "target": {
+          "part": "chip",
+          "digit": 2
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 5500,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 5500,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            6
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 5500,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            3
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 5500,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 5500,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 8900,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 8900,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            6
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 8900,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            3
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 8900,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 8900,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 12300,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -928,35 +1222,7 @@
         "to": 2
       },
       {
-        "start": 2900,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            0,
-            6
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 2900,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            3
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 2900,
+        "start": 12300,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -970,49 +1236,7 @@
         "to": 2
       },
       {
-        "start": 2900,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            4
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 5700,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            0,
-            4
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 5700,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            3,
-            2
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 8500,
+        "start": 15100,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1026,7 +1250,7 @@
         "to": 2
       },
       {
-        "start": 8500,
+        "start": 15100,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1040,7 +1264,7 @@
         "to": 2
       },
       {
-        "start": 8500,
+        "start": 15100,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1054,7 +1278,161 @@
         "to": 2
       },
       {
-        "start": 11300,
+        "start": 17900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 17900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            6
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 17900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            3
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 17900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 17900,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 20700,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 20700,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 20700,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            6
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 24100,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 24100,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 24100,
+        "duration": 3400,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            6
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 27500,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1068,21 +1446,7 @@
         "to": 2
       },
       {
-        "start": 11300,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            4,
-            8
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 11300,
+        "start": 27500,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1096,7 +1460,21 @@
         "to": 2
       },
       {
-        "start": 14100,
+        "start": 30300,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            8
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 33100,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1110,21 +1488,7 @@
         "to": 2
       },
       {
-        "start": 14100,
-        "duration": 2800,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            6
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 16900,
+        "start": 33100,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1138,7 +1502,21 @@
         "to": 2
       },
       {
-        "start": 19700,
+        "start": 33100,
+        "duration": 2800,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            6
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 35900,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -1152,7 +1530,7 @@
         "to": 2
       },
       {
-        "start": 19700,
+        "start": 35900,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -1166,7 +1544,7 @@
         "to": 2
       },
       {
-        "start": 22900,
+        "start": 39800,
         "duration": 1200,
         "shape": "rect",
         "target": {
@@ -1177,7 +1555,7 @@
         "to": 2
       },
       {
-        "start": 25450,
+        "start": 42350,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1191,7 +1569,7 @@
         "to": 2
       },
       {
-        "start": 30550,
+        "start": 47450,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1205,7 +1583,7 @@
         "to": 2
       },
       {
-        "start": 30550,
+        "start": 47450,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1219,7 +1597,7 @@
         "to": 2
       },
       {
-        "start": 34300,
+        "start": 51200,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1233,7 +1611,7 @@
         "to": 2
       },
       {
-        "start": 34300,
+        "start": 51200,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1247,7 +1625,7 @@
         "to": 2
       },
       {
-        "start": 38050,
+        "start": 54950,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1261,7 +1639,7 @@
         "to": 2
       },
       {
-        "start": 38050,
+        "start": 54950,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1275,7 +1653,7 @@
         "to": 2
       },
       {
-        "start": 41800,
+        "start": 58700,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1289,7 +1667,7 @@
         "to": 2
       },
       {
-        "start": 41800,
+        "start": 58700,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1303,7 +1681,7 @@
         "to": 2
       },
       {
-        "start": 45750,
+        "start": 62650,
         "duration": 1200,
         "shape": "rect",
         "target": {
@@ -1314,7 +1692,7 @@
         "to": 2
       },
       {
-        "start": 48300,
+        "start": 65200,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -1328,7 +1706,7 @@
         "to": 2
       },
       {
-        "start": 48300,
+        "start": 65200,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -1342,7 +1720,7 @@
         "to": 2
       },
       {
-        "start": 54200,
+        "start": 71100,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1356,7 +1734,7 @@
         "to": 2
       },
       {
-        "start": 54200,
+        "start": 71100,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1370,7 +1748,7 @@
         "to": 2
       },
       {
-        "start": 57950,
+        "start": 74850,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1384,7 +1762,7 @@
         "to": 2
       },
       {
-        "start": 57950,
+        "start": 74850,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1398,7 +1776,7 @@
         "to": 2
       },
       {
-        "start": 66900,
+        "start": 83800,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1412,7 +1790,7 @@
         "to": 2
       },
       {
-        "start": 66900,
+        "start": 83800,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1426,7 +1804,7 @@
         "to": 2
       },
       {
-        "start": 69500,
+        "start": 86400,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -1440,7 +1818,7 @@
         "to": 2
       },
       {
-        "start": 73000,
+        "start": 89900,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -1454,7 +1832,7 @@
         "to": 2
       },
       {
-        "start": 76500,
+        "start": 93400,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1468,89 +1846,58 @@
       "maxWidth": 240,
       "minHeight": 38
     },
-    "choiceReveal": {
-      "start": 500,
-      "frames": [
-        [
-          0,
-          0,
-          1,
-          9
+    "captureFrameMs": 80,
+    "chainLines": [
+      {
+        "kind": "A",
+        "edges": [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            31
+          ],
+          [
+            29,
+            31
+          ]
         ],
-        [
-          0,
-          3,
-          3,
-          3
+        "start": 5500,
+        "end": 39100
+      },
+      {
+        "kind": "B",
+        "edges": [
+          [
+            17,
+            44
+          ],
+          [
+            44,
+            51
+          ]
         ],
-        [
-          0,
-          4,
-          9,
-          1
+        "start": 20700,
+        "end": 39100
+      },
+      {
+        "kind": "touch",
+        "edges": [
+          [
+            6,
+            17
+          ]
         ],
-        [
-          0,
-          8,
-          9,
-          1
-        ],
-        [
-          3,
-          0,
-          1,
-          9
-        ],
-        [
-          3,
-          6,
-          3,
-          3
-        ]
-      ],
-      "labels": [
-        [
-          0,
-          4,
-          2
-        ],
-        [
-          0,
-          6,
-          2
-        ],
-        [
-          1,
-          3,
-          2
-        ],
-        [
-          1,
-          8,
-          2
-        ],
-        [
-          3,
-          2,
-          2
-        ],
-        [
-          3,
-          4,
-          2
-        ],
-        [
-          4,
-          8,
-          2
-        ],
-        [
-          5,
-          6,
-          2
-        ]
-      ]
-    }
+        "start": 35900,
+        "end": 39100
+      }
+    ]
   },
   "expected": {
     "initialStatus": "dilemma",
@@ -2020,8 +2367,6 @@
         true
       ]
     ],
-    "crowdedWarnings": [],
-    "revealFrameCount": 6,
-    "revealLabelCount": 8
+    "crowdedWarnings": []
   }
 }

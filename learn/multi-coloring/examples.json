@@ -808,7 +808,7 @@
     "preparation": [],
     "animation": "example-1.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABABYDAFCAUAEAAFFwAAJQAwYBADABAAAAhQkjAAAAAHUABAAJcEMQAAA37qzx",
-    "scenarioSHA256": "c010f95cb040187fa85884fc61582e3baddfb95eac1705015fbed3b1ec7e1f0a"
+    "scenarioSHA256": "92564de4028fbd4fcac907f764e639877a635c34ec5f4c499ae76fe5228da8fe"
   },
   {
     "slug": "multi-coloring",
@@ -1326,7 +1326,7 @@
     "preparation": [],
     "animation": "example-2.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABNJUGB4AHA5BAIWeEOVdgkDhUkABFcQQAB4AJaThRQnEACXUABwBikBBBr-qt",
-    "scenarioSHA256": "ac09eafd0c476cefb2d3f141708957002264445b25c44b4ba6674b5902f84832"
+    "scenarioSHA256": "897592dd52342903f987d56eaef6fac0ce6f6871efb861f50ab89be228273659"
   },
   {
     "slug": "multi-coloring",
@@ -2163,6 +2163,6 @@
     ],
     "animation": "example-3.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAXAACDOAdABQBQAIAHgECQBglgAHAQUBADAAEAAAAAAIkQUEAFgAIBDh79sa",
-    "scenarioSHA256": "cecc656cf41c24016da79fabf4852f24dce4440df6686cc3c6abfd2ad967664f"
+    "scenarioSHA256": "58fd2fc579d3e5ab30cab5c5ca90b51a90de13e6f92aa1c611e7f408249532dc"
   }
 ]
