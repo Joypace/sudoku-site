@@ -1987,10 +1987,12 @@
         "start": 86050,
         "end": 88450,
         "target": {
-          "part": "cell",
-          "cell": [
-            5,
-            1
+          "part": "cells",
+          "cells": [
+            [
+              5,
+              1
+            ]
           ]
         }
       },

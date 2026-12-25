@@ -428,9 +428,9 @@
       },
       {
         "assumption": {
-          "kind": "exclude",
+          "kind": "fill",
           "choice": [
-            58,
+            4,
             8
           ]
         },
@@ -440,19 +440,7 @@
             8
           ]
         ],
-        "links": [
-          {
-            "choice": [
-              4,
-              8
-            ],
-            "chain": "A",
-            "edge": [
-              4,
-              58
-            ]
-          }
-        ],
+        "links": [],
         "outcome": {
           "kind": "valid",
           "state": {
@@ -820,7 +808,7 @@
     "preparation": [],
     "animation": "example-1.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABABYDAFCAUAEAAFFwAAJQAwYBADABAAAAhQkjAAAAAHUABAAJcEMQAAA37qzx",
-    "scenarioSHA256": "e694ac027a22b90695cee3db0e4f5aced954d51aebb1946a9753c054df093db5"
+    "scenarioSHA256": "c010f95cb040187fa85884fc61582e3baddfb95eac1705015fbed3b1ec7e1f0a"
   },
   {
     "slug": "multi-coloring",
@@ -1109,9 +1097,9 @@
       },
       {
         "assumption": {
-          "kind": "exclude",
+          "kind": "fill",
           "choice": [
-            6,
+            4,
             2
           ]
         },
@@ -1126,17 +1114,6 @@
           ]
         ],
         "links": [
-          {
-            "choice": [
-              4,
-              2
-            ],
-            "chain": "A",
-            "edge": [
-              4,
-              6
-            ]
-          },
           {
             "choice": [
               29,
@@ -1349,7 +1326,7 @@
     "preparation": [],
     "animation": "example-2.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABNJUGB4AHA5BAIWeEOVdgkDhUkABFcQQAB4AJaThRQnEACXUABwBikBBBr-qt",
-    "scenarioSHA256": "161dec19a49537b690786db6398fabc1af1a7ab73f9aa49e2fc7d1296ceffd03"
+    "scenarioSHA256": "ac09eafd0c476cefb2d3f141708957002264445b25c44b4ba6674b5902f84832"
   },
   {
     "slug": "multi-coloring",
@@ -2186,6 +2163,6 @@
     ],
     "animation": "example-3.svg",
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAXAACDOAdABQBQAIAHgECQBglgAHAQUBADAAEAAAAAAIkQUEAFgAIBDh79sa",
-    "scenarioSHA256": "fe7a7499657a5dab4d7ac71e4af0b63ea10519ae372b3d3d7976eed4b8764535"
+    "scenarioSHA256": "cecc656cf41c24016da79fabf4852f24dce4440df6686cc3c6abfd2ad967664f"
   }
 ]

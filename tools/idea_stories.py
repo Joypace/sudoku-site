@@ -62,8 +62,7 @@ def multi(e,n,*,b,prior):
   if k:m.tap(slot(1))
   m.cue('Copy the puzzle.',slot(k+2),1200);m.tap(slot(k+2))
   kind=c['assumption']['kind'];i,q=c['assumption']['choice']
-  if kind=='fill':m.cue(f'Suppose {short(i)} IS {d}.',cell(i),2400);m.fill(i,d)
-  else:m.cue(f'Now suppose {short(i)} is NOT {d}.',cell(i),2400);m.strike(i,d)
+  m.cue(f'Suppose {short(i)} IS {d}.'if k==0 else f'If not, its partner is. Fill {d} in {short(i)}.',group([i])if k==0 else group([a,i]),2400 if k==0 else 3200);m.fill(i,d)
   for link in c['links']:
    j,q=link['choice'];other=next(x for x in link['edge']if x!=j)
    m.cue(f'Its partner is out, so {short(j)} is {q}.',group([other,j]),2400);m.tap(cell(j),2)
