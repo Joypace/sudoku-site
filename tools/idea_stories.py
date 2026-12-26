@@ -45,6 +45,8 @@ def pack(title,grid,m,expected,reveal=None):
  if pres['duration']>80000:pres['captureFrameMs']=80
  return {'schema':1,'title':title,'grid':grid,'style':'chill','setup':[],'camera':{'targets':[{'part':'tray'},{'part':'board'},{'part':'panel-row'}],'padding':.04},'frames':m.frames,'presentation':pres,'expected':expected}
 
+COLOURS={'A':('blue','orange'),'B':('purple','green')}
+
 def multi(e,n,*,b,prior):
  p=e['pattern'];d=p['digit'];m=Motion();m.now=2900;a,z=e['touch'];A,B=p['components']
  if e['preparation']:
@@ -54,7 +56,7 @@ def multi(e,n,*,b,prior):
    m.cue(f'Remove {digits} here.',group(qs),1100)
    for i,x in w['eliminations']:m.strike(i,x)
  # the app's own digit highlight; the chain lines are added to the finished animation (chainLines)
- chip={'part':'chip','digit':d};lines=[]
+ chip={'part':'chip','digit':d};lines=[];colouring=[]
  # the app lights a digit only while its panel key is held
  m.frames.extend([{'do':'hover','at':chip,'time':m.now,'ms':350},{'do':'down','at':chip,'time':m.now+500}])
  m.cue(f'Hold {d} to light up every place it can go.',chip,2600)
@@ -62,14 +64,15 @@ def multi(e,n,*,b,prior):
   lines.append({'kind':letter,'edges':c['edges'],'start':m.now})
   m.cue(f'Chain {letter}: each line joins the only two places for {d} in a row, column or box.',group(c['cells']),3400)
   m.cue(f'Of two cells a line joins, exactly one is {d}. So each step flips.',group(c['cells']),3400)
-  for k,q in enumerate(c['colors']):
-   if k==0:text=f'Take every other cell. Group 1 of chain {letter}: '+('this one.'if len(q)==1 else'these.')
-   else:text='The cells in between are group 2: '+('this one.'if len(q)==1 else'these.')
-   m.cue(text,group(q),2800)
-  m.cue(f'One group of chain {letter} is {d}. The other group is not.',group(c['cells']),2800)
+  one,two=COLOURS[letter]
+  for k,(q,colour)in enumerate(zip(c['colors'],COLOURS[letter])):
+   lead=f'Colour every other cell {colour}: 'if k==0 else f'Colour the cells in between {colour}: '
+   colouring.append({'name':colour,'cells':sorted(q),'start':m.now})
+   m.cue(lead+('this one.'if len(q)==1 else'these.'),group(q),2800)
+  m.cue(f'In chain {letter}, either {one} is {d} or {two} is. Never both.',group(c['cells']),3000)
  lines.append({'kind':'touch','edges':[[a,z]],'start':m.now})
  m.cue(f'These two see each other. At most one is {d}, maybe neither.',group([a,z]),3200)
- for line in lines:line['end']=m.now
+ for line in lines+colouring:line['end']=m.now
  m.frames.extend([{'do':'up','time':m.now},{'do':'depart','time':m.now+200,'ms':200},{'do':'hide','time':m.now+400}]);m.now+=700
  warnings=[]
  for k,c in enumerate(e['ideaCopies']):
@@ -98,7 +101,7 @@ def multi(e,n,*,b,prior):
   'fills':[[i//9,i%9,0]for i in sorted({i for c in e['ideaCopies']for i,x in c['fills']})],'notes':notes,
   'crowdedWarnings':[{'slot':k,'constraints':c['outcome']['state']['crowdedConstraints']}for k,c in enumerate(e['ideaCopies'],1)if not c['outcome']['state']['valid']]}
  data=pack(f'Multi-coloring example {n}',e['grid'],m,expected)
- data['presentation']['chainLines']=lines
+ data['presentation']['chainLines']=lines;data['presentation']['chainColours']=colouring
  if warnings:data['presentation']['warningFrames']=warnings
  return data
 
