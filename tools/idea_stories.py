@@ -47,6 +47,8 @@ def pack(title,grid,m,expected,reveal=None):
 
 COLOURS={'A':('blue','orange'),'B':('purple','green')}
 
+def sees(i,j):return i!=j and(i//9==j//9 or i%9==j%9 or(i//27,i%9//3)==(j//27,j%9//3))
+
 def multi(e,n,*,b,prior):
  p=e['pattern'];d=p['digit'];m=Motion();m.now=2900;a,z=e['touch'];A,B=p['components']
  if e['preparation']:
@@ -89,9 +91,32 @@ def multi(e,n,*,b,prior):
   else:m.cue('See which notes this copy rules out.',group([i for i,x in e['targets']]),2600)
  m.tap(slot(1))
  for k in range(len(e['ideaCopies'])):m.overlay(k+2)
- why='Both cases rule these out.'if p['rule']=='type1'else'That whole colour is impossible.'
- m.cue(why,group([i for i,x in e['targets']]),2600)
- for i,x in e['targets']:m.cue(f'Cross out {x} in {short(i)}.',cell(i),1400);m.strike(i,x)
+ # redraw both chains over the overlaid copies, then point from each excluded note to what it sees
+ ai=next(k for k,q in enumerate(A['colors'])if a in q);bi=next(k for k,q in enumerate(B['colors'])if z in q)
+ again=[{'kind':x['kind'],'edges':x['edges'],'start':m.now}for x in lines];paint=[{'name':x['name'],'cells':x['cells'],'start':m.now}for x in colouring];arrows=[]
+ targets=group([i for i,x in e['targets']])
+ if p['rule']=='type1':
+  one,two=COLOURS['A'][1-ai],COLOURS['B'][1-bi]
+  m.cue(f'Over both copies: at least one of {one} and {two} is {d}.',group(sorted(A['colors'][1-ai]+B['colors'][1-bi])),3600)
+  for i,x in e['targets']:
+   seen=[next(q for q in sorted(group_)if sees(i,q))for group_ in(A['colors'][1-ai],B['colors'][1-bi])]
+   arrows.append({'from':i,'to':seen,'start':m.now})
+   m.cue(f'This cell sees {one} and {two}, so it cannot be {x}.',cell(i),3800);m.cue(f'Cross out {x} in {short(i)}.',cell(i),1400);m.strike(i,x);arrows[-1]['end']=m.now
+ else:
+  bad=COLOURS['A'][ai];one,two=COLOURS['B']
+  # one cell of the impossible colour that sees each colour of the other chain
+  pairs=[next((i,q)for i in sorted(A['colors'][ai])for q in sorted(half)if sees(i,q))for half in B['colors']]
+  starts=m.now
+  for i,q in pairs:arrows.append({'from':i,'to':[q],'start':starts})
+  m.cue(f'{bad.capitalize()} sees both {one} and {two}. One of those is {d}.',group(sorted({k for pair in pairs for k in pair})),4200)
+  m.cue(f'So no {bad} cell can be {d}.',targets,3000)
+  # a struck cell loses its colour square, so the cross-out stays visible
+  struck={}
+  for i,x in e['targets']:m.cue(f'Cross out {x} in {short(i)}.',cell(i),1400);struck[i]=m.now+600;m.strike(i,x)
+  for x in arrows:x['end']=m.now
+  lost=next(x for x in paint if x['name']==bad);paint.remove(lost)
+  paint+=[{'name':bad,'cells':[i],'start':lost['start'],'end':struck.get(i,m.now)}for i in lost['cells']]
+ for x in again+paint:x.setdefault('end',m.now)
  m.cue('Keep the other notes.',BOARD,2600)
  initial=multicoloring_idea.validate_preparation(e,b=b,prior=prior);natural=b._candidates(list(map(int,e['grid'])));removed=set(map(tuple,e['targets']))
  notes=[[i//9,i%9,x,x in initial[i]and(i,x)not in removed]for i in sorted(natural)for x in sorted(natural[i])]
@@ -101,7 +126,7 @@ def multi(e,n,*,b,prior):
   'fills':[[i//9,i%9,0]for i in sorted({i for c in e['ideaCopies']for i,x in c['fills']})],'notes':notes,
   'crowdedWarnings':[{'slot':k,'constraints':c['outcome']['state']['crowdedConstraints']}for k,c in enumerate(e['ideaCopies'],1)if not c['outcome']['state']['valid']]}
  data=pack(f'Multi-coloring example {n}',e['grid'],m,expected)
- data['presentation']['chainLines']=lines;data['presentation']['chainColours']=colouring
+ data['presentation']['chainLines']=lines+again;data['presentation']['chainColours']=colouring+paint;data['presentation']['chainArrows']=arrows
  if warnings:data['presentation']['warningFrames']=warnings
  return data
 

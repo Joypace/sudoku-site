@@ -1493,7 +1493,7 @@
           1
         ]
       },
-      "time": 128900,
+      "time": 133500,
       "ms": 350
     },
     {
@@ -1505,7 +1505,7 @@
           1
         ]
       },
-      "time": 129400,
+      "time": 134000,
       "inputDelay": 440
     },
     {
@@ -1521,21 +1521,21 @@
           -1.617
         ]
       },
-      "time": 129440,
+      "time": 134040,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 130090
+      "time": 134690
     },
     {
       "do": "depart",
-      "time": 130600,
+      "time": 135200,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 130800
+      "time": 135400
     },
     {
       "do": "hover",
@@ -1546,7 +1546,7 @@
           2
         ]
       },
-      "time": 132400,
+      "time": 137000,
       "ms": 350
     },
     {
@@ -1558,7 +1558,7 @@
           2
         ]
       },
-      "time": 132900,
+      "time": 137500,
       "inputDelay": 440
     },
     {
@@ -1574,21 +1574,21 @@
           -1.617
         ]
       },
-      "time": 132940,
+      "time": 137540,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 133590
+      "time": 138190
     },
     {
       "do": "depart",
-      "time": 134100,
+      "time": 138700,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 134300
+      "time": 138900
     },
     {
       "do": "hover",
@@ -1599,7 +1599,7 @@
           5
         ]
       },
-      "time": 135900,
+      "time": 140500,
       "ms": 350
     },
     {
@@ -1611,7 +1611,7 @@
           5
         ]
       },
-      "time": 136400,
+      "time": 141000,
       "inputDelay": 440
     },
     {
@@ -1627,25 +1627,25 @@
           -1.617
         ]
       },
-      "time": 136440,
+      "time": 141040,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 137090
+      "time": 141690
     },
     {
       "do": "depart",
-      "time": 137600,
+      "time": 142200,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 137800
+      "time": 142400
     }
   ],
   "presentation": {
-    "duration": 141000,
+    "duration": 145600,
     "captions": [
       {
         "text": "First, tidy the notes with easier steps.",
@@ -2218,9 +2218,35 @@
         }
       },
       {
-        "text": "That whole colour is impossible.",
+        "text": "Orange sees both purple and green. One of those is 2.",
         "start": 124900,
-        "end": 127500,
+        "end": 129100,
+        "target": {
+          "part": "cells",
+          "cells": [
+            [
+              1,
+              5
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "text": "So no orange cell can be 2.",
+        "start": 129100,
+        "end": 132100,
         "target": {
           "part": "cells",
           "cells": [
@@ -2241,8 +2267,8 @@
       },
       {
         "text": "Cross out 2 in row 6 column 2.",
-        "start": 127500,
-        "end": 128900,
+        "start": 132100,
+        "end": 133500,
         "target": {
           "part": "cell",
           "cell": [
@@ -2253,8 +2279,8 @@
       },
       {
         "text": "Cross out 2 in row 7 column 3.",
-        "start": 131000,
-        "end": 132400,
+        "start": 135600,
+        "end": 137000,
         "target": {
           "part": "cell",
           "cell": [
@@ -2265,8 +2291,8 @@
       },
       {
         "text": "Cross out 2 in row 8 column 6.",
-        "start": 134500,
-        "end": 135900,
+        "start": 139100,
+        "end": 140500,
         "target": {
           "part": "cell",
           "cell": [
@@ -2277,8 +2303,8 @@
       },
       {
         "text": "Keep the other notes.",
-        "start": 138000,
-        "end": 140600,
+        "start": 142600,
+        "end": 145200,
         "target": {
           "part": "board"
         }
@@ -3383,7 +3409,21 @@
       },
       {
         "start": 124900,
-        "duration": 2600,
+        "duration": 4200,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            1,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 124900,
+        "duration": 4200,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -3397,13 +3437,13 @@
       },
       {
         "start": 124900,
-        "duration": 2600,
+        "duration": 4200,
         "shape": "rect",
         "target": {
           "part": "cell",
           "cell": [
-            6,
-            2
+            5,
+            7
           ]
         },
         "from": 6,
@@ -3411,7 +3451,7 @@
       },
       {
         "start": 124900,
-        "duration": 2600,
+        "duration": 4200,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -3424,7 +3464,49 @@
         "to": 2
       },
       {
-        "start": 127500,
+        "start": 129100,
+        "duration": 3000,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            5,
+            1
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 129100,
+        "duration": 3000,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 129100,
+        "duration": 3000,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            7,
+            5
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 132100,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -3438,7 +3520,7 @@
         "to": 2
       },
       {
-        "start": 131000,
+        "start": 135600,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -3452,7 +3534,7 @@
         "to": 2
       },
       {
-        "start": 134500,
+        "start": 139100,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -3466,7 +3548,7 @@
         "to": 2
       },
       {
-        "start": 138000,
+        "start": 142600,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -3546,6 +3628,71 @@
         ],
         "start": 96900,
         "end": 100100
+      },
+      {
+        "kind": "A",
+        "edges": [
+          [
+            38,
+            46
+          ],
+          [
+            38,
+            56
+          ],
+          [
+            46,
+            64
+          ],
+          [
+            56,
+            64
+          ],
+          [
+            64,
+            68
+          ]
+        ],
+        "start": 124900,
+        "end": 142600
+      },
+      {
+        "kind": "B",
+        "edges": [
+          [
+            0,
+            18
+          ],
+          [
+            14,
+            17
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            25,
+            52
+          ]
+        ],
+        "start": 124900,
+        "end": 142600
+      },
+      {
+        "kind": "touch",
+        "edges": [
+          [
+            46,
+            52
+          ]
+        ],
+        "start": 124900,
+        "end": 142600
       }
     ],
     "chainColours": [
@@ -3587,6 +3734,77 @@
         ],
         "start": 91100,
         "end": 100100
+      },
+      {
+        "name": "blue",
+        "cells": [
+          38,
+          64
+        ],
+        "start": 124900,
+        "end": 142600
+      },
+      {
+        "name": "purple",
+        "cells": [
+          0,
+          14,
+          25
+        ],
+        "start": 124900,
+        "end": 142600
+      },
+      {
+        "name": "green",
+        "cells": [
+          17,
+          18,
+          52
+        ],
+        "start": 124900,
+        "end": 142600
+      },
+      {
+        "name": "orange",
+        "cells": [
+          46
+        ],
+        "start": 124900,
+        "end": 134100
+      },
+      {
+        "name": "orange",
+        "cells": [
+          56
+        ],
+        "start": 124900,
+        "end": 137600
+      },
+      {
+        "name": "orange",
+        "cells": [
+          68
+        ],
+        "start": 124900,
+        "end": 141100
+      }
+    ],
+    "chainArrows": [
+      {
+        "from": 68,
+        "to": [
+          14
+        ],
+        "start": 124900,
+        "end": 142600
+      },
+      {
+        "from": 46,
+        "to": [
+          52
+        ],
+        "start": 124900,
+        "end": 142600
       }
     ],
     "warningFrames": [

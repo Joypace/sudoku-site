@@ -457,7 +457,7 @@
           7
         ]
       },
-      "time": 84450,
+      "time": 89250,
       "ms": 350
     },
     {
@@ -469,7 +469,7 @@
           7
         ]
       },
-      "time": 84950,
+      "time": 89750,
       "inputDelay": 440
     },
     {
@@ -485,25 +485,25 @@
           1.617
         ]
       },
-      "time": 84990,
+      "time": 89790,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 85640
+      "time": 90440
     },
     {
       "do": "depart",
-      "time": 86150,
+      "time": 90950,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 86350
+      "time": 91150
     }
   ],
   "presentation": {
-    "duration": 89550,
+    "duration": 94350,
     "captions": [
       {
         "text": "Hold 8 to light up every place it can go.",
@@ -877,23 +877,43 @@
         }
       },
       {
-        "text": "Both cases rule these out.",
+        "text": "Over both copies: at least one of blue and green is 8.",
         "start": 80450,
-        "end": 83050,
+        "end": 84050,
         "target": {
           "part": "cells",
           "cells": [
             [
               0,
+              4
+            ],
+            [
+              3,
               7
+            ],
+            [
+              4,
+              0
             ]
           ]
         }
       },
       {
+        "text": "This cell sees blue and green, so it cannot be 8.",
+        "start": 84050,
+        "end": 87850,
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            7
+          ]
+        }
+      },
+      {
         "text": "Cross out 8 in row 1 column 8.",
-        "start": 83050,
-        "end": 84450,
+        "start": 87850,
+        "end": 89250,
         "target": {
           "part": "cell",
           "cell": [
@@ -904,8 +924,8 @@
       },
       {
         "text": "Keep the other notes.",
-        "start": 86550,
-        "end": 89150,
+        "start": 91350,
+        "end": 93950,
         "target": {
           "part": "board"
         }
@@ -1521,7 +1541,49 @@
       },
       {
         "start": 80450,
-        "duration": 2600,
+        "duration": 3600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            0,
+            4
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 80450,
+        "duration": 3600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            3,
+            7
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 80450,
+        "duration": 3600,
+        "shape": "rect",
+        "target": {
+          "part": "cell",
+          "cell": [
+            4,
+            0
+          ]
+        },
+        "from": 6,
+        "to": 2
+      },
+      {
+        "start": 84050,
+        "duration": 3800,
         "shape": "rect",
         "target": {
           "part": "cell",
@@ -1534,7 +1596,7 @@
         "to": 2
       },
       {
-        "start": 83050,
+        "start": 87850,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -1548,7 +1610,7 @@
         "to": 2
       },
       {
-        "start": 86550,
+        "start": 91350,
         "duration": 2600,
         "shape": "rect",
         "target": {
@@ -1608,6 +1670,51 @@
         ],
         "start": 36300,
         "end": 39500
+      },
+      {
+        "kind": "A",
+        "edges": [
+          [
+            4,
+            23
+          ],
+          [
+            4,
+            58
+          ]
+        ],
+        "start": 80450,
+        "end": 91350
+      },
+      {
+        "kind": "B",
+        "edges": [
+          [
+            29,
+            34
+          ],
+          [
+            29,
+            36
+          ],
+          [
+            36,
+            54
+          ]
+        ],
+        "start": 80450,
+        "end": 91350
+      },
+      {
+        "kind": "touch",
+        "edges": [
+          [
+            58,
+            54
+          ]
+        ],
+        "start": 80450,
+        "end": 91350
       }
     ],
     "chainColours": [
@@ -1645,6 +1752,52 @@
         ],
         "start": 30500,
         "end": 39500
+      },
+      {
+        "name": "blue",
+        "cells": [
+          4
+        ],
+        "start": 80450,
+        "end": 91350
+      },
+      {
+        "name": "orange",
+        "cells": [
+          23,
+          58
+        ],
+        "start": 80450,
+        "end": 91350
+      },
+      {
+        "name": "purple",
+        "cells": [
+          29,
+          54
+        ],
+        "start": 80450,
+        "end": 91350
+      },
+      {
+        "name": "green",
+        "cells": [
+          34,
+          36
+        ],
+        "start": 80450,
+        "end": 91350
+      }
+    ],
+    "chainArrows": [
+      {
+        "from": 7,
+        "to": [
+          4,
+          34
+        ],
+        "start": 84050,
+        "end": 91350
       }
     ]
   },
