@@ -1,6 +1,6 @@
 """Regression cases for the public learning namespace and export admission."""
 from pathlib import Path
-import importlib.util,unittest,tempfile,json,shutil,hashlib
+import importlib.util,unittest,tempfile,json,shutil,hashlib,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('lesson_contract',ROOT/'tools/validate_lessons.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 class Contract(unittest.TestCase):
@@ -24,6 +24,16 @@ class Contract(unittest.TestCase):
  def test_valid_native_format_and_current_real_exports(self):
   self.assertEqual(len(module.validate(self.root)),13)
   lessons=json.loads((ROOT/'learn/manifest.json').read_text())['lessons'];self.assertEqual(len(module.validate(ROOT)),5+sum(2+2*len(x['examples']) for x in lessons))
+ def test_cli_learn_argument_validates_its_manifest_instead_of_skipping_the_tree(self):
+  inventory=subprocess.run([sys.executable,'-B',str(ROOT/'tools/validate_lessons.py'),str(self.root)],capture_output=True,text=True,check=True)
+  paths=json.loads(inventory.stdout);self.assertEqual(len(paths),13);self.assertIn('learn/x-wing/example-1.svg',paths)
+  (self.learn/'manifest.json').write_text('not valid JSON')
+  result=subprocess.run([sys.executable,'-B',str(ROOT/'tools/validate_lessons.py'),str(self.learn)],capture_output=True,text=True)
+  self.assertNotEqual(result.returncode,0)
+  self.assertIn('Expecting value',result.stderr)
+  self.learn.rename(self.root/'real');self.learn.symlink_to(self.root/'real',target_is_directory=True)
+  linked=subprocess.run([sys.executable,'-B',str(ROOT/'tools/validate_lessons.py'),str(self.learn)],capture_output=True,text=True)
+  self.assertNotEqual(linked.returncode,0);self.assertIn('symlink',linked.stderr)
  def test_search_rejects_painter_only_capture_provenance(self):
   example=json.loads((ROOT/'learn/brute-force/examples.json').read_text())[0]
   scenario=ROOT/'learn/brute-force/example-1.json'

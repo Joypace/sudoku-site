@@ -151,6 +151,11 @@ _rectangle6=_load_sibling('unique_rectangle_type6')
 PROOFS['unique-rectangle-type-6']=lambda example:_rectangle6.validate(example,base=_intermediate,rectangle=_rectangle,unique_root=unique_solution)
 _hidden_rectangle=_load_sibling('hidden_rectangle')
 PROOFS['hidden-rectangle']=lambda example:_hidden_rectangle.validate(example,base=_intermediate,rectangle=_rectangle,unique_root=unique_solution)
+_als=_load_sibling('als_xz')
+_als_stories=_load_sibling('als_xz_stories')
+def _als_validate(example):
+ _als.validate(example,base=_intermediate);_als.validate_checkpoints(example,base=_intermediate)
+PROOFS['als-xz']=_als_validate
 _sue=_load_sibling('sue_de_coq')
 _expert_prior=_load_sibling('expert_prerequisites')
 PROOFS['sue-de-coq']=lambda example:_sue.validate(example,base=_intermediate)
@@ -240,7 +245,7 @@ def check_svg(file,scenario,example):
   if example.get('slug')=='unique-rectangle-type-6':_rectangle6.require_suitable(example,suitability=_lesson_suitability)
   if example.get('slug')=='hidden-rectangle':_lesson_suitability.require_rectangle_suitable(example,'Hidden Rectangle')
 
- if example.get('slug')in('sue-de-coq','x-chain','xy-chain','aic','grouped-aic'):_expert_prior.require_suitable(example,unique_solution)
+ if example.get('slug')in('sue-de-coq','x-chain','xy-chain','aic','grouped-aic','als-xz'):_expert_prior.require_suitable(example,unique_solution)
 
 def validate(root):
  directory=root/'learn'
@@ -284,6 +289,7 @@ def validate(root):
    if slug=='unique-rectangle-type-4':_rectangle4.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
+   if slug=='als-xz':_als_stories.validate_story(data,example,base=_intermediate,motion=_ideas,number=n)
    if slug=='sue-de-coq':_sue.validate_story(data,example,common=_stories,base=_intermediate)
    if slug=='x-chain':_xchain.validate_story(data,example,common=_stories,base=_intermediate,valid_copy=_sue)
    if slug=='xy-chain':_xychain.validate_story(data,example,common=_stories,base=_intermediate,valid_copy=_sue)
@@ -305,5 +311,9 @@ def validate(root):
  if 'curriculum' in manifest:_load_sibling('lesson_catalogue').validate_curriculum(json.loads((directory/'curriculum.json').read_text()),manifest)
  require(set(actual)==expected,'Unapproved or missing public lesson files: '+str(set(actual)^expected));return sorted('learn/'+p for p in actual)
 if __name__=='__main__':
- try:print(json.dumps(validate(Path(sys.argv[1]).resolve())))
+ try:
+  target=Path(sys.argv[1]).absolute()
+  if target.name=='learn':
+   require((target/'manifest.json').is_file(),'Missing lesson manifest');validate(target.parent.resolve());print('[]')
+  else:print(json.dumps(validate(target.resolve())))
  except Exception as error:print(str(error),file=sys.stderr);sys.exit(1)

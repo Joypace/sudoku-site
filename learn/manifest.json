@@ -753,6 +753,23 @@
       ]
     },
     {
+      "slug": "als-xz",
+      "title": "ALS-XZ",
+      "description": "Join two almost locked groups to find a number at least one group must use.",
+      "published": "2026-12-26",
+      "examples": [
+        {
+          "id": "example-1"
+        },
+        {
+          "id": "example-2"
+        },
+        {
+          "id": "example-3"
+        }
+      ]
+    },
+    {
       "slug": "brute-force",
       "title": "Brute Force: explore a choice, follow it, and backtrack",
       "description": "When nothing is forced, try a guess and follow it. If it breaks a rule, back up and cross that guess out.",

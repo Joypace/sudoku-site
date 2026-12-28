@@ -20,6 +20,7 @@ xchain=_load('x_chain')
 xychain=_load('xy_chain')
 aic=_load('aic')
 grouped=_load('grouped_aic')
+als=_load('als_xz')
 
 def emit(name,targets,cells=(),digits=(),unit=None,**details):
  return ordinary.witness(name,unit,cells,digits,targets,**details)
@@ -160,7 +161,7 @@ def rectangles(grid,cs):
     targets={(i,d)for d in cs[i]-{x}}|{(j,x)for j in b.PEERS[i]if x in cs.get(j,())}
     yield emit('bug-plus-one',targets,cs,[x],placement=[i,x])
 
-def deductions(grid,cs,*,unique=False,include_x=False,include_xy=False,include_aic=False,include_grouped=False,deadline=None):
+def deductions(grid,cs,*,unique=False,include_x=False,include_xy=False,include_aic=False,include_grouped=False,include_als=False,deadline=None):
  yield from ordinary.rectangle_simpler_deductions(grid,cs)
  yield from fish(cs)
  yield from colors_and_turbot(cs)
@@ -179,6 +180,9 @@ def deductions(grid,cs,*,unique=False,include_x=False,include_xy=False,include_a
   for item in aic.earlier_deductions(cs,base=b,deadline=deadline):yield emit('aic',item['targets'],[i for i,d in item['nodes']],[d for i,d in item['nodes']],nodes=item['nodes'])
  if include_grouped:
   for item in grouped.earlier_deductions(cs,base=b,aic=aic,deadline=deadline):yield emit('grouped-aic',item['targets'],[*item['groupCells'],*[i for i,d in item['path']]],[item['digit']],groupCells=item['groupCells'],path=item['path'])
+ if include_als:
+  for item in als.earlier_deductions(cs,base=b,deadline=deadline):
+   p=item['pattern'];yield emit('als-xz',item['targets'],sorted(set(p['A']['cells'])|set(p['B']['cells'])),[p['x'],p['z']],pattern=p)
 
 def audit(example,*,catalogue,unique_root,max_seconds=60,technique='sue-de-coq'):
  b._require(type(example)is dict and type(example.get('grid'))is str and re.fullmatch('[0-9]{81}',example['grid']),'Exact original grid required for earlier-rule audit');raw=example.get('targets');b._require(type(raw)is list and raw,'Nonempty original targets required');typed=[b._choice(q)for q in raw];b._require(len(typed)==len(set(typed)),'Distinct original targets required')
@@ -187,7 +191,7 @@ def audit(example,*,catalogue,unique_root,max_seconds=60,technique='sue-de-coq')
  for _ in range(729):
   if time.monotonic()>deadline:raise TimeoutError('Earlier-rule audit deadline exhausted; no qualification')
   choices=[]
-  for w in deductions(grid,cs,unique=True,include_x=rank[technique]>rank['x-chain'],include_xy=rank[technique]>rank['xy-chain'],include_aic=rank[technique]>rank['aic'],include_grouped=rank[technique]>rank['grouped-aic'],deadline=deadline):
+  for w in deductions(grid,cs,unique=True,include_x=rank[technique]>rank['x-chain'],include_xy=rank[technique]>rank['xy-chain'],include_aic=rank[technique]>rank['aic'],include_grouped=rank[technique]>rank['grouped-aic'],include_als=rank[technique]>rank['als-xz'],deadline=deadline):
    if time.monotonic()>deadline:raise TimeoutError('Earlier-rule audit deadline exhausted; no qualification')
    if rank[w['technique']]>=rank[technique]:continue
    hit=wanted&set(map(tuple,w['eliminations']))
