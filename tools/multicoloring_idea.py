@@ -26,10 +26,11 @@ def evidence(i,component,cs,d):
 
 def trace(grid,p,touch,kind,targets,*,b,initial_notes=None):
  d=p['digit'];a,z=touch;A,B=p['components'];ai=next(k for k,c in enumerate(A['colors'])if a in c);bi=next(k for k,c in enumerate(B['colors'])if z in c);g=list(map(int,grid));cs={i:set(ds)for i,ds in (initial_notes if initial_notes is not None else b._candidates(g)).items()};steps=[]
- if kind=='other':
-  # "a is not d" means its chain partner is: put d there, rather than crossing out a note.
-  j=min(x for e in A['edges']if a in e for x in e if x!=a);g,cs=fill(g,cs,j,d,b);assumption={'kind':'fill','choice':[j,d]};desired=[(i,0)for i in A['colors'][1-ai]if i!=j]
- else:g,cs=fill(g,cs,a,d,b);assumption={'kind':'fill','choice':[a,d]};desired=[(i,0)for i in A['colors'][ai]if i!=a]+[(i,1)for i in B['colors'][1-bi]]
+ if p['rule']=='type1':
+  # The touching colours cannot both be d, so one of the other two is: one copy fills each.
+  k,half=(0,A['colors'][1-ai])if kind=='is'else(1,B['colors'][1-bi]);first=min(half);desired=[(i,k)for i in half if i!=first]
+ else:first=a;desired=[(i,0)for i in A['colors'][ai]if i!=a]+[(i,1)for i in B['colors'][1-bi]]
+ g,cs=fill(g,cs,first,d,b);assumption={'kind':'fill','choice':[first,d]}
  for _ in range(81):
   state=snapshot(g,cs,b)
   if not state['valid']:
@@ -48,7 +49,7 @@ def trace(grid,p,touch,kind,targets,*,b,initial_notes=None):
     if x not in A['colors'][ai]or y not in B['colors'][1-bi]:raise ValueError('Warning is unrelated to the two approved chains')
     witnesses.append({'kind':'second-touch-conflict','constraint':key,'AChoice':[x,d],'BChoice':[y,d],'AForcingLink':evidence(x,A,cs,d),'BForcingLink':evidence(y,B,cs,d)})
    if not witnesses:raise ValueError('No actual both-halves/contact warning')
-   return {'assumption':assumption,'fills':([[a,d]]if kind=='is'else[])+[q['choice']for q in steps],'links':steps,'outcome':{'kind':'touching-chain-contradiction','state':state,'witnesses':witnesses},'remainingChoices':{str(i):sorted(cs[i])for i in sorted(cs)}}
+   return {'assumption':assumption,'fills':[assumption['choice']]+[q['choice']for q in steps],'links':steps,'outcome':{'kind':'touching-chain-contradiction','state':state,'witnesses':witnesses},'remainingChoices':{str(i):sorted(cs[i])for i in sorted(cs)}}
   desired=[(i,k)for i,k in desired if g[i]==0]
   if not desired:
    if p['rule']=='type2':raise ValueError('Both-halves rule did not reach its intended warning')

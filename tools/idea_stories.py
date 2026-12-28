@@ -13,10 +13,10 @@ multicoloring_idea=_sibling('multicoloring_idea');bug_pairing=_sibling('bug_pair
 def cell(index,**extra):return {'part':'cell','cell':[index//9,index%9],**extra}
 class Motion:
  def __init__(self):self.now=500;self.frames=[];self.captions=[];self.focus=[]
- def cue(self,text,target,duration=2000):
+ def cue(self,text,target,duration=2000,mark=True):
   self.captions.append({'text':text,'start':self.now,'end':self.now+duration,'target':target});
   # a group gets one box per cell, never one rectangle that swallows its neighbours
-  for one in([{'part':'cell','cell':q}for q in target['cells']]if target['part']=='cells'else[target]):self.focus.append({'start':self.now,'duration':duration,'shape':'rect','target':one,'from':6,'to':2})
+  for one in[]if not mark else([{'part':'cell','cell':q}for q in target['cells']]if target['part']=='cells'else[target]):self.focus.append({'start':self.now,'duration':duration,'shape':'rect','target':one,'from':6,'to':2})
   self.now+=duration
  def tap(self,target,count=1):
   self.frames.extend([{'do':'hover','at':target,'time':self.now,'ms':350},{'do':'tap','at':target,'count':count,'time':self.now+500},{'do':'depart','time':self.now+1000,'ms':200},{'do':'hide','time':self.now+1200}]);self.now+=1350
@@ -72,22 +72,44 @@ def multi(e,n,*,b,prior):
    colouring.append({'name':colour,'cells':sorted(q),'start':m.now})
    m.cue(lead+('this one.'if len(q)==1 else'these.'),group(q),2800)
   m.cue(f'In chain {letter}, either {one} is {d} or {two} is. Never both.',group(c['cells']),3000)
- lines.append({'kind':'touch','edges':[[a,z]],'start':m.now})
- m.cue(f'These two see each other. At most one is {d}, maybe neither.',group([a,z]),3200)
+ if p['rule']=='type2':
+  # draw both meetings: the one colour sees each colour of the other chain
+  ai=next(k for k,q in enumerate(A['colors'])if a in q);bad=COLOURS['A'][ai];pairs=[]
+  for half in B['colors']:
+   pairs.append(next((i,j)for i in([a]if z in half else sorted(A['colors'][ai]))for j in([z]if z in half else sorted(half))if sees(i,j)))
+  pairs.sort(key=lambda q:q!=(a,z))
+  for k,(i,j)in enumerate(pairs):
+   other=COLOURS['B'][next(n for n,half in enumerate(B['colors'])if j in half)]
+   lines.append({'kind':'touch','edges':[[i,j]],'start':m.now})
+   m.cue(f'This {bad} cell sees {other}.'if k==0 else f'And this {bad} cell sees {other}.',group([i,j]),2800)
+  m.cue(f'Chain A makes the {bad} cells act as one. So together they see {COLOURS["B"][0]} and {COLOURS["B"][1]}.',group(A['colors'][ai]),4200)
+  m.cue(f'{COLOURS["B"][0].capitalize()} or {COLOURS["B"][1]} is {d}. So {bad} cannot be. Check it on a copy.',group(A['colors'][ai]),3800)
+ else:
+  lines.append({'kind':'touch','edges':[[a,z]],'start':m.now})
+  m.cue(f'These two see each other. At most one is {d}, maybe neither.',group([a,z]),3200)
+ if p['rule']=='type1':
+  ai=next(k for k,q in enumerate(A['colors'])if a in q);bi=next(k for k,q in enumerate(B['colors'])if z in q);halves=(A['colors'][1-ai],B['colors'][1-bi]);names=(COLOURS['A'][1-ai],COLOURS['B'][1-bi])
+  m.cue(f'So at least one of {names[0]} and {names[1]} is {d}.',group(halves[0]+halves[1]),3400)
  for line in lines+colouring:line['end']=m.now
  m.frames.extend([{'do':'up','time':m.now},{'do':'depart','time':m.now+200,'ms':200},{'do':'hide','time':m.now+400}]);m.now+=700
  warnings=[]
  for k,c in enumerate(e['ideaCopies']):
   if k:m.tap(slot(1))
   m.cue('Copy the puzzle.',slot(k+2),1200);m.tap(slot(k+2))
-  kind=c['assumption']['kind'];i,q=c['assumption']['choice']
-  m.cue(f'Suppose {short(i)} IS {d}.'if k==0 else f'If not, its partner is. Fill {d} in {short(i)}.',group([i])if k==0 else group([a,i]),2400 if k==0 else 3200);m.fill(i,d)
-  for link in c['links']:
-   j,q=link['choice'];other=next(x for x in link['edge']if x!=j)
-   m.cue(f'Its partner is out, so {short(j)} is {q}.',group([other,j]),2400);m.tap(cell(j),2)
+  i,q=c['assumption']['choice']
+  if p['rule']=='type1':
+   # the whole colour is the assumption: show it once, then fill without further highlights
+   m.cue(f'{"Suppose"if k==0 else"Now suppose"} {names[k]} is {d}. Fill every {names[k]} cell.',group(halves[k]),2400);said=m.captions[-1];m.fill(i,d)
+   for link in c['links']:m.tap(cell(link['choice'][0]),2)
+   said['end']=m.now
+  else:
+   m.cue(f'Suppose {short(i)} IS {d}.',group([i]),2400);m.fill(i,d)
+   for link in c['links']:
+    j,q=link['choice'];m.cue(f'Its partner is out, so {short(j)} is {q}.',group([j]),2400,mark=False);m.tap(cell(j),2)
   if not c['outcome']['state']['valid']:
    x,y=[q[0]for q in c['outcome']['witnesses'][0]['choices']]
-   m.cue(f'Now both {short(x)} and {short(y)} need {d}. They share a box. Impossible.',group([x,y]),4200);m.now+=900;warnings.append(m.now-200)
+   shared=('row','column','box')[c['outcome']['witnesses'][0]['constraint'][0]-1]
+   m.cue(f'Now both {short(x)} and {short(y)} need {d}. They share a {shared}. Impossible.',group([x,y]),4200);m.now+=900;warnings.append(m.now-200)
   else:m.cue('See which notes this copy rules out.',group([i for i,x in e['targets']]),2600)
  m.tap(slot(1))
  for k in range(len(e['ideaCopies'])):m.overlay(k+2)
@@ -103,12 +125,9 @@ def multi(e,n,*,b,prior):
    arrows.append({'from':i,'to':seen,'start':m.now})
    m.cue(f'This cell sees {one} and {two}, so it cannot be {x}.',cell(i),3800);m.cue(f'Cross out {x} in {short(i)}.',cell(i),1400);m.strike(i,x);arrows[-1]['end']=m.now
  else:
-  bad=COLOURS['A'][ai];one,two=COLOURS['B']
-  # one cell of the impossible colour that sees each colour of the other chain
-  pairs=[next((i,q)for i in sorted(A['colors'][ai])for q in sorted(half)if sees(i,q))for half in B['colors']]
-  starts=m.now
-  for i,q in pairs:arrows.append({'from':i,'to':[q],'start':starts})
-  m.cue(f'{bad.capitalize()} sees both {one} and {two}. One of those is {d}.',group(sorted({k for pair in pairs for k in pair})),4200)
+  one,two=COLOURS['B']
+  for i,j in pairs:arrows.append({'from':i,'to':[j],'start':m.now})
+  m.cue(f'Together, {bad} sees both {one} and {two}. One of those is {d}.',group(sorted({k for pair in pairs for k in pair})),4200)
   m.cue(f'So no {bad} cell can be {d}.',targets,3000)
   # a struck cell loses its colour square, so the cross-out stays visible
   struck={}
