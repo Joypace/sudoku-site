@@ -20,6 +20,34 @@ class ALSXZ(unittest.TestCase):
             owner._als_stories.validate_story(data, e, base=owner._intermediate,
                                                motion=owner._ideas, number=n)
 
+    def test_starting_cleanup_is_proved_complete_and_not_animated(self):
+        for n, original in enumerate(self.examples, 1):
+            grid, candidates = owner._als.starting_position(original, base=owner._intermediate)
+            self.assertFalse(owner._intermediate._forced(grid, candidates))
+            for change in ('missing-step', 'invented-removal', 'hidden-fill'):
+                e = copy.deepcopy(original)
+                if change == 'missing-step':
+                    e['startingCleanup'].pop()
+                elif change == 'invented-removal':
+                    e['startingCleanup'][0]['eliminations'].append([0, 1])
+                else:
+                    e['startingCleanup'][0]['placement'] = [0, 1]
+                with self.subTest(example=n, change=change), self.assertRaises(ValueError):
+                    owner._als.starting_position(e, base=owner._intermediate)
+            scene = json.loads((ROOT / f'learn/als-xz/example-{n}.json').read_bytes())
+            self.assertEqual(scene['setup'], owner._als.starting_setup(original))
+            owner.validate_starting_setup('als-xz', scene, original)
+            for mutate in ('missing', 'extra-fill', 'wrong-slot'):
+                changed = copy.deepcopy(scene)
+                if mutate == 'missing': changed['setup'].pop()
+                elif mutate == 'extra-fill': changed['setup'].append({'id':'SET_FILL','slot':0})
+                else: changed['setup'][0]['slot'] = True
+                with self.subTest(example=n, setup=mutate), self.assertRaises(ValueError):
+                    owner.validate_starting_setup('als-xz', changed, original)
+            with self.assertRaises(ValueError):
+                owner.validate_starting_setup('x-wing', scene, original)
+            self.assertTrue(all(len(branch) == 1 for branch in original['branches']))
+
     def test_incomplete_groups_unrestricted_x_and_missing_copy_are_rejected(self):
         original = self.examples[0]
         edits = [lambda e: e['pattern']['A']['digits'].pop(),

@@ -196,6 +196,11 @@ _links_timeline=_load_sibling('links_production_timeline_v3')
 _lesson_experience_v5=_load_sibling('lesson_experience_v5')
 _lesson_suitability=_load_sibling('lesson_suitability')
 
+def validate_starting_setup(slug,data,example):
+ require(data.get('grid')==example['grid'] and type(data.get('setup')) is list,'No hidden setup may precede a shared example')
+ expected=_als.starting_setup(example) if slug=='als-xz' else []
+ require(json.dumps(data['setup'],sort_keys=True,separators=(',',':'))==json.dumps(expected,sort_keys=True,separators=(',',':')),'Only the exact proved pre-start ALS-XZ note cleanup is permitted; no hidden setup')
+
 def check_svg(file,scenario,example):
  raw=file.read_text();without_declaration=re.sub(r'^\s*<\?xml\s[^?]*\?>','',raw,count=1);require('<?' not in without_declaration,'SVG processing instructions are forbidden');require('<!DOCTYPE' not in raw.upper() and '<!ENTITY' not in raw.upper(),'External XML declarations are forbidden');root=ET.fromstring(raw);require(root.tag=='{'+SVG+'}svg','Not a standalone SVG');require(float(root.attrib.get('data-duration',0))>0,'Not an animation');early=root.find('{'+SVG+'}metadata');source=json.JSONDecoder().raw_decode(early.text)[0] if early is not None and early.text else {};vector=source.get('kind')=='production-vector'
  for e in root.iter():
@@ -269,7 +274,7 @@ def validate(root):
    stem=f'example-{n}';require(entry.get('id')==stem and example.get('id')==stem and example.get('animation')==stem+'.svg','Example ID mismatch');grid=example['grid'];require(grid not in grids,'Each example must use a different starting puzzle');grids.add(grid);require(bool(re.fullmatch('[0-9]{81}',grid)),'Invalid starting grid');require(share_grid(example['shareURL'])==grid,'Share link does not open the animated starting clues');
    if slug not in ['unique-rectangle','unique-rectangle-type-2','unique-rectangle-type-3','unique-rectangle-type-4','unique-rectangle-type-6','hidden-rectangle','bug-plus-one']:unique_solution(grid)
    PROOFS[slug](example)
-   scenario=folder/(stem+'.json');data=json.loads(scenario.read_text());require(data['grid']==grid and isinstance(data.get('setup'),list) and data['setup']==[],'No hidden setup may precede a shared example')
+   scenario=folder/(stem+'.json');data=json.loads(scenario.read_text());validate_starting_setup(slug,data,example)
    if slug in ['x-wing','naked-pair','pointing','hidden-pair','claiming']:require(data.get('expected',{}).get('initialStatus')=='dilemma','Missing initial Dilemma runtime assertion')
    if slug=='hidden-single':
     i,d,n=example['cell'],example['digit'],example['unitIndex'];kind=example['unit'];choice=[i//9,i%9,d];checks=data.get('expected',{});reveal=data.get('presentation',{}).get('choiceReveal',{});geometry={'row':[n,0,1,9],'column':[0,n,9,1],'box':[n//3*3,n%3*3,3,3]}[kind]

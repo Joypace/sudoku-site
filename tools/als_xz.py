@@ -51,13 +51,50 @@ def derive(pattern, candidates, *, base):
     return targets, frames, b._labels(candidates, named), sorted(places)
 
 
+
+def starting_position(example, *, base):
+    """Prove pre-start note cleanup, then require an earlier-rule fixed point."""
+    import importlib.util, json, time
+    from pathlib import Path
+    b = base
+    grid = list(map(int, example['grid']))
+    candidates = {i: set(ds) for i, ds in b._candidates(grid).items()}
+    raw = example.get('startingCleanup')
+    b._require(type(raw) is list and 1 <= len(raw) <= 32,
+               'Explain and prove the note cleanup before the example starts')
+    spec = importlib.util.spec_from_file_location('_als_prior_start', Path(__file__).with_name('expert_prerequisites.py'))
+    prior = importlib.util.module_from_spec(spec); spec.loader.exec_module(prior)
+    catalogue = json.loads((Path(__file__).parents[1] / 'learn/curriculum.json').read_bytes())
+    rank = {q['slug']: n for n, q in enumerate(catalogue['techniques'])}
+    deadline = time.monotonic() + 30
+    def earlier():
+        return [w for w in prior.deductions(grid, candidates, unique=True,
+            include_x=True, include_xy=True, include_aic=True, include_grouped=True,
+            deadline=deadline) if rank[w['technique']] < rank['als-xz']]
+    encode = lambda value: json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    for declared in raw:
+        b._require(type(declared) is dict and 'placement' not in declared,
+                   'Pre-start cleanup may remove proved notes, never hide a fill')
+        matches = [w for w in earlier()
+                   if encode(prior.ordinary.observed_witness(grid, candidates, w)) == encode(declared)]
+        b._require(len(matches) == 1, 'Every starting-note change needs its actual earlier-rule proof')
+        prior.ordinary.apply_deduction(grid, candidates, matches[0])
+    b._require(not earlier(), 'Finish easier note cleanup before teaching ALS-XZ')
+    b._require(not b._forced(grid, candidates), 'Prepared example must start at Dilemma')
+    return grid, candidates
+
+
+def starting_setup(example):
+    return [{'id': 'DELETE_NOTE', 'choice': {'row': i // 9, 'col': i % 9, 'label': d - 1}, 'slot': 0}
+            for step in example['startingCleanup'] for i, d in step['eliminations']]
+
+
 def validate(example, *, base):
     b = base
     b._require(type(example) is dict and example.get('slug') == 'als-xz'
                and type(example.get('grid')) is str and re.fullmatch('[0-9]{81}', example['grid']),
                'Exact ALS-XZ namespace and starting grid required')
-    grid = list(map(int, example['grid']))
-    candidates = b._candidates(grid)
+    grid, candidates = starting_position(example, base=b)
     b._consistent(grid, candidates)
     b._require(not b._forced(grid, candidates), 'Start at zero singles')
     p = example['pattern']
@@ -75,7 +112,7 @@ def validate(example, *, base):
     for cell in places:
         state = grid.copy()
         state[cell] = x
-        now = {i: set(ds) for i, ds in b._candidates(state).items()}
+        now = {i: set(ds) & candidates[i] for i, ds in b._candidates(state).items()}
         b._consistent(state, now)
         losing = 'B' if cell in p['A']['cells'] else 'A'
         group = p[losing]
@@ -103,14 +140,15 @@ def validate_checkpoints(example, *, base):
     states = example.get('coreCheckpoints')
     names = ['initial', *[f'copy-{n}-result' for n in range(1, count + 1)], 'final']
     b._require(type(states) is dict and set(states) == set(names), 'Complete actual Core checkpoints required')
-    original = list(map(int, example['grid']))
+    original, starting = starting_position(example, base=b)
+    pre_removed = {tuple(q) for step in example['startingCleanup'] for q in step['eliminations']}
     targets = set(map(tuple, example['targets']))
     for name in names:
         done = count if name == 'final' else 0 if name == 'initial' else int(name.split('-')[1])
         state = states[name]
         b._require(type(state) is dict and type(state.get('boardCount')) is int and state['boardCount'] == done + 1
                    and type(state.get('displaySlot')) is int and state['displaySlot'] == (0 if name in ('initial', 'final') else done)
-                   and state.get('canUndo') is (name != 'initial')
+                   and state.get('canUndo') is True
                    and state.get('canRedo') is False and state.get('redo') is None,
                    'Checkpoint must preserve the actual copy count, selection and history')
         boards = state.get('boards')
@@ -122,7 +160,7 @@ def validate_checkpoints(example, *, base):
             if slot:
                 i, d = example['branches'][slot - 1][0]
                 grid[i] = d
-            excluded = targets if slot or name == 'final' else set()
+            excluded = pre_removed | (targets if slot or name == 'final' else set())
             b._require(type(board.get('fills')) is list and all(type(d) is int for d in board['fills'])
                        and board['fills'] == [d - 1 for d in grid], 'No hidden fill in a Core checkpoint')
             expected_notes = [(i, d) not in excluded for i in range(81) for d in range(1, 10)]

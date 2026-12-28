@@ -3,6 +3,10 @@ import json
 
 
 def build(example, number, *, base, motion, events=None):
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location('_als_story_position', Path(__file__).with_name('als_xz.py'))
+    proof = importlib.util.module_from_spec(spec); spec.loader.exec_module(proof)
     p = example['pattern']
     x, z = p['x'], p['z']
     m = motion.Motion()
@@ -56,8 +60,7 @@ def build(example, number, *, base, motion, events=None):
         events.append({'op': 'strike', 'slot': 0, 'choice': [i, d]})
     m.cue('Keep the other notes.', motion.BOARD, 2600)
     events.append({'op': 'inspect', 'checkpointLabel': 'final', 'time': m.now - 200})
-    grid = list(map(int, example['grid']))
-    cs = base._candidates(grid)
+    grid, cs = proof.starting_position(example, base=base)
     removed = set(map(tuple, example['targets']))
     count = len(example['branches'])
     expected = {
@@ -70,6 +73,7 @@ def build(example, number, *, base, motion, events=None):
     }
     data = motion.pack(f'ALS-XZ example {number}', example['grid'], m, expected,
                        (example['frames'], example['labels']))
+    data['setup'] = proof.starting_setup(example)
     data['presentation']['trialFrames'] = results
     if 'coreCheckpoints' in example:
         states = example['coreCheckpoints']
