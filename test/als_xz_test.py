@@ -48,6 +48,15 @@ class ALSXZ(unittest.TestCase):
                 owner.validate_starting_setup('x-wing', scene, original)
             self.assertTrue(all(len(branch) == 1 for branch in original['branches']))
 
+    def test_an_als_xz_start_cannot_be_claimed_as_a_later_prepared_role(self):
+        for e in self.examples:
+            with self.assertRaisesRegex(ValueError, 'Finish easier note cleanup'):
+                owner._als.starting_position(e, base=owner._intermediate,
+                                            technique='als-xy-wing')
+        with self.assertRaisesRegex(ValueError, 'Trusted prepared-start technique'):
+            owner._als.starting_position(self.examples[0], base=owner._intermediate,
+                                        technique='untrusted-role')
+
     def test_incomplete_groups_unrestricted_x_and_missing_copy_are_rejected(self):
         original = self.examples[0]
         edits = [lambda e: e['pattern']['A']['digits'].pop(),

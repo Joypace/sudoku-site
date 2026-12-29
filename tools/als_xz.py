@@ -52,15 +52,16 @@ def derive(pattern, candidates, *, base):
 
 
 
-def starting_position(example, *, base):
+def starting_position(example, *, base, technique="als-xz"):
     """Prove pre-start note cleanup, then require an earlier-rule fixed point."""
     import importlib.util, json, time
     from pathlib import Path
     b = base
+    b._require(technique in ('als-xz','als-xy-wing'), 'Trusted prepared-start technique required')
     grid = list(map(int, example['grid']))
     candidates = {i: set(ds) for i, ds in b._candidates(grid).items()}
     raw = example.get('startingCleanup')
-    b._require(type(raw) is list and 1 <= len(raw) <= 32,
+    b._require(type(raw) is list and (1 if technique == 'als-xz' else 0) <= len(raw) <= 32,
                'Explain and prove the note cleanup before the example starts')
     spec = importlib.util.spec_from_file_location('_als_prior_start', Path(__file__).with_name('expert_prerequisites.py'))
     prior = importlib.util.module_from_spec(spec); spec.loader.exec_module(prior)
@@ -70,7 +71,8 @@ def starting_position(example, *, base):
     def earlier():
         return [w for w in prior.deductions(grid, candidates, unique=True,
             include_x=True, include_xy=True, include_aic=True, include_grouped=True,
-            deadline=deadline) if rank[w['technique']] < rank['als-xz']]
+            include_als=(technique == 'als-xy-wing'),
+            deadline=deadline) if rank[w['technique']] < rank[technique]]
     encode = lambda value: json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
     for declared in raw:
         b._require(type(declared) is dict and 'placement' not in declared,
