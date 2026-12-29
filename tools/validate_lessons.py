@@ -156,6 +156,13 @@ _als_stories=_load_sibling('als_xz_stories')
 def _als_validate(example):
  _als.validate(example,base=_intermediate);_als.validate_checkpoints(example,base=_intermediate)
 PROOFS['als-xz']=_als_validate
+_alsxy=_load_sibling('als_xy_wing')
+_alsxy_quality=_load_sibling('als_xy_quality')
+_alsxy_stories=_load_sibling('als_xy_stories')
+def _alsxy_validate(example):
+ _alsxy.validate(example,base=_intermediate,als=_als,quality=_alsxy_quality,unique_root=unique_solution)
+ _alsxy.validate_checkpoints(example,base=_intermediate,als=_als)
+PROOFS['als-xy-wing']=_alsxy_validate
 _sue=_load_sibling('sue_de_coq')
 _expert_prior=_load_sibling('expert_prerequisites')
 PROOFS['sue-de-coq']=lambda example:_sue.validate(example,base=_intermediate)
@@ -198,8 +205,8 @@ _lesson_suitability=_load_sibling('lesson_suitability')
 
 def validate_starting_setup(slug,data,example):
  require(data.get('grid')==example['grid'] and type(data.get('setup')) is list,'No hidden setup may precede a shared example')
- expected=_als.starting_setup(example) if slug=='als-xz' else []
- require(json.dumps(data['setup'],sort_keys=True,separators=(',',':'))==json.dumps(expected,sort_keys=True,separators=(',',':')),'Only the exact proved pre-start ALS-XZ note cleanup is permitted; no hidden setup')
+ expected=_als.starting_setup(example) if slug in ('als-xz','als-xy-wing') else []
+ require(json.dumps(data['setup'],sort_keys=True,separators=(',',':'))==json.dumps(expected,sort_keys=True,separators=(',',':')),'Only the exact proved pre-start ALS note cleanup is permitted; no hidden setup')
 
 def check_svg(file,scenario,example):
  raw=file.read_text();without_declaration=re.sub(r'^\s*<\?xml\s[^?]*\?>','',raw,count=1);require('<?' not in without_declaration,'SVG processing instructions are forbidden');require('<!DOCTYPE' not in raw.upper() and '<!ENTITY' not in raw.upper(),'External XML declarations are forbidden');root=ET.fromstring(raw);require(root.tag=='{'+SVG+'}svg','Not a standalone SVG');require(float(root.attrib.get('data-duration',0))>0,'Not an animation');early=root.find('{'+SVG+'}metadata');source=json.JSONDecoder().raw_decode(early.text)[0] if early is not None and early.text else {};vector=source.get('kind')=='production-vector'
@@ -294,6 +301,7 @@ def validate(root):
    if slug=='unique-rectangle-type-4':_rectangle4.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
+   if slug=='als-xy-wing':_alsxy_stories.validate_story(data,example,base=_intermediate,als=_als,motion=_ideas,proof=_alsxy,quality=_alsxy_quality,unique_root=unique_solution,number=n)
    if slug=='als-xz':_als_stories.validate_story(data,example,base=_intermediate,motion=_ideas,number=n)
    if slug=='sue-de-coq':_sue.validate_story(data,example,common=_stories,base=_intermediate)
    if slug=='x-chain':_xchain.validate_story(data,example,common=_stories,base=_intermediate,valid_copy=_sue)

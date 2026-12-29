@@ -70,7 +70,8 @@ embedded as an image to avoid a remote request. Its 48px height has 12px clear s
 Keep new lessons in the appropriate learning position. Several lessons may share a
 publication date; completed lessons can be published as ready. Each page has 3–5 original practice examples, a real App-exported
 SVG animation and a native puzzle-share link for every example. The animation's
-starting givens must match the link; no hidden note edits may precede playback.
+starting givens must match the link. Any note cleanup before playback must be
+disclosed on the page and proved by the lesson's validator.
 
 The private Ops authoring/export/scheduling workflow lives outside this public
 repository at `workshops/ops/technique-pages`. It uses the existing App tutorial
