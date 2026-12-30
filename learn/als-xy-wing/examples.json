@@ -5859,7 +5859,7 @@
         "displaySlot": 0
       }
     },
-    "scenarioSHA256": "007516566f04c26e4ae28fef604a56e0414a17fb997ed5394a162ae24136f489"
+    "scenarioSHA256": "74260c7ea9bb292d22683ca4661f9e79e40ba4a9e5e5d620ed550d032b375be3"
   },
   {
     "slug": "als-xy-wing",
@@ -12153,7 +12153,7 @@
         "displaySlot": 0
       }
     },
-    "scenarioSHA256": "4fb707e44f30036990d45836d9a42e8d02f9dd8e4a8e76213caa56c3dbd9a566"
+    "scenarioSHA256": "a44db961233c43bc2a56bc70fbcd5f8a73369319ddc4cba9100d0737daff6936"
   },
   {
     "slug": "als-xy-wing",
@@ -22001,6 +22001,6 @@
         "displaySlot": 0
       }
     },
-    "scenarioSHA256": "480440eacd747acf2914fb93dd290033bd4d4ff9a8e0413e3e0f3362522c78cb"
+    "scenarioSHA256": "0dd1c78be57290a652f54d0a30942a696868c366a1c34b068808df146c502b8c"
   }
 ]

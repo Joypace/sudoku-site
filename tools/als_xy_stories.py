@@ -3,7 +3,8 @@ import json
 name=lambda i:f'row {i//9+1}, column {i%9+1}'
 
 def build(e,number,*,base,als,motion,proof,quality,unique_root,events=None):
- g,cs=proof.validate(e,base=base,als=als,quality=quality,unique_root=unique_root);p=e['pattern'];z=p['z'];middle_kind=p['M']['unit'];m=motion.Motion();m.now=2900
+ g,cs=proof.validate(e,base=base,als=als,quality=quality,unique_root=unique_root);p=e['pattern'];z=p['z'];middle_kind=p['M']['unit'];m=motion.Motion();m.now=500
+ m.cue('The lit notes form three small groups. Each has one more number than it has cells.',motion.BOARD,3600,mark=False)
  if events is None:events=[]
  events.append({'op':'inspect','checkpointLabel':'initial','time':2500})
  for key,label in [('A','A'),('M','middle'),('B','B')]:

@@ -359,7 +359,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 13900,
+      "time": 15100,
       "ms": 350
     },
     {
@@ -369,16 +369,16 @@
         "slot": 2
       },
       "count": 1,
-      "time": 14400
+      "time": 15600
     },
     {
       "do": "depart",
-      "time": 14900,
+      "time": 16100,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 15100
+      "time": 16300
     },
     {
       "do": "hover",
@@ -389,7 +389,7 @@
           6
         ]
       },
-      "time": 17650,
+      "time": 18850,
       "ms": 350
     },
     {
@@ -401,7 +401,7 @@
           6
         ]
       },
-      "time": 18150
+      "time": 19350
     },
     {
       "do": "move",
@@ -416,26 +416,26 @@
           0.0
         ]
       },
-      "time": 18230,
+      "time": 19430,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 4,
-      "time": 18750
+      "time": 19950
     },
     {
       "do": "up",
-      "time": 19450
+      "time": 20650
     },
     {
       "do": "depart",
-      "time": 19950,
+      "time": 21150,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 20150
+      "time": 21350
     },
     {
       "do": "hover",
@@ -446,7 +446,7 @@
           7
         ]
       },
-      "time": 28350,
+      "time": 29550,
       "ms": 350
     },
     {
@@ -458,7 +458,7 @@
           7
         ]
       },
-      "time": 28850,
+      "time": 30050,
       "inputDelay": 440
     },
     {
@@ -474,21 +474,21 @@
           1.617
         ]
       },
-      "time": 28890,
+      "time": 30090,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 29540
+      "time": 30740
     },
     {
       "do": "depart",
-      "time": 30050,
+      "time": 31250,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 30250
+      "time": 31450
     },
     {
       "do": "hover",
@@ -499,7 +499,7 @@
           2
         ]
       },
-      "time": 38450,
+      "time": 39650,
       "ms": 350
     },
     {
@@ -511,7 +511,7 @@
           2
         ]
       },
-      "time": 38950,
+      "time": 40150,
       "inputDelay": 440
     },
     {
@@ -527,21 +527,21 @@
           1.1433916651786473
         ]
       },
-      "time": 38990,
+      "time": 40190,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 39640
+      "time": 40840
     },
     {
       "do": "depart",
-      "time": 40150,
+      "time": 41350,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 40350
+      "time": 41550
     },
     {
       "do": "hover",
@@ -549,7 +549,7 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 45050,
+      "time": 46250,
       "ms": 350
     },
     {
@@ -559,16 +559,16 @@
         "slot": 1
       },
       "count": 1,
-      "time": 45550
+      "time": 46750
     },
     {
       "do": "depart",
-      "time": 46050,
+      "time": 47250,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 46250
+      "time": 47450
     },
     {
       "do": "hover",
@@ -579,7 +579,7 @@
           6
         ]
       },
-      "time": 51800,
+      "time": 53000,
       "ms": 350
     },
     {
@@ -591,7 +591,7 @@
           6
         ]
       },
-      "time": 52300,
+      "time": 53500,
       "inputDelay": 440
     },
     {
@@ -607,30 +607,38 @@
           0.0
         ]
       },
-      "time": 52340,
+      "time": 53540,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 52990
+      "time": 54190
     },
     {
       "do": "depart",
-      "time": 53500,
+      "time": 54700,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 53700
+      "time": 54900
     }
   ],
   "presentation": {
-    "duration": 57300,
+    "duration": 58500,
     "captions": [
       {
+        "text": "The lit notes form three small groups. Each has one more number than it has cells.",
+        "start": 500,
+        "end": 4100,
+        "target": {
+          "part": "board"
+        }
+      },
+      {
         "text": "Group A: 4 cells, with 2, 3, 4, 6, 8 between them.",
-        "start": 2900,
-        "end": 6100,
+        "start": 4100,
+        "end": 7300,
         "target": {
           "part": "cells",
           "cells": [
@@ -655,8 +663,8 @@
       },
       {
         "text": "Group middle: 2 cells, with 5, 8, 9 between them.",
-        "start": 6100,
-        "end": 9300,
+        "start": 7300,
+        "end": 10500,
         "target": {
           "part": "cells",
           "cells": [
@@ -673,8 +681,8 @@
       },
       {
         "text": "Group B: 2 cells, with 2, 4, 9 between them.",
-        "start": 9300,
-        "end": 12500,
+        "start": 10500,
+        "end": 13700,
         "target": {
           "part": "cells",
           "cells": [
@@ -691,8 +699,8 @@
       },
       {
         "text": "Copy the original to test this outside note.",
-        "start": 12500,
-        "end": 13900,
+        "start": 13700,
+        "end": 15100,
         "target": {
           "part": "slot",
           "slot": 2
@@ -700,8 +708,8 @@
       },
       {
         "text": "First copy: suppose row 2, column 7 IS 4.",
-        "start": 15250,
-        "end": 17650,
+        "start": 16450,
+        "end": 18850,
         "target": {
           "part": "cell",
           "cell": [
@@ -712,8 +720,8 @@
       },
       {
         "text": "Group A lost 4. Its 4 cells must use 2, 3, 6, 8, including 8.",
-        "start": 20350,
-        "end": 23950,
+        "start": 21550,
+        "end": 25150,
         "target": {
           "part": "cells",
           "cells": [
@@ -738,8 +746,8 @@
       },
       {
         "text": "Every 8 here sees its places in the middle. Remove those middle notes.",
-        "start": 23950,
-        "end": 26750,
+        "start": 25150,
+        "end": 27950,
         "target": {
           "part": "cells",
           "cells": [
@@ -756,8 +764,8 @@
       },
       {
         "text": "Remove 8 from row 5, column 8 on this copy.",
-        "start": 26750,
-        "end": 28350,
+        "start": 27950,
+        "end": 29550,
         "target": {
           "part": "cell",
           "cell": [
@@ -768,8 +776,8 @@
       },
       {
         "text": "Group B lost 4. Its 2 cells must use 2, 9, including 9.",
-        "start": 30450,
-        "end": 34050,
+        "start": 31650,
+        "end": 35250,
         "target": {
           "part": "cells",
           "cells": [
@@ -786,8 +794,8 @@
       },
       {
         "text": "Every 9 here sees its places in the middle. Remove those middle notes.",
-        "start": 34050,
-        "end": 36850,
+        "start": 35250,
+        "end": 38050,
         "target": {
           "part": "cells",
           "cells": [
@@ -804,8 +812,8 @@
       },
       {
         "text": "Remove 9 from row 5, column 3 on this copy.",
-        "start": 36850,
-        "end": 38450,
+        "start": 38050,
+        "end": 39650,
         "target": {
           "part": "cell",
           "cell": [
@@ -816,8 +824,8 @@
       },
       {
         "text": "Both middle cells now need 5. They share a row, so this cannot work.",
-        "start": 40550,
-        "end": 44150,
+        "start": 41750,
+        "end": 45350,
         "target": {
           "part": "cells",
           "cells": [
@@ -834,8 +842,8 @@
       },
       {
         "text": "Those middle cross-outs were only part of the failed test. Keep those notes on the original.",
-        "start": 46400,
-        "end": 49400,
+        "start": 47600,
+        "end": 50600,
         "target": {
           "part": "cells",
           "cells": [
@@ -852,8 +860,8 @@
       },
       {
         "text": "The copied test rules out 4 in row 2, column 7. Cross it out here.",
-        "start": 49400,
-        "end": 51800,
+        "start": 50600,
+        "end": 53000,
         "target": {
           "part": "cell",
           "cell": [
@@ -864,8 +872,8 @@
       },
       {
         "text": "Keep the other notes.",
-        "start": 53900,
-        "end": 56900,
+        "start": 55100,
+        "end": 58100,
         "target": {
           "part": "board"
         }
@@ -873,7 +881,7 @@
     ],
     "focus": [
       {
-        "start": 2900,
+        "start": 4100,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -887,7 +895,7 @@
         "to": 2
       },
       {
-        "start": 2900,
+        "start": 4100,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -901,7 +909,7 @@
         "to": 2
       },
       {
-        "start": 2900,
+        "start": 4100,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -915,7 +923,7 @@
         "to": 2
       },
       {
-        "start": 2900,
+        "start": 4100,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -929,7 +937,7 @@
         "to": 2
       },
       {
-        "start": 6100,
+        "start": 7300,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -943,7 +951,7 @@
         "to": 2
       },
       {
-        "start": 6100,
+        "start": 7300,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -957,7 +965,7 @@
         "to": 2
       },
       {
-        "start": 9300,
+        "start": 10500,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -971,7 +979,7 @@
         "to": 2
       },
       {
-        "start": 9300,
+        "start": 10500,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -985,7 +993,7 @@
         "to": 2
       },
       {
-        "start": 12500,
+        "start": 13700,
         "duration": 1400,
         "shape": "rect",
         "target": {
@@ -996,7 +1004,7 @@
         "to": 2
       },
       {
-        "start": 15250,
+        "start": 16450,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1010,7 +1018,7 @@
         "to": 2
       },
       {
-        "start": 20350,
+        "start": 21550,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1024,7 +1032,7 @@
         "to": 2
       },
       {
-        "start": 20350,
+        "start": 21550,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1038,7 +1046,7 @@
         "to": 2
       },
       {
-        "start": 20350,
+        "start": 21550,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1052,7 +1060,7 @@
         "to": 2
       },
       {
-        "start": 20350,
+        "start": 21550,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1066,7 +1074,7 @@
         "to": 2
       },
       {
-        "start": 23950,
+        "start": 25150,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1080,7 +1088,7 @@
         "to": 2
       },
       {
-        "start": 23950,
+        "start": 25150,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1094,7 +1102,7 @@
         "to": 2
       },
       {
-        "start": 26750,
+        "start": 27950,
         "duration": 1600,
         "shape": "rect",
         "target": {
@@ -1108,7 +1116,7 @@
         "to": 2
       },
       {
-        "start": 30450,
+        "start": 31650,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1122,7 +1130,7 @@
         "to": 2
       },
       {
-        "start": 30450,
+        "start": 31650,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1136,7 +1144,7 @@
         "to": 2
       },
       {
-        "start": 34050,
+        "start": 35250,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1150,7 +1158,7 @@
         "to": 2
       },
       {
-        "start": 34050,
+        "start": 35250,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1164,7 +1172,7 @@
         "to": 2
       },
       {
-        "start": 36850,
+        "start": 38050,
         "duration": 1600,
         "shape": "rect",
         "target": {
@@ -1178,7 +1186,7 @@
         "to": 2
       },
       {
-        "start": 40550,
+        "start": 41750,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1192,7 +1200,7 @@
         "to": 2
       },
       {
-        "start": 40550,
+        "start": 41750,
         "duration": 3600,
         "shape": "rect",
         "target": {
@@ -1206,7 +1214,7 @@
         "to": 2
       },
       {
-        "start": 46400,
+        "start": 47600,
         "duration": 3000,
         "shape": "rect",
         "target": {
@@ -1220,7 +1228,7 @@
         "to": 2
       },
       {
-        "start": 46400,
+        "start": 47600,
         "duration": 3000,
         "shape": "rect",
         "target": {
@@ -1234,7 +1242,7 @@
         "to": 2
       },
       {
-        "start": 49400,
+        "start": 50600,
         "duration": 2400,
         "shape": "rect",
         "target": {
@@ -1248,7 +1256,7 @@
         "to": 2
       },
       {
-        "start": 53900,
+        "start": 55100,
         "duration": 3000,
         "shape": "rect",
         "target": {
@@ -1441,7 +1449,7 @@
       ]
     },
     "trialFrames": [
-      44800
+      46000
     ],
     "searchCheckpoints": [
       {
@@ -2373,7 +2381,7 @@
         }
       },
       {
-        "time": 44800,
+        "time": 46000,
         "state": {
           "boards": [
             {
@@ -4223,7 +4231,7 @@
         }
       },
       {
-        "time": 56700,
+        "time": 57900,
         "state": {
           "boards": [
             {

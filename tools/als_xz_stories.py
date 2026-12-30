@@ -10,7 +10,9 @@ def build(example, number, *, base, motion, events=None):
     p = example['pattern']
     x, z = p['x'], p['z']
     m = motion.Motion()
-    m.now = 2900
+    m.now = 500
+    m.cue('The lit notes form two groups. Each group has one more number than it has cells.',
+          motion.BOARD, 3600, mark=False)
     if events is None:
         events = []
     events.append({'op': 'inspect', 'checkpointLabel': 'initial', 'time': 2500})

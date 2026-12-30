@@ -226,7 +226,7 @@
       "band": "adept"
     },
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAYAkAIAA5AACTAQBHmGAAN1F0WThiNSBgGUAAAAcZcJAAQAQAlwAGCPCqnu",
-    "scenarioSHA256": "2d5c24a02e93353cbccad3595e76a0f7e41c81df8968da2bb9aafb1bf4c643d0",
+    "scenarioSHA256": "ce7a336c3cfd096a28ccf61785816733fd394394165c75e7ba8d89d609322fda",
     "startingCleanup": [
       {
         "technique": "aic",
@@ -9266,7 +9266,7 @@
       "band": "master"
     },
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEHUAAABgAwBwAEAJAAkAEAAABwAgAIAFAEAAAgAAEAAAADQAcABgADCpx_P7",
-    "scenarioSHA256": "cb3ccd384d0d45b4f9eb35f9eac0195c8a5df59801b1236970802f852fea63ea",
+    "scenarioSHA256": "c29ae700678ed552b431d51c70a78fa0fcd2a3cc6d5b4c3fc19423aa19a3591c",
     "startingCleanup": [
       {
         "technique": "pointing",
@@ -22578,7 +22578,7 @@
       "band": "master"
     },
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABhQAmAAYEgwIFAyQFYIAGAABQIAZQAwUDBIcGAACEBgMIAAABQFAACAAwkWLm",
-    "scenarioSHA256": "2b31830d87c4198637f470afffb3ae660dfa6bce06c90b4388fd564285daaa23",
+    "scenarioSHA256": "05d20e9cf5e8246af08cb31867ec30b14b30b9d2c051361e6581f5e225c8cbeb",
     "startingCleanup": [
       {
         "technique": "hidden-pair",
