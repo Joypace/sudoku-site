@@ -163,6 +163,15 @@ def _alsxy_validate(example):
  _alsxy.validate(example,base=_intermediate,als=_als,quality=_alsxy_quality,unique_root=unique_solution)
  _alsxy.validate_checkpoints(example,base=_intermediate,als=_als)
 PROOFS['als-xy-wing']=_alsxy_validate
+_alschain=_load_sibling('als_chain')
+_alschain_start=_load_sibling('als_chain_start')
+_alschain_stories=_load_sibling('als_chain_stories')
+def als_chain_arguments():
+ return dict(base=_intermediate,als=_als,motion=_ideas,proof=_alschain,quality=_alsxy_quality,prior=_expert_prior,starting=_alschain_start,warning=_alsxy.warning_state,unique_root=unique_solution)
+def _alschain_validate(example):
+ _alschain.validate(example,base=_intermediate,quality=_alsxy_quality,prior=_expert_prior,starting=_alschain_start,warning=_alsxy.warning_state,unique_root=unique_solution)
+ _alschain.validate_checkpoints(example,base=_intermediate)
+PROOFS['als-chain']=_alschain_validate
 _sue=_load_sibling('sue_de_coq')
 _expert_prior=_load_sibling('expert_prerequisites')
 PROOFS['sue-de-coq']=lambda example:_sue.validate(example,base=_intermediate)
@@ -205,7 +214,7 @@ _lesson_suitability=_load_sibling('lesson_suitability')
 
 def validate_starting_setup(slug,data,example):
  require(data.get('grid')==example['grid'] and type(data.get('setup')) is list,'No hidden setup may precede a shared example')
- expected=_als.starting_setup(example) if slug in ('als-xz','als-xy-wing') else []
+ expected=_als.starting_setup(example) if slug in ('als-xz','als-xy-wing','als-chain') else []
  require(json.dumps(data['setup'],sort_keys=True,separators=(',',':'))==json.dumps(expected,sort_keys=True,separators=(',',':')),'Only the exact proved pre-start ALS note cleanup is permitted; no hidden setup')
 
 def check_svg(file,scenario,example):
@@ -301,6 +310,7 @@ def validate(root):
    if slug=='unique-rectangle-type-4':_rectangle4.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
+   if slug=='als-chain':_alschain_stories.validate_story(data,example,**als_chain_arguments(),number=n)
    if slug=='als-xy-wing':_alsxy_stories.validate_story(data,example,base=_intermediate,als=_als,motion=_ideas,proof=_alsxy,quality=_alsxy_quality,unique_root=unique_solution,number=n)
    if slug=='als-xz':_als_stories.validate_story(data,example,base=_intermediate,motion=_ideas,number=n)
    if slug=='sue-de-coq':_sue.validate_story(data,example,common=_stories,base=_intermediate)

@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {closeOwnedBrowser} from './browser_cleanup.mjs';
 const url=process.argv[2]||'http://127.0.0.1:8090/';
 const profile=await fs.mkdtemp(path.join(os.tmpdir(),'homepage-svg-browser-'));
 const browser=spawn(process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',[
@@ -39,7 +40,7 @@ try{
  await read(`scrollTo({top:0,behavior:'instant'})`);
  await until(`${svg}.animationsPaused()`,'Offscreen animation did not stop');
  await read(`document.querySelector('.tip-animation').scrollIntoView({block:'center',behavior:'instant'})`);
- await until(`!${svg}.animationsPaused()`,'Returning animation did not autoplay');
+ await until(`${svg}?.localName==='svg' && !${svg}.animationsPaused()`,'Returning animation did not autoplay');
  assert.equal(await read(`document.querySelectorAll('[data-tip-action]').length`),0,'Unexpected playback buttons');
  const paint=await read(`(async()=>{const gaps=[];let last=performance.now();for(let i=0;i<60;i++){await new Promise(requestAnimationFrame);const now=performance.now();gaps.push(now-last);last=now;}gaps.sort((a,b)=>a-b);return {median:gaps[30],p95:gaps[57]}})()`);
  const before=await read('scrollY');
@@ -81,4 +82,4 @@ try{
  assert(!requests.some(value=>/\.wasm(?:\?|$)|flutter(?:_bootstrap)?\.js|main\.dart\.js/.test(value)),'Homepage downloaded a Flutter runtime');
  assert.equal(exceptions.length,0,JSON.stringify(exceptions));
  console.log('PASS: click-free visible autoplay, 1.5-second reading gap and repeat, offscreen stop, return autoplay, wheel scrolling, responsive widths, reduced motion, single-expanded Help with unload; no Flutter web runtime');
-}finally{socket?.close();browser.kill()}
+}finally{socket?.close();await closeOwnedBrowser(browser);await fs.rm(profile,{recursive:true,force:true})}

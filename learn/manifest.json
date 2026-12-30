@@ -787,6 +787,23 @@
       ]
     },
     {
+      "slug": "als-chain",
+      "title": "ALS Chain",
+      "description": "Link four almost locked groups to cross out a number seen by both ends.",
+      "published": "2026-12-30",
+      "examples": [
+        {
+          "id": "example-1"
+        },
+        {
+          "id": "example-2"
+        },
+        {
+          "id": "example-3"
+        }
+      ]
+    },
+    {
       "slug": "brute-force",
       "title": "Brute Force: explore a choice, follow it, and backtrack",
       "description": "When nothing is forced, try a guess and follow it. If it breaks a rule, back up and cross that guess out.",
