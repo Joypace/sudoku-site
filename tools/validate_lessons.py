@@ -182,6 +182,14 @@ def _death_validate(example):
  _death.validate(example,base=_intermediate,quality=_alsxy_quality,prior=_expert_prior,starting=_death_start,four=_death_four,warning=_alsxy.warning_state,unique_root=unique_solution)
  _death.validate_checkpoints(example,base=_intermediate)
 PROOFS['death-blossom']=_death_validate
+_forcing=_load_sibling('forcing_chain')
+_forcing_prior=_load_sibling('forcing_chain_prior')
+_forcing_stories=_load_sibling('forcing_chain_stories')
+def forcing_context():
+ from types import SimpleNamespace
+ return SimpleNamespace(_intermediate=_intermediate,_alsxy_quality=_alsxy_quality,_expert_prior=_expert_prior,_death_start=_death_start,_death_four=_death_four,_death=_death,_alsxy=_alsxy,unique_solution=unique_solution)
+def forcing_arguments():return dict(context=forcing_context(),earlier=_forcing_prior,proof=_forcing,motion=_ideas,als=_als)
+PROOFS['forcing-chain']=lambda e:_forcing.validate(e,context=forcing_context(),earlier=_forcing_prior)
 _sue=_load_sibling('sue_de_coq')
 _expert_prior=_load_sibling('expert_prerequisites')
 PROOFS['sue-de-coq']=lambda example:_sue.validate(example,base=_intermediate)
@@ -224,7 +232,7 @@ _lesson_suitability=_load_sibling('lesson_suitability')
 
 def validate_starting_setup(slug,data,example):
  require(data.get('grid')==example['grid'] and type(data.get('setup')) is list,'No hidden setup may precede a shared example')
- expected=_als.starting_setup(example) if slug in ('als-xz','als-xy-wing','als-chain','death-blossom') else []
+ expected=_als.starting_setup(example) if slug in ('als-xz','als-xy-wing','als-chain','death-blossom','forcing-chain') else []
  require(json.dumps(data['setup'],sort_keys=True,separators=(',',':'))==json.dumps(expected,sort_keys=True,separators=(',',':')),'Only the exact proved pre-start ALS note cleanup is permitted; no hidden setup')
 
 def check_svg(file,scenario,example):
@@ -321,6 +329,7 @@ def validate(root):
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='als-chain':_alschain_stories.validate_story(data,example,**als_chain_arguments(),number=n)
+   if slug=='forcing-chain':_forcing_stories.validate_story(data,example,number=n,**forcing_arguments())
    if slug=='death-blossom':_death_stories.validate_story(data,example,**death_arguments(),number=n)
    if slug=='als-xy-wing':_alsxy_stories.validate_story(data,example,base=_intermediate,als=_als,motion=_ideas,proof=_alsxy,quality=_alsxy_quality,unique_root=unique_solution,number=n)
    if slug=='als-xz':_als_stories.validate_story(data,example,base=_intermediate,motion=_ideas,number=n)
