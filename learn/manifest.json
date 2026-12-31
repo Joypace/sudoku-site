@@ -804,6 +804,23 @@
       ]
     },
     {
+      "slug": "death-blossom",
+      "title": "Death Blossom",
+      "description": "Connect every choice in one cell to a group that rules out the same outside note.",
+      "published": "2026-12-31",
+      "examples": [
+        {
+          "id": "example-1"
+        },
+        {
+          "id": "example-2"
+        },
+        {
+          "id": "example-3"
+        }
+      ]
+    },
+    {
       "slug": "brute-force",
       "title": "Brute Force: explore a choice, follow it, and backtrack",
       "description": "When nothing is forced, try a guess and follow it. If it breaks a rule, back up and cross that guess out.",
