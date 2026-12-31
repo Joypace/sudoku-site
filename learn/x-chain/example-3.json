@@ -549,6 +549,14 @@
     "duration": 56100,
     "captions": [
       {
+        "text": "The lit 9s form one chain. Each one affects the next.",
+        "start": 500,
+        "end": 3300,
+        "target": {
+          "part": "board"
+        }
+      },
+      {
         "text": "Copy the original to test one of the two starting places.",
         "start": 3300,
         "end": 4700,

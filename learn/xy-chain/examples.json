@@ -168,7 +168,7 @@
     "sourceFamily": "14a2a3e581354e44",
     "solutionCount": 1,
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABACBZBgaQA4AABTBgAJJJgWc1UBkDZAMAVAkBcACQAQAAMACWkwYBAHBzIAS3",
-    "scenarioSHA256": "c7808cb56c022ab1caec6a1561e4653f00e45546abf71d0ddbd0aaba44258752"
+    "scenarioSHA256": "6eeb1c6d94efe7a70dcb13fea6e80ab71933cb36c2617c5102d3ce2abae00508"
   },
   {
     "slug": "xy-chain",
@@ -387,7 +387,7 @@
     "sourceFamily": "0273421a49aa0ac7",
     "solutionCount": 1,
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABEAcgBAIEkVcGAANAACABYChUQlhxljAARQAAVCGAYAAGUEAAAJJgQFAELMxl",
-    "scenarioSHA256": "26a0648eb974821fb09228c08a47561d408654dd143baed9b7374abb7f75e3f6"
+    "scenarioSHA256": "813334be32c4aaa159ecd8c124bb15b6998ca2322f0008809a50f4edd13bdb6a"
   },
   {
     "slug": "xy-chain",
@@ -636,6 +636,6 @@
     "sourceFamily": "2adb547d05135417",
     "solutionCount": 1,
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABUAcJAQAwAFCQcAAIQAlYAGAAFCADkAZzACAAMHAAggAFJnAAIAOABwB5uk9A",
-    "scenarioSHA256": "7721f630546dde96a4d0f079b9820125873eb0a3d4db4eaf0e89f970e8984257"
+    "scenarioSHA256": "89529dffdedefe16724f0ebc3ec2d21ff07732fef99ee2a81c4775dccd4a25f9"
   }
 ]

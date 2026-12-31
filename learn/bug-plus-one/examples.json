@@ -333,7 +333,7 @@
     ],
     "id": "example-2",
     "animation": "example-2.svg",
-    "scenarioSHA256": "ca3b2f7699b777e950ac644cf0541db14bada043c2b0f24ce1ca2c157115fbeb"
+    "scenarioSHA256": "1a870ff62f0339de199198f38017a7854aec4857924b926b7658f0bf09fe0975"
   },
   {
     "slug": "bug-plus-one",
@@ -595,7 +595,7 @@
     ],
     "id": "example-3",
     "animation": "example-3.svg",
-    "scenarioSHA256": "b5bfa8960bb7322c18d312bb363e51c23fb7d02547173bc7b698f596a473d056"
+    "scenarioSHA256": "3c8709aeaf590b0cd4a97c0094e97d018ab520d8a75063e3533d81e19dc42d1b"
   },
   {
     "slug": "bug-plus-one",
@@ -857,6 +857,6 @@
     ],
     "id": "example-4",
     "animation": "example-4.svg",
-    "scenarioSHA256": "d9531e96b46efd5c0a2ea8b5e1a577e9a4525a9255426b7dc5ef4348011c6cf6"
+    "scenarioSHA256": "1bb4811daed54aa647e4a0eed58ad0c6e8fb490345e5e2ea5141df242ef5d6d8"
   }
 ]

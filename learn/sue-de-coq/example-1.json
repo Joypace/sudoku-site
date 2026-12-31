@@ -519,6 +519,14 @@
     "duration": 55900,
     "captions": [
       {
+        "text": "The lit notes are in two shared cells, one more cell in the column and one more in the box.",
+        "start": 500,
+        "end": 3300,
+        "target": {
+          "part": "board"
+        }
+      },
+      {
         "text": "Copy the original to test a pair in the shared cells.",
         "start": 3300,
         "end": 5100,

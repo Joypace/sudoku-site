@@ -476,6 +476,14 @@
     "duration": 52850,
     "captions": [
       {
+        "text": "The lit notes form one chain across cells and numbers. Each one affects the next.",
+        "start": 500,
+        "end": 3300,
+        "target": {
+          "part": "board"
+        }
+      },
+      {
         "text": "Copy the original to test one of the two starting choices.",
         "start": 3300,
         "end": 4700,

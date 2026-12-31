@@ -626,6 +626,14 @@
     "duration": 67850,
     "captions": [
       {
+        "text": "The lit notes form one chain. In one step, two notes act together as a group.",
+        "start": 500,
+        "end": 3300,
+        "target": {
+          "part": "board"
+        }
+      },
+      {
         "text": "Copy the original to test one of the three possible places.",
         "start": 3300,
         "end": 4700,

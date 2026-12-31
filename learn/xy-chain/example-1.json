@@ -529,6 +529,14 @@
     "duration": 56150,
     "captions": [
       {
+        "text": "The lit cells form one chain. Each has two notes and shares one with the next.",
+        "start": 500,
+        "end": 3300,
+        "target": {
+          "part": "board"
+        }
+      },
+      {
         "text": "Copy the original to test one of this cell\u2019s choices.",
         "start": 3300,
         "end": 4700,

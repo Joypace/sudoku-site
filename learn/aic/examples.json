@@ -270,7 +270,7 @@
     "sourceFamily": "27b8ee6facc6598c",
     "solutionCount": 1,
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAAgABQAAAHAJAoAAcAAGAAAFAFABAAIAUAkABQBDAAgEcAIAcQkAUACGYncF",
-    "scenarioSHA256": "7c378d4fc395bd5632d336a5d9e3de4674246edd843343efd4ebd1ca08d07d97"
+    "scenarioSHA256": "c706a2aa0093648e3236a25f98a0cf9a10c981ebded5c34171cb202f2ab40bb9"
   },
   {
     "slug": "aic",
@@ -545,7 +545,7 @@
     "sourceFamily": "7aa3759b134fc550",
     "solutionCount": 1,
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABMAAAAAEgAAAFAEKAAAAAZAAoAABQQABAcAZQCAVwAAQHAmWAAGgEcAA-wxqS",
-    "scenarioSHA256": "8ceaddb68f7beec1225758543556808cf4429c92fc8d952845814d26ecc5a40b"
+    "scenarioSHA256": "53246e16869a9cc761e371ba063c3e670c64a20b048afb828d7eee35b587bc60"
   },
   {
     "slug": "aic",
@@ -864,6 +864,6 @@
     "sourceFamily": "79060dc2e8b1166f",
     "solutionCount": 1,
     "shareURL": "https://sudoku.joypace.com/share/?p=U1ABAABgAEBAkAcAADBAAAACAAAHAQAABAAAAZIAgFAEAhAgEDlwBwIAQAC5Uc1s",
-    "scenarioSHA256": "4a4aab7a559bad3ca80b16453140e31cfe7fa0a55f34cc3bf56c97e7137b7e05"
+    "scenarioSHA256": "6b032cff72e0ab10a76c155ebe56a53f2c639f1acd81857edf705ad19020dfc5"
   }
 ]

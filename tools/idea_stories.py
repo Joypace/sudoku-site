@@ -169,9 +169,10 @@ def practice(e,*,b):
  data=pack('BUG+1 practice board',e['grid'],m,expected);data['presentation']['warningFrames']=warnings;return data
 
 def real(e,n,*,b):
- p=e['pattern'];odd,d=p['cell'],p['digit'];g=list(map(int,e['grid']));cs=b._candidates(g);m=Motion();m.now=2900
+ p=e['pattern'];odd,d=p['cell'],p['digit'];g=list(map(int,e['grid']));cs=b._candidates(g);m=Motion();m.now=500
  others=sorted(cs[odd]-{d})
- m.cue('Every empty cell has two notes, except this one.',cell(odd),3200)
+ m.focus.append({'start':m.now,'duration':5600,'shape':'rect','target':cell(odd),'from':6,'to':2})
+ m.cue('The notes light up: every empty cell has two, except the outlined one.',BOARD,5600,mark=False)
  for unit,label in((range(odd//9*9,odd//9*9+9),'row'),(range(odd%9,81,9),'column'),([(odd//27*3+r)*9+odd%9//3*3+c for r in range(3)for c in range(3)],'box')):
   live=[i for i in unit if d in cs.get(i,())];assert len(live)==3
   m.cue(f'{d} fits three places in this {label}. The other digits fit two.',group(live),3200)

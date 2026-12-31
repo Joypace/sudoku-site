@@ -280,15 +280,11 @@
     "duration": 44000,
     "captions": [
       {
-        "text": "Every empty cell has two notes, except this one.",
-        "start": 2900,
+        "text": "The notes light up: every empty cell has two, except the outlined one.",
+        "start": 500,
         "end": 6100,
         "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            3
-          ]
+          "part": "board"
         }
       },
       {
@@ -441,8 +437,8 @@
     ],
     "focus": [
       {
-        "start": 2900,
-        "duration": 3200,
+        "start": 500,
+        "duration": 5600,
         "shape": "rect",
         "target": {
           "part": "cell",
