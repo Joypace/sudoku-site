@@ -838,6 +838,23 @@
       ]
     },
     {
+      "slug": "forcing-net",
+      "title": "Forcing Net",
+      "description": "See two necessary effects meet, then compare every starting choice through actual forced moves.",
+      "published": "2027-01-01",
+      "examples": [
+        {
+          "id": "example-1"
+        },
+        {
+          "id": "example-2"
+        },
+        {
+          "id": "example-3"
+        }
+      ]
+    },
+    {
       "slug": "brute-force",
       "title": "Brute Force: explore a choice, follow it, and backtrack",
       "description": "When nothing is forced, try a guess and follow it. If it breaks a rule, back up and cross that guess out.",
