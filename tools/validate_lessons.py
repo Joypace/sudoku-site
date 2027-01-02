@@ -195,6 +195,15 @@ _net_chains=_load_sibling('forcing_net_prior')
 _net_stories=_load_sibling('forcing_net_stories')
 def net_arguments():return dict(context=forcing_context(),earlier=_forcing_prior,chains=_net_chains,proof=_net,motion=_ideas,als=_als,board_model=_forcing.expected_board)
 PROOFS['forcing-net']=lambda e:_net.validate(e,context=forcing_context(),earlier=_forcing_prior,chains=_net_chains,board_model=_forcing.expected_board)
+_templates=_load_sibling('templates')
+_templates_start=_load_sibling('templates_start')
+_templates_stories=_load_sibling('templates_stories')
+def templates_arguments():
+ context=forcing_context();context._forcing=_forcing;context._forcing_prior=_forcing_prior;context._net_chains=_net_chains
+ return dict(context=context,starting=_templates_start,proof=_templates,motion=_ideas,als=_als)
+def _templates_validate(e):
+ args=templates_arguments();return _templates.validate(e,context=args['context'],starting=args['starting'])
+PROOFS['templates']=_templates_validate
 _sue=_load_sibling('sue_de_coq')
 _expert_prior=_load_sibling('expert_prerequisites')
 PROOFS['sue-de-coq']=lambda example:_sue.validate(example,base=_intermediate)
@@ -237,7 +246,7 @@ _lesson_suitability=_load_sibling('lesson_suitability')
 
 def validate_starting_setup(slug,data,example):
  require(data.get('grid')==example['grid'] and type(data.get('setup')) is list,'No hidden setup may precede a shared example')
- expected=_als.starting_setup(example) if slug in ('als-xz','als-xy-wing','als-chain','death-blossom','forcing-chain','forcing-net') else []
+ expected=_als.starting_setup(example) if slug in ('als-xz','als-xy-wing','als-chain','death-blossom','forcing-chain','forcing-net','templates') else []
  require(json.dumps(data['setup'],sort_keys=True,separators=(',',':'))==json.dumps(expected,sort_keys=True,separators=(',',':')),'Only the exact proved pre-start ALS note cleanup is permitted; no hidden setup')
 
 def check_svg(file,scenario,example):
@@ -334,6 +343,7 @@ def validate(root):
    if slug=='unique-rectangle-type-6':_rectangle6.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='hidden-rectangle':_hidden_rectangle.validate_story(data,example,base=_intermediate,common=_stories,rectangle_stories=_rectangle_stories)
    if slug=='als-chain':_alschain_stories.validate_story(data,example,**als_chain_arguments(),number=n)
+   if slug=='templates':_templates_stories.validate_story(data,example,number=n,**templates_arguments())
    if slug=='forcing-net':_net_stories.validate_story(data,example,number=n,**net_arguments())
    if slug=='forcing-chain':_forcing_stories.validate_story(data,example,number=n,**forcing_arguments())
    if slug=='death-blossom':_death_stories.validate_story(data,example,**death_arguments(),number=n)
