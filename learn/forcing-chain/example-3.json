@@ -215,7 +215,7 @@
         "part": "slot",
         "slot": 2
       },
-      "time": 22300,
+      "time": 8700,
       "ms": 350
     },
     {
@@ -225,16 +225,16 @@
         "slot": 2
       },
       "count": 1,
-      "time": 22800
+      "time": 9200
     },
     {
       "do": "depart",
-      "time": 23300,
+      "time": 9700,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 23500
+      "time": 9900
     },
     {
       "do": "hover",
@@ -245,7 +245,7 @@
           7
         ]
       },
-      "time": 26450,
+      "time": 12850,
       "ms": 350
     },
     {
@@ -257,7 +257,7 @@
           7
         ]
       },
-      "time": 26950
+      "time": 13350
     },
     {
       "do": "move",
@@ -272,125 +272,125 @@
           -1.2
         ]
       },
-      "time": 27030,
+      "time": 13430,
       "ms": 450
     },
     {
       "do": "ready",
       "digit": 1,
-      "time": 27550
+      "time": 13950
     },
     {
       "do": "up",
-      "time": 28250
+      "time": 14650
     },
     {
       "do": "depart",
-      "time": 28750,
+      "time": 15150,
       "ms": 200
     },
     {
       "do": "hide",
+      "time": 15350
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          1,
+          8
+        ]
+      },
+      "time": 18950,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          1,
+          8
+        ]
+      },
+      "count": 2,
+      "time": 19450
+    },
+    {
+      "do": "depart",
+      "time": 19950,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 20150
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "time": 23700,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "count": 2,
+      "time": 24200
+    },
+    {
+      "do": "depart",
+      "time": 24700,
+      "ms": 200
+    },
+    {
+      "do": "hide",
+      "time": 24900
+    },
+    {
+      "do": "hover",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          0
+        ]
+      },
+      "time": 28450,
+      "ms": 350
+    },
+    {
+      "do": "tap",
+      "at": {
+        "part": "cell",
+        "cell": [
+          8,
+          0
+        ]
+      },
+      "count": 2,
       "time": 28950
     },
     {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          1,
-          8
-        ]
-      },
-      "time": 32550,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          1,
-          8
-        ]
-      },
-      "count": 2,
-      "time": 33050
-    },
-    {
       "do": "depart",
-      "time": 33550,
+      "time": 29450,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 33750
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          0,
-          0
-        ]
-      },
-      "time": 37300,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          0,
-          0
-        ]
-      },
-      "count": 2,
-      "time": 37800
-    },
-    {
-      "do": "depart",
-      "time": 38300,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 38500
-    },
-    {
-      "do": "hover",
-      "at": {
-        "part": "cell",
-        "cell": [
-          8,
-          0
-        ]
-      },
-      "time": 42050,
-      "ms": 350
-    },
-    {
-      "do": "tap",
-      "at": {
-        "part": "cell",
-        "cell": [
-          8,
-          0
-        ]
-      },
-      "count": 2,
-      "time": 42550
-    },
-    {
-      "do": "depart",
-      "time": 43050,
-      "ms": 200
-    },
-    {
-      "do": "hide",
-      "time": 43250
+      "time": 29650
     },
     {
       "do": "hover",
@@ -398,7 +398,7 @@
         "part": "slot",
         "slot": 1
       },
-      "time": 51600,
+      "time": 38000,
       "ms": 350
     },
     {
@@ -408,16 +408,16 @@
         "slot": 1
       },
       "count": 1,
-      "time": 52100
+      "time": 38500
     },
     {
       "do": "depart",
-      "time": 52600,
+      "time": 39000,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 52800
+      "time": 39200
     },
     {
       "do": "hover",
@@ -428,7 +428,7 @@
           7
         ]
       },
-      "time": 55750,
+      "time": 42150,
       "ms": 350
     },
     {
@@ -440,7 +440,7 @@
           7
         ]
       },
-      "time": 56250,
+      "time": 42650,
       "inputDelay": 440
     },
     {
@@ -456,25 +456,25 @@
           -1.1433916651786473
         ]
       },
-      "time": 56290,
+      "time": 42690,
       "ms": 600
     },
     {
       "do": "up",
-      "time": 56940
+      "time": 43340
     },
     {
       "do": "depart",
-      "time": 57450,
+      "time": 43850,
       "ms": 200
     },
     {
       "do": "hide",
-      "time": 57650
+      "time": 44050
     }
   ],
   "presentation": {
-    "duration": 61050,
+    "duration": 47450,
     "captions": [
       {
         "text": "The lit notes show linked two-place choices. Follow those links to see which note cannot stay.",
@@ -497,73 +497,9 @@
         }
       },
       {
-        "text": "In bottom-right box, 4 fits only at row 8, column 7 and row 9, column 9.",
-        "start": 7500,
-        "end": 10900,
-        "target": {
-          "part": "cells",
-          "cells": [
-            [
-              7,
-              6
-            ],
-            [
-              8,
-              8
-            ]
-          ]
-        }
-      },
-      {
-        "text": "Row 9, column 1 has only 1 and 4.",
-        "start": 10900,
-        "end": 14300,
-        "target": {
-          "part": "cells",
-          "cells": [
-            [
-              8,
-              0
-            ]
-          ]
-        }
-      },
-      {
-        "text": "In top-left box, 1 fits only at row 1, column 1 and row 3, column 3.",
-        "start": 14300,
-        "end": 17700,
-        "target": {
-          "part": "cells",
-          "cells": [
-            [
-              0,
-              0
-            ],
-            [
-              2,
-              2
-            ]
-          ]
-        }
-      },
-      {
-        "text": "Row 2, column 9 has only 1 and 7.",
-        "start": 17700,
-        "end": 21100,
-        "target": {
-          "part": "cells",
-          "cells": [
-            [
-              1,
-              8
-            ]
-          ]
-        }
-      },
-      {
         "text": "Make a fresh copy of the original.",
-        "start": 21100,
-        "end": 22300,
+        "start": 7500,
+        "end": 8700,
         "target": {
           "part": "slot",
           "slot": 2
@@ -571,8 +507,8 @@
       },
       {
         "text": "First copy: suppose row 3, column 8 IS 1.",
-        "start": 23650,
-        "end": 26450,
+        "start": 10050,
+        "end": 12850,
         "target": {
           "part": "cell",
           "cell": [
@@ -583,8 +519,8 @@
       },
       {
         "text": "1 is out at row 2, column 9. Its other note is 7.",
-        "start": 29150,
-        "end": 32550,
+        "start": 15550,
+        "end": 18950,
         "target": {
           "part": "cell",
           "cell": [
@@ -595,8 +531,8 @@
       },
       {
         "text": "1 is out at row 3, column 3. Top-left box now needs 1 at row 1, column 1.",
-        "start": 33900,
-        "end": 37300,
+        "start": 20300,
+        "end": 23700,
         "target": {
           "part": "cell",
           "cell": [
@@ -607,8 +543,8 @@
       },
       {
         "text": "1 is out at row 9, column 1. Its other note is 4.",
-        "start": 38650,
-        "end": 42050,
+        "start": 25050,
+        "end": 28450,
         "target": {
           "part": "cell",
           "cell": [
@@ -619,8 +555,8 @@
       },
       {
         "text": "Column 7 now needs 4 twice. The App marks row 1, column 7 and row 8, column 7.",
-        "start": 43400,
-        "end": 47600,
+        "start": 29800,
+        "end": 34000,
         "target": {
           "part": "cells",
           "cells": [
@@ -637,8 +573,8 @@
       },
       {
         "text": "Those two entries cannot both be used, so the starting 1 is wrong.",
-        "start": 47600,
-        "end": 50800,
+        "start": 34000,
+        "end": 37200,
         "target": {
           "part": "cells",
           "cells": [
@@ -655,8 +591,8 @@
       },
       {
         "text": "On the original, cross out 1 at row 3, column 8.",
-        "start": 52950,
-        "end": 55750,
+        "start": 39350,
+        "end": 42150,
         "target": {
           "part": "cell",
           "cell": [
@@ -667,8 +603,8 @@
       },
       {
         "text": "Keep the other notes.",
-        "start": 57850,
-        "end": 60650,
+        "start": 44250,
+        "end": 47050,
         "target": {
           "part": "board"
         }
@@ -691,90 +627,6 @@
       },
       {
         "start": 7500,
-        "duration": 3400,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            7,
-            6
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 7500,
-        "duration": 3400,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            8,
-            8
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 10900,
-        "duration": 3400,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            8,
-            0
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 14300,
-        "duration": 3400,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            0,
-            0
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 14300,
-        "duration": 3400,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            2,
-            2
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 17700,
-        "duration": 3400,
-        "shape": "rect",
-        "target": {
-          "part": "cell",
-          "cell": [
-            1,
-            8
-          ]
-        },
-        "from": 6,
-        "to": 2
-      },
-      {
-        "start": 21100,
         "duration": 1200,
         "shape": "rect",
         "target": {
@@ -785,7 +637,7 @@
         "to": 2
       },
       {
-        "start": 23650,
+        "start": 10050,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -799,7 +651,7 @@
         "to": 2
       },
       {
-        "start": 43400,
+        "start": 29800,
         "duration": 4200,
         "shape": "rect",
         "target": {
@@ -813,7 +665,7 @@
         "to": 2
       },
       {
-        "start": 43400,
+        "start": 29800,
         "duration": 4200,
         "shape": "rect",
         "target": {
@@ -827,7 +679,7 @@
         "to": 2
       },
       {
-        "start": 47600,
+        "start": 34000,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -841,7 +693,7 @@
         "to": 2
       },
       {
-        "start": 47600,
+        "start": 34000,
         "duration": 3200,
         "shape": "rect",
         "target": {
@@ -855,7 +707,7 @@
         "to": 2
       },
       {
-        "start": 52950,
+        "start": 39350,
         "duration": 2800,
         "shape": "rect",
         "target": {
@@ -1040,8 +892,49 @@
         ]
       ]
     },
+    "chainArrows": [
+      {
+        "kind": 1,
+        "from": [
+          25,
+          1
+        ],
+        "to": [
+          17,
+          7
+        ],
+        "start": 15550,
+        "end": 38000
+      },
+      {
+        "kind": 1,
+        "from": [
+          17,
+          7
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "start": 20300,
+        "end": 38000
+      },
+      {
+        "kind": 1,
+        "from": [
+          0,
+          1
+        ],
+        "to": [
+          72,
+          4
+        ],
+        "start": 25050,
+        "end": 38000
+      }
+    ],
     "trialFrames": [
-      50550
+      36950
     ],
     "searchCheckpoints": [
       {
@@ -1973,7 +1866,7 @@
         }
       },
       {
-        "time": 50550,
+        "time": 36950,
         "state": {
           "boards": [
             {
@@ -3823,7 +3716,7 @@
         }
       },
       {
-        "time": 60450,
+        "time": 46850,
         "state": {
           "boards": [
             {
